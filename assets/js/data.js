@@ -140,7 +140,7 @@ window.CDO = {
        Ensuite : retirer bientot, ouverture et ouvertureDate, ajouter la photo et, le cas échéant, un téléphone dédié. */
     { slug: "montigny-le-bretonneux", page: "boutique-montigny-le-bretonneux.html", nom: "Montigny-le-Bretonneux", quartier: "Espace Saint-Quentin",
       bientot: true,
-      ouverture: "Décembre 2026",
+      ouverture: "14 décembre 2026",
       ouvertureDate: "2026-12-14",   // rendez-vous possibles à partir du 14/12/2026 (aussi bloqué sur Cal.com)
       adresse: "Centre commercial Espace Saint-Quentin", cp: "78180", ville: "Montigny-le-Bretonneux",
       repere: "Niveau -1, en face du magasin Morgan",
