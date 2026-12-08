@@ -8,7 +8,7 @@
   const auj = new Date().toLocaleDateString("sv-SE");
   D.boutiques.forEach(b => { if (b.bientot && b.ouvertureDate && auj >= b.ouvertureDate) b.bientot = false; });
   /* Libellé des boutiques pas encore ouvertes : « Ouverture en décembre 2026 » si la date est connue. */
-  const soon = b => b.ouverture ? `Ouverture en ${b.ouverture.toLowerCase()}` : "Ouverture prochaine";
+  const soon = b => b.ouverture ? `Ouverture ${/^\d/.test(b.ouverture) ? "le" : "en"} ${b.ouverture.toLowerCase()}` : "Ouverture prochaine";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const eur = (n, dec = 2) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: dec, maximumFractionDigits: dec });
