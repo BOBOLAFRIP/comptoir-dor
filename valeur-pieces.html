@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quelle est la valeur de ma pièce ? Napoléon, Hercule, Semeuse… au cours du jour | Le Comptoir d'Or</title>
+  <meta name="description" content="Calculez en direct la valeur en or ou en argent de vos pièces : 20 francs Napoléon, Souverain, 10 et 50 francs Hercule, 5 francs Semeuse, Krugerrand… 32 pièces, poids et titre officiels, cours du jour.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Le Comptoir d'Or">
+  <meta property="og:title" content="Quelle est la valeur de ma pièce ? | Le Comptoir d'Or">
+  <meta property="og:description" content="Valeur en or ou en argent de 32 pièces courantes, calculée en direct sur le cours du jour.">
+  <meta property="og:image" content="assets/img/produits/napoleon-20-francs-a.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="vendre-de-lor.html">Vendre de l'or</a><span>›</span>Valeur de vos pièces</nav>
+      <h1>Quelle est la valeur de ma pièce ?</h1>
+      <p class="lead">Retrouvez votre pièce, indiquez combien vous en avez : la valeur du métal qu'elle contient se calcule sur le <span data-bind="statut"></span>.</p>
+    </div>
+  </section>
+
+  <section class="vp">
+    <div class="wrap vp-layout">
+      <div>
+        <div class="vp-tools">
+          <label class="vp-search"><span class="sr-only">Rechercher une pièce</span>
+            <input type="search" id="vp-q" placeholder="Rechercher : Napoléon, Hercule, Souverain, Suisse…" autocomplete="off">
+          </label>
+          <div class="filters vp-filters" role="group" aria-label="Filtrer les pièces">
+            <button type="button" class="chip" data-f="tout" aria-pressed="true">Toutes</button>
+            <button type="button" class="chip" data-f="populaire" aria-pressed="false">Les plus courantes</button>
+            <button type="button" class="chip" data-f="or" aria-pressed="false">Or</button>
+            <button type="button" class="chip" data-f="argent" aria-pressed="false">Argent</button>
+            <button type="button" class="chip" data-f="france" aria-pressed="false">France</button>
+            <button type="button" class="chip" data-f="etranger" aria-pressed="false">Étranger</button>
+          </div>
+        </div>
+        <ul class="vp-list" id="vp-list" aria-live="polite"></ul>
+        <p class="vp-empty" id="vp-empty" hidden>Aucune pièce ne correspond. Vous ne trouvez pas la vôtre ? <a href="https://wa.me/33767852805" rel="noopener">Envoyez-nous une photo sur WhatsApp</a> : nous l'identifions gratuitement.</p>
+      </div>
+
+      <aside class="vp-total" aria-labelledby="vp-total-t">
+        <h2 id="vp-total-t">Votre sélection</h2>
+        <ul class="vp-sel" id="vp-sel"><li class="muted small">Ajoutez des pièces avec le bouton « + ».</li></ul>
+        <div class="vp-sum">
+          <span class="small muted">Valeur métal totale</span>
+          <strong id="vp-sum">0,00 €</strong>
+          <span class="small muted" id="vp-fin"></span>
+        </div>
+        <a class="btn btn-gold btn-block" id="vp-rdv" href="contact.html?sujet=vente">Faire estimer en boutique</a>
+        <a class="btn btn-ghost btn-block" id="vp-wa" href="https://wa.me/33767852805" rel="noopener">Envoyer ma liste sur WhatsApp</a>
+        <p class="notice">Valeur du métal fin au cours du jour, calculée sur le poids et le titre légaux de chaque pièce. Ce n'est pas une offre de rachat : le prix définitif est fixé en boutique, après examen de vos pièces devant vous.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="wrap prose" style="margin-inline:auto">
+      <h2>Valeur métal ou valeur de collection ?</h2>
+      <p>La plupart des pièces d'or et d'argent s'échangent pour le métal qu'elles contiennent : c'est la valeur calculée ci-dessus. Certaines valent plus : une date rare, un faible tirage, un atelier recherché ou un très bel état de conservation peuvent ajouter une <strong>valeur numismatique</strong>. En boutique, nous regardons chaque pièce : si elle mérite mieux que son poids d'or, nous vous le disons.</p>
+      <h3>Comment le calcul est-il fait ?</h3>
+      <p>Valeur = poids de la pièce × titre (part de métal pur) × cours du jour. Exemple : une 20 francs or pèse 6,45 g au titre de 900 ‰, soit 5,81 g d'or fin, multipliés par le cours de l'or au gramme (<span data-bind="cours-or"></span> en ce moment).</p>
+      <h3>Pièces usées, percées ou montées en bijou</h3>
+      <p>Une pièce usée a perdu un peu de métal, une pièce percée ou soudée sur une monture perd sa valeur de collection : elles sont alors rachetées au poids, comme de l'or à fondre. Ne nettoyez jamais vos pièces avant de les montrer : un nettoyage peut faire perdre leur valeur aux pièces de collection.</p>
+      <p>Pour aller plus loin : <a href="napoleon-20-francs-valeur.html">tout savoir sur le Napoléon 20 francs</a>, <a href="pieces-argent-valeur.html">la valeur des pièces en argent</a> et <a href="impot-vente-or.html">l'impôt à la vente</a>.</p>
+      <div class="btn-row" style="margin-top:24px"><a class="btn btn-gold" href="contact.html?sujet=vente">Prendre rendez-vous</a><a class="btn btn-ghost" href="vendre-de-lor.html#poincons">Lire les poinçons d'un bijou</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose faq" style="margin-inline:auto">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Combien vaut une pièce de 20 francs Napoléon ?</summary><p>Elle contient 5,81 g d'or fin, soit aujourd'hui <strong data-vp-val="20-francs-or"></strong> de métal. Le Napoléon est la pièce d'or la plus échangée en France ; son prix de rachat suit le cours de l'or au jour le jour.</p></details>
+      <details><summary>Combien vaut une pièce de 10 francs Hercule en argent ?</summary><p>Elle pèse 25 g d'argent au titre de 900 ‰, soit 22,5 g d'argent fin : <strong data-vp-val="10-francs-hercule"></strong> au cours du jour. La 50 francs Hercule en contient 27 g (<strong data-vp-val="50-francs-hercule"></strong>).</p></details>
+      <details><summary>Les 5 francs Semeuse sont-elles en argent ?</summary><p>Oui, celles frappées de 1959 à 1969 (12 g à 835 ‰, soit <strong data-vp-val="5-francs-semeuse"></strong>). À partir de 1970, la 5 francs Semeuse est en nickel et n'a pas de valeur métal.</p></details>
+      <details><summary>Faut-il un justificatif pour vendre des pièces ?</summary><p>Une pièce d'identité suffit. Si vous avez une facture ou un certificat d'achat, apportez-le : il peut réduire la taxe due lors de la vente (voir <a href="fiscalite.html">fiscalité</a>).</p></details>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  /* Outil « Valeur de vos pièces » (WP : shortcode [cdo_valeur_pieces]) */
+  (function () {
+    const D = window.CDO, { eur, num, onCours } = D.calc;
+    const $ = (s) => document.querySelector(s);
+    const qte = {};                                   // id → quantité
+    let filtre = "tout", q = "";
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const val = (p) => p.fin * D.cours[p.metal];
+    const img = (p) => { const ph = p.produit && D.photos && D.photos[p.produit]; return ph ? `assets/img/produits/${ph[0]}.jpg` : ""; };
+    const garde = (p) => (filtre === "tout" || (filtre === "populaire" && p.populaire) || filtre === p.metal
+      || (filtre === "france" && p.pays === "France") || (filtre === "etranger" && p.pays !== "France"))
+      && (!q || norm(p.nom + " " + p.mots + " " + p.pays).includes(q));
+
+    function liste() {
+      const vis = D.pieces.filter(garde);
+      $("#vp-list").innerHTML = vis.map(p => `
+        <li class="vp-item${qte[p.id] ? " on" : ""}" id="${p.id}">
+          ${img(p) ? `<img class="vp-img" src="${img(p)}" alt="" loading="lazy" width="64" height="64">`
+                   : `<span class="vp-img vp-med ${p.metal}" aria-hidden="true">${p.metal === "or" ? "Au" : "Ag"}</span>`}
+          <div class="vp-info">
+            <strong>${p.nom}</strong>
+            <span class="small muted">${p.pays} · ${p.epoque}</span>
+            <span class="small muted">${num(p.poids, p.poids < 10 ? 2 : 1)} g · ${num(p.titre, p.titre % 1 ? 1 : 0)} ‰ · <b>${num(p.fin, 2)} g ${p.metal === "or" ? "d'or" : "d'argent"} fin</b></span>
+            ${p.produit ? `<a class="small" href="produit.html?ref=${p.produit}">Nous la vendons aussi →</a>` : ""}
+          </div>
+          <div class="vp-val"><span class="small muted">la pièce</span><strong>${eur(val(p))}</strong></div>
+          <div class="qty vp-qty" role="group" aria-label="Quantité de ${p.nom}">
+            <button type="button" data-d="-1" data-id="${p.id}" aria-label="Retirer une pièce">−</button>
+            <input type="number" min="0" max="9999" inputmode="numeric" value="${qte[p.id] || 0}" data-id="${p.id}" aria-label="Nombre de pièces">
+            <button type="button" data-d="1" data-id="${p.id}" aria-label="Ajouter une pièce">+</button>
+          </div>
+        </li>`).join("");
+      $("#vp-empty").hidden = vis.length > 0;
+    }
+
+    function total() {
+      const sel = D.pieces.filter(p => qte[p.id] > 0);
+      let t = 0, or = 0, ag = 0;
+      sel.forEach(p => { t += val(p) * qte[p.id]; if (p.metal === "or") or += p.fin * qte[p.id]; else ag += p.fin * qte[p.id]; });
+      $("#vp-sel").innerHTML = sel.length
+        ? sel.map(p => `<li><span>${qte[p.id]} × ${p.nom}</span><span>${eur(val(p) * qte[p.id])}</span></li>`).join("")
+        : `<li class="muted small">Ajoutez des pièces avec le bouton « + ».</li>`;
+      $("#vp-sum").textContent = eur(t);
+      $("#vp-fin").textContent = [or ? `${num(or, 2)} g d'or fin` : "", ag ? `${num(ag, 1)} g d'argent fin` : ""].filter(Boolean).join(" · ");
+      const txt = sel.map(p => `${qte[p.id]} × ${p.nom}`).join(", ");
+      $("#vp-rdv").href = "contact.html?sujet=vente" + (sel.length ? "&pieces=" + encodeURIComponent(sel.map(p => p.id + ":" + qte[p.id]).join(",")) : "");
+      $("#vp-wa").href = `https://wa.me/${D.site.whatsapp}` + (sel.length ? "?text=" + encodeURIComponent(`Bonjour, je souhaite faire estimer : ${txt}.`) : "");
+      document.querySelectorAll("[data-vp-val]").forEach(el => { const p = D.pieces.find(x => x.id === el.dataset.vpVal); if (p) el.textContent = eur(val(p)); });
+    }
+
+    function poser(id, n) {
+      n = Math.max(0, Math.min(9999, parseInt(n) || 0));
+      if (n) qte[id] = n; else delete qte[id];
+      const li = document.getElementById(id);
+      if (li) { li.classList.toggle("on", n > 0); li.querySelector("input").value = n; }
+      total();
+    }
+
+    $("#vp-list").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (b) poser(b.dataset.id, (qte[b.dataset.id] || 0) + +b.dataset.d); });
+    $("#vp-list").addEventListener("change", e => { if (e.target.matches("input[data-id]")) poser(e.target.dataset.id, e.target.value); });
+    $("#vp-q").addEventListener("input", e => { q = norm(e.target.value.trim()); liste(); });
+    document.querySelectorAll(".vp-filters .chip").forEach(c => c.addEventListener("click", () => {
+      filtre = c.dataset.f;
+      document.querySelectorAll(".vp-filters .chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+      liste();
+    }));
+    // Lien direct vers une pièce : valeur-pieces.html#souverain → la met en avant
+    onCours(() => { liste(); total(); });
+    if (location.hash) { const li = document.getElementById(location.hash.slice(1)); if (li) { li.classList.add("flash"); li.scrollIntoView({ block: "center" }); } }
+  })();
+</script>
+</body>
+</html>
