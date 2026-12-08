@@ -554,12 +554,56 @@
     // V2 · liste venant de l'outil « Valeur de vos pièces » : pieces=id:qte,id:qte
     const pcs = (params.get("pieces") || "").split(",").map(s => s.split(":")).map(([id, n]) => [(D.pieces || []).find(p => p.id === id), parseInt(n) || 0]).filter(([p, n]) => p && n > 0);
     if (pcs.length) $("#f-message").value = `Bonjour, je souhaite faire estimer les pièces suivantes : ${pcs.map(([p, n]) => `${n} × ${p.nom}`).join(", ")}.`;
+    /* V2 · Le site n'a pas de serveur : la demande est envoyée par WhatsApp ou par e-mail,
+       depuis le téléphone ou la messagerie du client (WP : remplacé par l'envoi de Contact Form 7). */
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      $(".form-ok").style.display = "block";
-      form.querySelector("button[type=submit]").disabled = true;
+      const v = (id) => ($("#" + id).value || "").trim();
+      const opt = (id) => { const s = $("#" + id); return s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : ""; };
+      const dateTxt = v("f-date") ? new Date(v("f-date") + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) : "";
+      const lignes = [
+        "Bonjour, je souhaite prendre rendez-vous.",
+        `Nom : ${v("f-nom")}`, `Téléphone : ${v("f-tel")}`, v("f-email") ? `E-mail : ${v("f-email")}` : "",
+        `Objet : ${opt("f-sujet")}`, `Boutique : ${opt("f-boutique")}`,
+        dateTxt ? `Date souhaitée : ${dateTxt}, ${opt("f-creneau").toLowerCase()}` : "",
+        v("f-message") ? `Message : ${v("f-message")}` : ""
+      ].filter(Boolean);
+      const txt = lignes.join("\n");
+      const ok = $(".form-ok");
+      ok.innerHTML = `<p style="margin:0 0 10px">Dernière étape : envoyez votre demande, nous vous confirmons le créneau rapidement.</p>
+        <div class="btn-row"><a class="btn btn-gold" href="https://wa.me/${D.site.whatsapp}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:${D.site.email}?subject=${encodeURIComponent("Demande de rendez-vous – " + v("f-nom"))}&body=${encodeURIComponent(txt)}">Envoyer par e-mail</a></div>`;
+      ok.style.display = "block";
+      ok.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
+  }
+
+  /* ---------- V2 · Réservation en ligne Cal.com (contact.html, bloc [data-calcom]) ---------- */
+  const calZone = $("[data-calcom]");
+  if (calZone) {
+    const C = (D.rdv && D.rdv.calcom) || {};
+    const lien = (slug) => (C.liens || {})[slug] || "";
+    const shops = D.boutiques.filter(b => lien(b.slug));
+    if (!shops.length) calZone.remove();   // pas encore de compte Cal.com : seul le formulaire reste
+    else {
+      const choix = $("[data-cal-choix]", calZone), cadre = $("[data-cal-cadre]", calZone), secours = $("[data-cal-lien]", calZone);
+      choix.innerHTML = shops.map(b => `<button type="button" class="chip" data-s="${b.slug}" aria-pressed="false">${b.nom}${b.bientot ? ` · ${soon(b).toLowerCase()}` : ""}</button>`).join("");
+      // Chargeur officiel de l'intégration Cal.com (embed.js), chargé seulement sur cette page.
+      (function (C_, A, L) { const p = (a, ar) => a.q.push(ar); const d = C_.document; C_.Cal = C_.Cal || function () { const cal = C_.Cal; const ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const ns = ar[1]; api.q = api.q || []; if (typeof ns === "string") { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ["initNamespace", ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, (C.origin || "https://cal.com").replace("://cal.com", "://app.cal.com") + "/embed/embed.js", "init");
+      const montrer = (slug) => {
+        $$(".chip", choix).forEach(x => x.setAttribute("aria-pressed", x.dataset.s === slug));
+        const ns = "cdo_" + slug.replace(/-/g, "_");
+        cadre.innerHTML = `<div id="cal-${slug}" class="cal-inline"></div>`;
+        window.Cal("init", ns, { origin: C.origin || "https://cal.com" });
+        window.Cal.ns[ns]("inline", { elementOrSelector: `#cal-${slug}`, calLink: lien(slug), layout: "month_view" });
+        window.Cal.ns[ns]("ui", { styles: { branding: { brandColor: "#b48a32" } }, hideEventTypeDetails: false, layout: "month_view" });
+        secours.href = `${C.origin || "https://cal.com"}/${lien(slug)}`;
+      };
+      choix.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) montrer(b.dataset.s); });
+      const voulu = new URLSearchParams(location.search).get("boutique");
+      montrer(shops.some(b => b.slug === voulu) ? voulu : shops[0].slug);
+    }
   }
 
   /* ---------- Onglets FAQ ---------- */
