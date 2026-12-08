@@ -588,7 +588,7 @@
     if (!shops.length) calZone.remove();   // pas encore de compte Cal.com : seul le formulaire reste
     else {
       const choix = $("[data-cal-choix]", calZone), cadre = $("[data-cal-cadre]", calZone), secours = $("[data-cal-lien]", calZone);
-      choix.innerHTML = shops.map(b => `<button type="button" class="chip" data-s="${b.slug}" aria-pressed="false">${b.nom}${b.bientot ? ` · ${soon(b).toLowerCase()}` : ""}</button>`).join("");
+      choix.innerHTML = shops.map(b => `<button type="button" class="chip" data-s="${b.slug}" aria-pressed="false">${b.nom}${b.bientot ? ` · ${b.ouvertureDate ? "dès le " + new Date(b.ouvertureDate + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : soon(b).toLowerCase()}` : ""}</button>`).join("");
       // Chargeur officiel de l'intégration Cal.com (embed.js), chargé seulement sur cette page.
       (function (C_, A, L) { const p = (a, ar) => a.q.push(ar); const d = C_.document; C_.Cal = C_.Cal || function () { const cal = C_.Cal; const ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const ns = ar[1]; api.q = api.q || []; if (typeof ns === "string") { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ["initNamespace", ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, (C.origin || "https://cal.com").replace("://cal.com", "://app.cal.com") + "/embed/embed.js", "init");
       const montrer = (slug) => {
