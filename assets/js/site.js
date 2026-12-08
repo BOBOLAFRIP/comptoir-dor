@@ -39,10 +39,10 @@
     { t: "Acheter de l'or", h: "acheter-de-lor.html", sub: [
       ["Pièces d'or", "acheter-de-lor.html#pieces-or"], ["Lingots & lingotins", "acheter-de-lor.html#lingots-or"], ["Argent", "acheter-de-lor.html#argent"], ["Pourquoi investir dans l'or ?", "acheter-de-lor.html#investir"] ] },
     { t: "Vendre de l'or", h: "vendre-de-lor.html", sub: [
-      ["Rachat de bijoux", "rachat-de-bijoux.html"], ["Pièces & lingots", "vendre-de-lor.html#pieces"], ["Débris & or dentaire", "vendre-de-lor.html#debris"], ["Argent, platine, palladium", "autres-metaux.html"], ["Diamants", "diamant.html"], ["Poinçons : trouver le titre", "vendre-de-lor.html#poincons"], ["Estimer en ligne", "vendre-de-lor.html#estimation"] ] },
+      ["Rachat de bijoux", "rachat-de-bijoux.html"], ["Pièces & lingots", "vendre-de-lor.html#pieces"], ["Valeur de vos pièces", "valeur-pieces.html"],["Débris & or dentaire", "vendre-de-lor.html#debris"], ["Argent, platine, palladium", "autres-metaux.html"], ["Diamants", "diamant.html"], ["Poinçons : trouver le titre", "vendre-de-lor.html#poincons"], ["Estimer en ligne", "vendre-de-lor.html#estimation"] ] },
     { t: "Cours de l'or", h: "cours-de-lor.html" },
     { t: "Boutiques", h: "nos-boutiques.html", sub: D.boutiques.map(b => [b.nom + (b.bientot ? (b.ouverture ? ` (${b.ouverture.toLowerCase()})` : " (bientôt)") : ""), b.page]) },
-    { t: "Guide & FAQ", h: "faq.html", sub: [["Questions fréquentes", "faq.html"], ["Fiscalité de l'or", "fiscalite.html"]] },
+    { t: "Guide & FAQ", h: "articles.html", sub: [["Conseils & articles", "articles.html"], ["Questions fréquentes", "faq.html"], ["Fiscalité de l'or", "fiscalite.html"], ["Valeur de vos pièces", "valeur-pieces.html"]] },
     { t: "Qui sommes-nous", h: "qui-sommes-nous.html" }
   ];
 
@@ -100,6 +100,8 @@
           <li><a href="autres-metaux.html">Argent, platine, palladium</a></li>
           <li><a href="diamant.html">Diamants</a></li>
           <li><a href="cours-de-lor.html">Cours de l'or</a></li>
+          <li><a href="valeur-pieces.html">Valeur de vos pièces</a></li>
+          <li><a href="articles.html">Conseils & articles</a></li>
         </ul>
       </div>
       <div>
@@ -189,6 +191,9 @@
     "years": () => D.site.yearsExperience
   };
   onCours(() => $$("[data-bind]").forEach(el => { const f = binds[el.dataset.bind]; if (f) el.innerHTML = f(); }));
+  /* V2 · valeur en direct d'une quantité de métal fin, dans les articles : <strong data-valeur="or:5.806"></strong>
+     (métal : or, argent, platine, palladium ; quantité en grammes de métal fin). */
+  onCours(() => $$("[data-valeur]").forEach(el => { const [m, g] = el.dataset.valeur.split(":"); if (D.cours[m]) el.textContent = eur(parseFloat(g) * D.cours[m]); }));
 
   /* ---------- Tableau de cours (WP : shortcode [cdo_cours]) ---------- */
   onCours(() => $$("[data-cours-table]").forEach(el => {
@@ -385,8 +390,23 @@
   }
 
   /* ---------- Cartes boutiques ---------- */
+  /* V2 · Texte valable seulement avant l'ouverture d'une boutique : <p data-si-bientot="slug">…</p>
+     (et data-si-ouverte="slug" pour le texte à afficher une fois ouverte). Disparaît tout seul le jour J. */
+  $$("[data-si-bientot]").forEach(el => { const b = D.boutiques.find(x => x.slug === el.dataset.siBientot); if (!b || !b.bientot) el.remove(); });
+  $$("[data-si-ouverte]").forEach(el => { const b = D.boutiques.find(x => x.slug === el.dataset.siOuverte); if (!b || b.bientot) el.remove(); });
+
+  /* V2 · Pages villes : liens « Vous venez de… » (data-villes="" pour toutes, ou "versailles,paris-ternes") */
+  $$("[data-villes]").forEach(el => {
+    const f = el.dataset.villes ? el.dataset.villes.split(",") : null;
+    const vs = (D.villes || []).filter(v => !f || f.includes(v.boutique));
+    el.innerHTML = vs.map(v => `<a class="chip" href="${v.slug}.html">${v.nom}</a>`).join("");
+    if (!vs.length) el.remove();
+  });
+
+  // data-boutiques="" : toutes les boutiques ; data-boutiques="versailles" : seulement celle-ci (pages villes)
   $$("[data-boutiques]").forEach(el => {
-    el.innerHTML = D.boutiques.map(b => `
+    const f = el.dataset.boutiques ? el.dataset.boutiques.split(",") : null;
+    el.innerHTML = D.boutiques.filter(b => !f || f.includes(b.slug)).map(b => `
       <article class="shop-card">
         ${b.photo
           ? `<a class="shop-photo" href="${b.page}"><img src="${b.photo}" alt="Devanture du Comptoir d'Or ${b.nom}" loading="lazy" width="980" height="980"></a>`
@@ -455,6 +475,59 @@
     });
   }
 
+  /* ---------- V2 · Articles (WP : articles natifs + modèle single.php) ---------- */
+  const ARTS = D.articles || [];
+  const dateFr = (d) => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const carteArticle = (a) => `
+    <a class="card art-card" href="${a.slug}.html">
+      <img class="card-img${a.produitImg ? " card-img-obj" : ""}" src="${a.img}" alt="" loading="lazy" width="600" height="400">
+      <span class="tag">${a.cat}</span>
+      <h3>${a.titre}</h3>
+      <p class="muted small">${a.resume}</p>
+      <span class="small muted art-card-meta">${a.lecture} min de lecture</span>
+    </a>`;
+  // Listes d'articles : data-articles="3" (nombre max), data-exclude="slug", data-cat="Vendre"
+  $$("[data-articles]").forEach(el => {
+    const n = parseInt(el.dataset.articles) || ARTS.length;
+    el.innerHTML = ARTS.filter(a => a.slug !== el.dataset.exclude && (!el.dataset.cat || a.cat === el.dataset.cat)).slice(0, n).map(carteArticle).join("");
+  });
+  // Page liste : filtres par rubrique
+  const artFiltres = $("[data-art-filtres]");
+  if (artFiltres) {
+    const cats = [...new Set(ARTS.map(a => a.cat))];
+    artFiltres.innerHTML = `<button type="button" class="chip" data-c="" aria-pressed="true">Tous</button>` + cats.map(c => `<button type="button" class="chip" data-c="${c}" aria-pressed="false">${c}</button>`).join("");
+    const liste = $("[data-art-liste]");
+    const montrer = (c) => { liste.innerHTML = ARTS.filter(a => !c || a.cat === c).map(carteArticle).join(""); };
+    montrer("");
+    artFiltres.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", artFiltres).forEach(x => x.setAttribute("aria-pressed", x === b)); montrer(b.dataset.c); });
+  }
+  // Page article : méta, sommaire, données Google
+  const artEl = $("[data-article]");
+  if (artEl) {
+    const a = ARTS.find(x => x.slug === artEl.dataset.article);
+    if (a) {
+      const meta = $("[data-art-meta]");
+      if (meta) meta.textContent = `Par l'équipe du Comptoir d'Or · Publié le ${dateFr(a.date)}${a.maj ? ` · Mis à jour le ${dateFr(a.maj)}` : ""} · ${a.lecture} min de lecture`;
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+        { "@type": "Article", headline: a.titre, description: a.resume, image: new URL(a.img, location.href).href,
+          datePublished: a.date, dateModified: a.maj || a.date, inLanguage: "fr-FR",
+          author: { "@type": "Organization", name: D.site.name }, publisher: { "@type": "Organization", name: D.site.name },
+          mainEntityOfPage: location.href.split("#")[0] },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("index.html", location.href).href },
+          { "@type": "ListItem", position: 2, name: "Conseils & articles", item: new URL("articles.html", location.href).href },
+          { "@type": "ListItem", position: 3, name: a.titre } ] }
+      ] });
+      document.head.appendChild(ld);
+    }
+    const toc = $("[data-toc]"), hs = $$(".art-body h2[id]");
+    const lt = hs.every(h => /^\d/.test(h.textContent)) ? "ul" : "ol";   // titres déjà numérotés : pas de double numéro
+    if (toc && hs.length > 2) toc.innerHTML = `<p class="art-toc-t">Sommaire</p><${lt}>${hs.map(h => `<li><a href="#${h.id}">${h.textContent}</a></li>`).join("")}</${lt}>`;
+    else if (toc) toc.remove();
+  }
+
   /* ---------- Formulaire de contact / RDV (WP : Contact Form 7 / WPForms + agenda) ---------- */
   const form = $("#rdv-form");
   if (form) {
@@ -478,6 +551,9 @@
     if (ouv) $("#f-message").value = `Bonjour, je souhaite être prévenu(e) de l'ouverture de la boutique de ${ouv.nom}.`;
     const prod = D.produits.find(p => p.ref === params.get("produit"));
     if (prod) $("#f-message").value = `Bonjour, je souhaite réserver ${params.get("qte") || 1} × ${prod.nom}.`;
+    // V2 · liste venant de l'outil « Valeur de vos pièces » : pieces=id:qte,id:qte
+    const pcs = (params.get("pieces") || "").split(",").map(s => s.split(":")).map(([id, n]) => [(D.pieces || []).find(p => p.id === id), parseInt(n) || 0]).filter(([p, n]) => p && n > 0);
+    if (pcs.length) $("#f-message").value = `Bonjour, je souhaite faire estimer les pièces suivantes : ${pcs.map(([p, n]) => `${n} × ${p.nom}`).join(", ")}.`;
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
