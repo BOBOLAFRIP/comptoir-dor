@@ -174,6 +174,101 @@ window.CDO.photos = {
    le poids ou la marque peuvent différer du produit livré (seul le 100 g Umicore correspond exactement). */
 window.CDO.photosIndicatives = ["lingotin-5g", "lingotin-10g", "lingotin-20g", "lingotin-50g", "lingot-250g", "lingot-500g", "lingot-1kg", "lingot-argent-1kg"];
 
+/* V2 · Outil « Quelle est la valeur de ma pièce ? » (valeur-pieces.html).
+   Pièces que les clients apportent le plus souvent, avec leur poids et leur titre légaux.
+   fin = poids × titre (calculé). produit = fiche du catalogue quand nous la vendons (photo + lien).
+   mots = mots-clés de recherche. WP : type de contenu « pièce » + champs ACF. */
+window.CDO.pieces = [
+  // Or · France
+  { id: "20-francs-or", nom: "20 Francs or (Napoléon, Coq, Génie)", mots: "napoleon napoléon coq marianne génie cérès louis", metal: "or", pays: "France", poids: 6.4516, titre: 900, epoque: "1803 – 1914", produit: "napoleon-20-francs", populaire: true },
+  { id: "10-francs-or", nom: "10 Francs or (demi-Napoléon, Coq)", mots: "napoleon napoléon demi coq marianne cérès", metal: "or", pays: "France", poids: 3.2258, titre: 900, epoque: "1850 – 1914", produit: "10-francs-napoleon" },
+  { id: "5-francs-or", nom: "5 Francs or Napoléon III", mots: "napoleon napoléon III petit", metal: "or", pays: "France", poids: 1.6129, titre: 900, epoque: "1854 – 1869" },
+  { id: "40-francs-or", nom: "40 Francs or", mots: "napoleon napoléon bonaparte louis xviii charles x louis-philippe", metal: "or", pays: "France", poids: 12.9032, titre: 900, epoque: "1803 – 1839" },
+  { id: "50-francs-or", nom: "50 Francs or Napoléon III", mots: "napoleon napoléon III", metal: "or", pays: "France", poids: 16.129, titre: 900, epoque: "1855 – 1868" },
+  { id: "100-francs-or", nom: "100 Francs or (Napoléon III, Génie)", mots: "napoleon napoléon génie ange", metal: "or", pays: "France", poids: 32.258, titre: 900, epoque: "1855 – 1914" },
+  // Or · étranger
+  { id: "vreneli", nom: "20 Francs Suisse « Vreneli »", mots: "suisse helvetia vreneli", metal: "or", pays: "Suisse", poids: 6.4516, titre: 900, epoque: "1897 – 1949", produit: "vreneli-20-francs-suisse" },
+  { id: "20-francs-belges", nom: "20 Francs belges", mots: "belgique léopold leopold albert union latine", metal: "or", pays: "Belgique", poids: 6.4516, titre: 900, epoque: "1865 – 1914" },
+  { id: "20-lires", nom: "20 Lires italiennes", mots: "italie lire lires union latine umberto victor emmanuel", metal: "or", pays: "Italie", poids: 6.4516, titre: 900, epoque: "1861 – 1927" },
+  { id: "souverain", nom: "Souverain", mots: "sovereign souverain anglais royaume-uni victoria george elizabeth", metal: "or", pays: "Royaume-Uni", poids: 7.9881, titre: 916.7, epoque: "Depuis 1817", produit: "souverain", populaire: true },
+  { id: "demi-souverain", nom: "Demi-Souverain", mots: "half sovereign demi souverain anglais", metal: "or", pays: "Royaume-Uni", poids: 3.9940, titre: 916.7, epoque: "Depuis 1817" },
+  { id: "20-mark", nom: "20 Mark allemand", mots: "allemagne mark wilhelm empire", metal: "or", pays: "Allemagne", poids: 7.965, titre: 900, epoque: "1871 – 1915" },
+  { id: "10-florins", nom: "10 Florins néerlandais", mots: "pays-bas hollande florins gulden wilhelmina", metal: "or", pays: "Pays-Bas", poids: 6.729, titre: 900, epoque: "1875 – 1933" },
+  { id: "20-dollars", nom: "20 Dollars US « Double Eagle »", mots: "usa états-unis dollars double eagle liberty saint-gaudens", metal: "or", pays: "États-Unis", poids: 33.436, titre: 900, epoque: "1849 – 1933" },
+  { id: "10-dollars", nom: "10 Dollars US « Eagle »", mots: "usa états-unis dollars eagle liberty indian", metal: "or", pays: "États-Unis", poids: 16.718, titre: 900, epoque: "1838 – 1933" },
+  { id: "50-pesos", nom: "50 Pesos mexicains", mots: "mexique pesos centenario", metal: "or", pays: "Mexique", poids: 41.666, titre: 900, epoque: "1921 – 1947", produit: "50-pesos" },
+  { id: "krugerrand", nom: "Krugerrand 1 once", mots: "afrique du sud krugerrand once springbok", metal: "or", pays: "Afrique du Sud", poids: 33.930, titre: 916.7, epoque: "Depuis 1967", produit: "krugerrand", populaire: true },
+  { id: "maple-leaf", nom: "Maple Leaf 1 once", mots: "canada maple feuille érable once", metal: "or", pays: "Canada", poids: 31.103, titre: 999.9, epoque: "Depuis 1979", produit: "maple-leaf" },
+  { id: "philharmonique", nom: "Philharmonique de Vienne 1 once", mots: "autriche vienne philharmonique once wiener", metal: "or", pays: "Autriche", poids: 31.103, titre: 999.9, epoque: "Depuis 1989" },
+  { id: "american-eagle", nom: "American Eagle 1 once (or)", mots: "usa états-unis eagle once", metal: "or", pays: "États-Unis", poids: 33.931, titre: 916.7, epoque: "Depuis 1986" },
+  // Argent · France
+  { id: "5-francs-semeuse", nom: "5 Francs Semeuse", mots: "semeuse argent", metal: "argent", pays: "France", poids: 12, titre: 835, epoque: "1959 – 1969", produit: "5-francs-semeuse", populaire: true },
+  { id: "10-francs-hercule", nom: "10 Francs Hercule", mots: "hercule argent", metal: "argent", pays: "France", poids: 25, titre: 900, epoque: "1965 – 1973", populaire: true },
+  { id: "50-francs-hercule", nom: "50 Francs Hercule", mots: "hercule argent", metal: "argent", pays: "France", poids: 30, titre: 900, epoque: "1974 – 1980", produit: "50-francs-hercule", populaire: true },
+  { id: "100-francs-argent", nom: "100 Francs argent (Panthéon et commémoratives)", mots: "panthéon pantheon commémorative cent argent", metal: "argent", pays: "France", poids: 15, titre: 900, epoque: "1982 – 2001" },
+  { id: "5-francs-ecu", nom: "5 Francs écu en argent (XIXe siècle)", mots: "écu ecu hercule napoléon louis-philippe cérès argent", metal: "argent", pays: "France", poids: 25, titre: 900, epoque: "1795 – 1889" },
+  { id: "20-francs-turin", nom: "20 Francs Turin", mots: "turin argent", metal: "argent", pays: "France", poids: 20, titre: 680, epoque: "1929 – 1939" },
+  { id: "10-francs-turin", nom: "10 Francs Turin", mots: "turin argent", metal: "argent", pays: "France", poids: 10, titre: 680, epoque: "1929 – 1939" },
+  { id: "2-francs-semeuse", nom: "2 Francs Semeuse (argent)", mots: "semeuse argent ancienne", metal: "argent", pays: "France", poids: 10, titre: 835, epoque: "1898 – 1920" },
+  { id: "1-franc-semeuse", nom: "1 Franc Semeuse (argent)", mots: "semeuse argent ancienne", metal: "argent", pays: "France", poids: 5, titre: 835, epoque: "1898 – 1920" },
+  { id: "50-centimes-semeuse", nom: "50 Centimes Semeuse (argent)", mots: "semeuse argent ancienne centimes", metal: "argent", pays: "France", poids: 2.5, titre: 835, epoque: "1897 – 1920" },
+  // Argent · étranger
+  { id: "silver-eagle", nom: "Silver Eagle 1 once", mots: "usa états-unis eagle once argent", metal: "argent", pays: "États-Unis", poids: 31.103, titre: 999, epoque: "Depuis 1986", produit: "silver-eagle" },
+  { id: "maple-leaf-argent", nom: "Maple Leaf 1 once (argent)", mots: "canada maple feuille érable once argent", metal: "argent", pays: "Canada", poids: 31.103, titre: 999.9, epoque: "Depuis 1988" }
+];
+window.CDO.pieces.forEach(p => { p.fin = p.poids * p.titre / 1000; });
+
+/* V2 · Articles (référencement). Une page HTML par article, à la racine.
+   Cette liste alimente la page articles.html, les blocs « À lire aussi » et les données Google (Article).
+   requete = recherche Google visée (pour mémoire). WP : articles natifs (Articles → Ajouter). */
+window.CDO.articles = [
+  { slug: "vendre-son-or-conseils", cat: "Vendre", date: "2026-12-08", lecture: 8, img: "assets/img/service-or.webp",
+    titre: "Vendre son or : 10 conseils pour en obtenir le meilleur prix",
+    resume: "Cours du jour, pesée, titre, offre écrite, paiement : tout ce qu'il faut savoir avant de vendre ses bijoux, pièces ou lingots.",
+    requete: "vendre son or conseils" },
+  { slug: "prix-or-18-carats", cat: "Comprendre l'or", date: "2026-12-08", lecture: 6, img: "assets/img/service-bijoux.webp",
+    titre: "Prix de l'or 18 carats au gramme : calcul et cours du jour",
+    resume: "Combien vaut un gramme d'or 18 carats aujourd'hui, comment le prix est calculé et ce que vous toucherez vraiment en vendant un bijou.",
+    requete: "prix or 18 carats gramme" },
+  { slug: "napoleon-20-francs-valeur", cat: "Pièces", date: "2026-12-08", lecture: 7, img: "assets/img/produits/napoleon-20-francs-a.jpg", produitImg: true,
+    titre: "Napoléon 20 francs : valeur, histoire et conseils pour le vendre",
+    resume: "Valeur en or du jour, différentes effigies, années rares et pièges à éviter : le guide de la pièce d'or préférée des Français.",
+    requete: "valeur napoléon 20 francs or" },
+  { slug: "impot-vente-or", cat: "Fiscalité", date: "2026-12-08", lecture: 7, img: "assets/img/produits/lingotin-100g.jpg", produitImg: true,
+    titre: "Vendre de l'or : quel impôt allez-vous payer ?",
+    resume: "Taxe forfaitaire de 11,5 %, régime des plus-values, cas des bijoux : les règles expliquées simplement, avec des exemples chiffrés.",
+    requete: "impôt vente or particulier" },
+  { slug: "reconnaitre-or-poincons", cat: "Comprendre l'or", date: "2026-12-08", lecture: 7, img: "assets/img/poincons/or-aigle-3.jpg", produitImg: true,
+    titre: "Comment savoir si un bijou est en or ? Poinçons, tests et idées reçues",
+    resume: "Tête d'aigle, coquille, trèfle, hibou : lire les poinçons, repérer le plaqué et savoir quels tests maison ne valent rien.",
+    requete: "comment savoir si c'est de l'or" },
+  { slug: "bijoux-or-herites", cat: "Vendre", date: "2026-12-08", lecture: 6, img: "assets/img/service-bijoux.webp",
+    titre: "Bijoux en or hérités : les garder, les transformer ou les vendre ?",
+    resume: "Faire le tri après une succession, estimer sans se tromper, partager entre héritiers et vendre au bon moment.",
+    requete: "vendre bijoux or héritage" },
+  { slug: "pieces-argent-valeur", cat: "Pièces", date: "2026-12-08", lecture: 6, img: "assets/img/produits/50-francs-hercule-a.jpg", produitImg: true,
+    titre: "Pièces en argent : combien valent vos Semeuse, Hercule et Turin ?",
+    resume: "Quelles pièces françaises contiennent de l'argent, combien elles valent au cours du jour et comment les vendre.",
+    requete: "valeur pièce 10 francs hercule argent" },
+  { slug: "pieces-ou-lingots", cat: "Investir", date: "2026-12-08", lecture: 7, img: "assets/img/produits/lingotin-50g.jpg", produitImg: true,
+    titre: "Acheter de l'or physique : pièces ou lingots, comment choisir ?",
+    resume: "Prime, revente, fiscalité, conservation : les différences concrètes entre pièces d'or, lingotins et lingots.",
+    requete: "acheter or pièces ou lingots" }
+];
+
+/* V2 · Pages villes (référencement local) : villes voisines sans boutique, une page chacune
+   (rachat-or-<ville>.html) avec un contenu propre (trajet, accès). boutique = la plus proche.
+   Règle : jamais de page copiée-collée où seul le nom change (Google la pénalise). */
+window.CDO.villes = [
+  { slug: "rachat-or-le-chesnay", nom: "Le Chesnay-Rocquencourt", boutique: "versailles" },
+  { slug: "rachat-or-viroflay", nom: "Viroflay", boutique: "versailles" },
+  { slug: "rachat-or-neuilly-sur-seine", nom: "Neuilly-sur-Seine", boutique: "paris-ternes" },
+  { slug: "rachat-or-levallois-perret", nom: "Levallois-Perret", boutique: "paris-ternes" },
+  { slug: "rachat-or-clichy", nom: "Clichy", boutique: "paris-batignolles" },
+  { slug: "rachat-or-guyancourt", nom: "Guyancourt", boutique: "montigny-le-bretonneux" },
+  { slug: "rachat-or-trappes", nom: "Trappes", boutique: "montigny-le-bretonneux" }
+];
+
 /* Reprend tout de suite le dernier cours en direct mis en cache (moins de 10 min),
    pour que la page s'affiche directement avec un cours récent. */
 (function () {
