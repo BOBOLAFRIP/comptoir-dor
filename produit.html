@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Produit | Le Comptoir d'Or</title>
+  <meta name="description" content="Fiche produit : caractéristiques, prix indexé sur le cours de l'or, réservation et retrait en boutique.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Le Comptoir d'Or">
+  <meta property="og:title" content="Produit | Le Comptoir d'Or">
+  <meta property="og:description" content="Fiche produit : caractéristiques, prix indexé sur le cours de l'or, réservation et retrait en boutique.">
+  <meta property="og:image" content="assets/img/boutique-versailles.webp">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- Gabarit fiche produit : un seul fichier pour tous les produits (?ref=...).
+     WordPress : single-product.php de WooCommerce. -->
+<main id="main">
+  <section class="section-sm">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane" style="color:var(--muted)"><a href="index.html" style="color:var(--gold)">Accueil</a><span>›</span><a href="acheter-de-lor.html" style="color:var(--gold)">Acheter de l'or</a><span>›</span><span id="bc-nom"></span></nav>
+      <div class="pdp" id="pdp"></div>
+    </div>
+  </section>
+
+  <section class="bg-cream section-sm">
+    <div class="wrap grid g-3">
+      <div><h4>🔒 Retrait sécurisé</h4><p class="muted small">En boutique, sur rendez-vous, dans un espace discret.</p></div>
+      <div><h4>📜 Facture & certificat</h4><p class="muted small">Conservez-les : ils réduiront l'impôt dû lors d'une future revente.</p></div>
+      <div><h4>↩︎ Rachat au cours du jour</h4><p class="muted small">Nous rachetons à tout moment les produits achetés chez nous comme ailleurs.</p></div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <h2>Produits similaires</h2>
+      <div class="grid g-4" id="similaires"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

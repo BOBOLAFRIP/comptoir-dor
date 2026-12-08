@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acheter de l'or : pièces et lingots au cours du jour | Le Comptoir d'Or</title>
+  <meta name="description" content="Achetez des pièces d'or (Napoléon, Souverain, Krugerrand) et des lingots certifiés LBMA au prix du jour. Réservation en ligne, retrait sécurisé à Paris 17 ou Versailles.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Le Comptoir d'Or">
+  <meta property="og:title" content="Acheter de l'or : pièces et lingots au cours du jour | Le Comptoir d'Or">
+  <meta property="og:description" content="Achetez des pièces d'or (Napoléon, Souverain, Krugerrand) et des lingots certifiés LBMA au prix du jour. Réservation en ligne, retrait sécurisé à Paris 17 ou Versailles.">
+  <meta property="og:image" content="assets/img/boutique-versailles.webp">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span>Acheter de l'or</nav>
+      <h1>Acheter de l'or</h1>
+      <p class="lead">Pièces et lingots d'investissement, prix affichés et indexés sur le cours. Réservez en ligne, réglez et retirez en boutique en toute sécurité.</p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrer le catalogue">
+        <button class="chip" data-filter="all" aria-pressed="true">Tout</button>
+        <button class="chip" data-filter="pieces-or" aria-pressed="false" id="pieces-or">Pièces d'or</button>
+        <button class="chip" data-filter="lingots-or" aria-pressed="false" id="lingots-or">Lingots d'or</button>
+        <button class="chip" data-filter="argent" aria-pressed="false" id="argent">Argent</button>
+        <select id="tri" aria-label="Trier">
+          <option value="">Trier : par défaut</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </div>
+      <div class="grid g-4" id="catalogue"></div>
+      <p class="small muted" style="margin-top:24px">Prix unitaires indicatifs, recalculés sur le cours du <span data-bind="maj"></span>. Le prix est figé au moment de la réservation confirmée par nos équipes.</p>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Comment acheter</span>
+        <h2>Réserver, régler, retirer</h2>
+      </div>
+      <div class="grid g-3 steps">
+        <div class="step"><h3>Réservez</h3><p class="muted">Choisissez vos produits et la boutique de retrait. Nous vous confirmons le prix et la disponibilité par téléphone.</p></div>
+        <div class="step"><h3>Réglez</h3><p class="muted">Par virement bancaire ou carte en boutique. Au-delà de certains montants, un justificatif d'origine des fonds peut être demandé.</p></div>
+        <div class="step"><h3>Retirez</h3><p class="muted">En boutique, sur rendez-vous, avec votre pièce d'identité. Facture et certificat remis avec vos produits.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="investir">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Investir</span>
+        <h2>Pièces ou lingots : que choisir ?</h2>
+        <p><strong>Les pièces</strong> (Napoléon, Souverain…) se revendent facilement, à l'unité, et conviennent aux petits budgets. Leur prix comprend une prime un peu plus élevée que celle des lingots.</p>
+        <p><strong>Les lingots et lingotins</strong> offrent le meilleur prix au gramme, surtout à partir de 50 g. Ils sont certifiés LBMA et accompagnés d'un certificat.</p>
+        <p><strong>L'argent</strong> est plus accessible mais soumis à la TVA de 20 %, et ses prix varient davantage que ceux de l'or.</p>
+        <div class="callout small">L'or d'investissement (pièces et lingots répondant aux critères légaux) est <strong>exonéré de TVA</strong> en France.</div>
+      </div>
+      <div class="grid g-2">
+        <div class="card"><h3>Diversifier</h3><p class="muted small">L'or évolue souvent indépendamment des actions et de l'immobilier.</p></div>
+        <div class="card"><h3>Se protéger</h3><p class="muted small">Il conserve sa valeur dans le temps face à l'inflation.</p></div>
+        <div class="card"><h3>Liquidité</h3><p class="muted small">Il se revend partout dans le monde, à tout moment.</p></div>
+        <div class="card"><h3>Transmettre</h3><p class="muted small">Un patrimoine tangible, simple à transmettre.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2>Besoin d'un conseil avant d'investir ?</h2><p>Nos experts vous aident à choisir selon votre budget et votre horizon.</p></div>
+        <div class="btn-row"><a class="btn btn-dark" href="contact.html?sujet=achat">Prendre rendez-vous</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
