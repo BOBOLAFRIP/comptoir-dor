@@ -141,7 +141,7 @@ window.CDO = {
     { slug: "montigny-le-bretonneux", page: "boutique-montigny-le-bretonneux.html", nom: "Montigny-le-Bretonneux", quartier: "Espace Saint-Quentin",
       bientot: true,
       ouverture: "Décembre 2026",
-      ouvertureDate: "",   // à renseigner, ex. "2026-12-19"
+      ouvertureDate: "2026-12-14",   // rendez-vous possibles à partir du 14/12/2026 (aussi bloqué sur Cal.com)
       adresse: "Centre commercial Espace Saint-Quentin", cp: "78180", ville: "Montigny-le-Bretonneux",
       repere: "Niveau -1, en face du magasin Morgan",
       responsable: "Bernardi",
@@ -267,8 +267,7 @@ window.CDO.rdv = {
       "versailles": "boris-hfiahu/versailles",
       "paris-batignolles": "boris-hfiahu/paris-batignolles",
       "paris-ternes": "boris-hfiahu/paris-ternes",
-      /* Prêt sur Cal.com (masqué) : coller « boris-hfiahu/montigny-le-bretonneux » à l'ouverture. */
-      "montigny-le-bretonneux": ""
+      "montigny-le-bretonneux": "boris-hfiahu/montigny-le-bretonneux"   // créneaux à partir du 14/12/2026
     }
   }
 };
