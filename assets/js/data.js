@@ -264,9 +264,10 @@ window.CDO.rdv = {
   calcom: {
     origin: "https://cal.com",
     liens: {
-      "versailles": "",
-      "paris-batignolles": "",
-      "paris-ternes": "",
+      "versailles": "boris-hfiahu/versailles",
+      "paris-batignolles": "boris-hfiahu/paris-batignolles",
+      "paris-ternes": "boris-hfiahu/paris-ternes",
+      /* Prêt sur Cal.com (masqué) : coller « boris-hfiahu/montigny-le-bretonneux » à l'ouverture. */
       "montigny-le-bretonneux": ""
     }
   }
