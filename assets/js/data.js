@@ -256,6 +256,22 @@ window.CDO.articles = [
     requete: "acheter or pièces ou lingots" }
 ];
 
+/* V2 · Prise de rendez-vous en ligne avec Cal.com (gratuit) : un type de rendez-vous par boutique.
+   Renseigner le lien de chaque boutique, sous la forme « identifiant/type-de-rdv »
+   (ce qui suit cal.com/ dans l'adresse de la page de réservation). Lien vide = pas de réservation
+   en ligne pour cette boutique : le formulaire de demande prend le relais. */
+window.CDO.rdv = {
+  calcom: {
+    origin: "https://cal.com",
+    liens: {
+      "versailles": "",
+      "paris-batignolles": "",
+      "paris-ternes": "",
+      "montigny-le-bretonneux": ""
+    }
+  }
+};
+
 /* V2 · Pages villes (référencement local) : villes voisines sans boutique, une page chacune
    (rachat-or-<ville>.html) avec un contenu propre (trajet, accès). boutique = la plus proche.
    Règle : jamais de page copiée-collée où seul le nom change (Google la pénalise). */
