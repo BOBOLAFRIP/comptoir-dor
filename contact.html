@@ -23,14 +23,26 @@
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span>Contact & rendez-vous</nav>
       <h1>Prendre rendez-vous</h1>
-      <p class="lead">Nous vous rappelons pour confirmer le créneau. Pour une réponse immédiate, appelez-nous ou écrivez-nous sur WhatsApp.</p>
+      <p class="lead">Choisissez votre boutique et votre créneau, ou envoyez-nous une demande. Pour une réponse immédiate, appelez-nous ou écrivez-nous sur WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- V2 · Réservation en ligne (Cal.com). S'affiche dès qu'un lien est renseigné dans data.js (CDO.rdv). -->
+  <section id="reserver" data-calcom>
+    <div class="wrap">
+      <h2>Réserver un créneau en ligne</h2>
+      <p class="muted">Choisissez la boutique, puis le jour et l'heure : votre rendez-vous est confirmé immédiatement, avec un rappel par e-mail.</p>
+      <div class="filters" data-cal-choix role="group" aria-label="Choisir la boutique"></div>
+      <div class="cal-cadre" data-cal-cadre></div>
+      <p class="small muted" style="margin-top:12px">Le calendrier ne s'affiche pas ? <a data-cal-lien href="#" target="_blank" rel="noopener">Ouvrir la page de réservation</a>. Réservation gérée par Cal.com (voir la <a href="confidentialite.html">politique de confidentialité</a>).</p>
     </div>
   </section>
 
   <section>
     <div class="wrap split" style="align-items:start">
-      <!-- WP : Contact Form 7 / WPForms, ou outil d'agenda (Calendly, Amelia, Bookly…) -->
+      <!-- Formulaire de demande : envoyé par WhatsApp ou e-mail (WP : Contact Form 7 / WPForms) -->
       <form class="tool" id="rdv-form" novalidate>
+        <h2 style="margin-top:0;font-size:1.6rem">Envoyer une demande</h2>
         <div class="field-row">
           <div class="field"><label for="f-nom">Nom et prénom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
           <div class="field"><label for="f-tel">Téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
@@ -53,8 +65,8 @@
         </div>
         <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4" placeholder="Décrivez brièvement vos objets (type, nombre, poids si connu)…"></textarea></div>
         <label class="check"><input type="checkbox" required> J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. *</label>
-        <button class="btn btn-gold" type="submit" style="width:100%">Envoyer ma demande</button>
-        <div class="form-ok" role="status">Merci ! Demande enregistrée (démonstration : aucun envoi réel dans cette V1).</div>
+        <button class="btn btn-gold" type="submit" style="width:100%">Préparer ma demande</button>
+        <div class="form-ok" role="status"></div>
       </form>
 
       <div>
