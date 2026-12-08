@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Prendre rendez-vous et nous contacter | Le Comptoir d'Or</title>
+  <meta name="description" content="Prenez rendez-vous pour une estimation gratuite ou une réservation d'or d'investissement dans l'une de nos boutiques. Téléphone, WhatsApp, e-mail.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Le Comptoir d'Or">
+  <meta property="og:title" content="Prendre rendez-vous et nous contacter | Le Comptoir d'Or">
+  <meta property="og:description" content="Prenez rendez-vous pour une estimation gratuite ou une réservation d'or d'investissement dans l'une de nos boutiques. Téléphone, WhatsApp, e-mail.">
+  <meta property="og:image" content="assets/img/boutique-versailles.webp">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span>Contact & rendez-vous</nav>
+      <h1>Prendre rendez-vous</h1>
+      <p class="lead">Nous vous rappelons pour confirmer le créneau. Pour une réponse immédiate, appelez-nous ou écrivez-nous sur WhatsApp.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <!-- WP : Contact Form 7 / WPForms, ou outil d'agenda (Calendly, Amelia, Bookly…) -->
+      <form class="tool" id="rdv-form" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="f-nom">Nom et prénom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+          <div class="field"><label for="f-tel">Téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field-row">
+          <div class="field"><label for="f-sujet">Objet *</label>
+            <select id="f-sujet" name="sujet" required>
+              <option value="vente">Vendre de l'or / estimation</option>
+              <option value="achat">Acheter de l'or</option>
+              <option value="diamant">Diamants, argent, platine</option>
+              <option value="autre">Autre question</option>
+            </select></div>
+          <div class="field"><label for="f-boutique">Boutique</label><select id="f-boutique" name="boutique"></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-date">Date souhaitée</label><input id="f-date" name="date" type="date"></div>
+          <div class="field"><label for="f-creneau">Créneau</label>
+            <select id="f-creneau" name="creneau"><option>Matin</option><option>Début d'après-midi</option><option>Fin d'après-midi</option></select></div>
+        </div>
+        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4" placeholder="Décrivez brièvement vos objets (type, nombre, poids si connu)…"></textarea></div>
+        <label class="check"><input type="checkbox" required> J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. *</label>
+        <button class="btn btn-gold" type="submit" style="width:100%">Envoyer ma demande</button>
+        <div class="form-ok" role="status">Merci ! Demande enregistrée (démonstration : aucun envoi réel dans cette V1).</div>
+      </form>
+
+      <div>
+        <h2>Nous joindre directement</h2>
+        <div class="grid" style="gap:14px">
+          <a class="card" href="tel:+33767852805" style="color:inherit;text-decoration:none"><h4>☎ Téléphone</h4><span data-bind="phone"></span><br><span class="small muted">Du lundi au samedi</span></a>
+          <a class="card" href="https://wa.me/33767852805" rel="noopener" style="color:inherit;text-decoration:none"><h4>✆ WhatsApp</h4><span class="muted">Envoyez une photo de vos objets pour un premier avis.</span></a>
+          <div class="card"><h4>✉ E-mail</h4><span data-bind="email"></span></div>
+        </div>
+        <p class="small muted" style="margin-top:20px">Pour toute vente, munissez-vous d'une pièce d'identité en cours de validité.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="wrap">
+      <h2 class="center" style="margin-bottom:30px">Nos boutiques</h2>
+      <div class="grid g-2" data-boutiques></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

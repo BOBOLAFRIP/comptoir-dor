@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rachat d'argent, de platine et de palladium | Le Comptoir d'Or</title>
+  <meta name="description" content="Rachat d'argenterie, de pièces d'argent, de bijoux en platine et de palladium au cours du jour. Analyse XRF, estimation gratuite, paiement par virement le jour même.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Le Comptoir d'Or">
+  <meta property="og:title" content="Rachat d'argent, de platine et de palladium | Le Comptoir d'Or">
+  <meta property="og:description" content="Rachat d'argenterie, de pièces d'argent, de bijoux en platine et de palladium au cours du jour. Analyse XRF, estimation gratuite, paiement par virement le jour même.">
+  <meta property="og:image" content="assets/img/boutique-versailles.webp">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="vendre-de-lor.html">Vendre de l'or</a><span>›</span>Autres métaux</nav>
+      <h1>Argent, platine et palladium</h1>
+      <p class="lead">Au-delà de l'or, nous rachetons tous vos métaux précieux au cours du jour. Estimation gratuite, analyse XRF devant vous, paiement immédiat par virement.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head center"><span class="eyebrow">Cours en direct</span><h2>Prix du gramme de métal fin</h2><p class="small muted"><span data-bind="statut"></span></p></div>
+      <div class="grid g-3">
+        <div class="card center"><h3>Argent</h3><p class="big-num" data-bind="cours-argent"></p><p class="small muted">/g d'argent fin 999 ‰</p></div>
+        <div class="card center"><h3>Platine</h3><p class="big-num" data-bind="cours-platine"></p><p class="small muted">/g de platine fin 999 ‰</p></div>
+        <div class="card center"><h3>Palladium</h3><p class="big-num" data-bind="cours-palladium"></p><p class="small muted">/g de palladium fin 999 ‰</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="wrap">
+      <div class="section-head center"><span class="eyebrow">Ce que nous rachetons</span><h2>Métal par métal</h2></div>
+      <div class="grid g-3">
+        <div class="card" id="argent">
+          <h3>Argent</h3>
+          <p class="muted">Couverts et argenterie massive, plats, timbales, bijoux, pièces de monnaie, lingots et objets de collection.</p>
+          <ul class="checklist small">
+            <li>925 ‰ (Sterling), 800 ‰, 999 ‰</li>
+            <li>Pièces : 50 F Hercule, 10 F Turin, 5 F Semeuse, Silver Eagle…</li>
+            <li>Poinçon français : <a href="vendre-de-lor.html#poincons">tête de Minerve</a></li>
+          </ul>
+          <p class="small muted">Le métal argenté (plaqué) n'a quasiment pas de valeur métal : nous vous le signalons gratuitement.</p>
+        </div>
+        <div class="card" id="platine">
+          <h3>Platine</h3>
+          <p class="muted">Bagues, alliances, chaînes et montres en platine, souvent confondus avec l'or blanc. Le test XRF fait la différence en quelques secondes.</p>
+          <ul class="checklist small">
+            <li>950 ‰, 900 ‰, 850 ‰</li>
+            <li>Marques étrangères : PT950, PLAT</li>
+            <li>Poinçon français : <a href="vendre-de-lor.html#poincons">tête de chien</a></li>
+          </ul>
+        </div>
+        <div class="card" id="palladium">
+          <h3>Palladium</h3>
+          <p class="muted">Bijoux et alliances en palladium, lingots et pièces. Métal plus rare en bijouterie, il est identifié et dosé par analyse XRF.</p>
+          <ul class="checklist small">
+            <li>950 ‰, 500 ‰</li>
+            <li>Marques : Pd950, PALL</li>
+            <li>Lingots et pièces d'investissement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div class="prose">
+        <span class="eyebrow">Estimation en ligne</span>
+        <h2 style="margin-top:0">Combien valent vos objets ?</h2>
+        <p>Indiquez le métal, le titre et le poids. Pour l'argenterie, pesez sans les parties en acier ou en bois (lames de couteaux, manches).</p>
+        <p class="small muted">Le palladium et le platine se négocient avec des écarts plus larges que l'or : l'offre définitive est faite en boutique.</p>
+      </div>
+      <div class="tool" id="estimateur">
+        <h3>Estimation indicative</h3>
+        <div class="field-row">
+          <div class="field"><label for="est-type">Métal et titre</label>
+            <select id="est-type">
+              <optgroup label="Argent">
+                <option value="argent925">Argent 925‰</option>
+                <option value="argent800">Argent 800‰</option>
+                <option value="argent999">Argent 999‰</option>
+              </optgroup>
+              <optgroup label="Platine">
+                <option value="platine950">Platine 950‰</option>
+                <option value="platine900">Platine 900‰</option>
+                <option value="platine850">Platine 850‰</option>
+              </optgroup>
+              <optgroup label="Palladium">
+                <option value="palladium950">Palladium 950‰</option>
+                <option value="palladium500">Palladium 500‰</option>
+              </optgroup>
+            </select></div>
+          <div class="field"><label for="est-poids">Poids (grammes)</label><input id="est-poids" type="number" min="0" step="1" value="100" inputmode="decimal"></div>
+        </div>
+        <div class="result" id="est-res" aria-live="polite"></div>
+        <p class="notice">Estimation non contractuelle, sur la base des marges de démonstration.</p>
+        <a class="btn btn-gold btn-block" href="contact.html?sujet=vente">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap"><div class="cta-band"><div><h2>Des diamants à faire estimer ?</h2><p>Montés ou non, avec ou sans certificat.</p></div><div class="btn-row"><a class="btn btn-dark" href="diamant.html">Voir le rachat de diamants</a></div></div></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

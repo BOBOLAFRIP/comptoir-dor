@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cours de l'or en direct : prix du gramme 18, 14 et 24 carats | Le Comptoir d'Or</title>
+  <meta name="description" content="Cours de l'or et de l'argent du jour en euros : prix du gramme d'or 24, 22, 18, 14 et 9 carats, de l'once, du lingot d'un kilo et des pièces les plus échangées.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Le Comptoir d'Or">
+  <meta property="og:title" content="Cours de l'or en direct : prix du gramme 18, 14 et 24 carats | Le Comptoir d'Or">
+  <meta property="og:description" content="Cours de l'or et de l'argent du jour en euros : prix du gramme d'or 24, 22, 18, 14 et 9 carats, de l'once, du lingot d'un kilo et des pièces les plus échangées.">
+  <meta property="og:image" content="assets/img/boutique-versailles.webp">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span>Cours de l'or</nav>
+      <h1>Cours de l'or et de l'argent</h1>
+      <p class="lead">Valeur du métal fin en euros : <span data-bind="statut"></span>. Actualisé automatiquement toutes les 5 minutes.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>Prix au gramme selon le titre</h2>
+        <div class="table-scroll" data-cours-table="full"></div>
+        <p class="small muted" style="margin-top:14px">Source : cotation spot internationale en euros (gold-api.com). Les prix 22, 18, 14 et 9 carats sont calculés proportionnellement au titre.</p>
+      </div>
+      <div>
+        <h2>Pièces les plus échangées</h2>
+        <div class="table-scroll"><table class="table" id="pieces-cours"></table></div>
+        <p class="small muted" style="margin-top:14px">Valeur du métal fin. Nos prix d'achat et de vente sont indiqués sur chaque <a href="acheter-de-lor.html">fiche produit</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="wrap prose" style="margin-inline:auto">
+      <h2>Comprendre le cours de l'or</h2>
+      <h3>Valeur métal, prix d'achat, prix de vente</h3>
+      <p>Le cours affiché est la valeur théorique d'un gramme d'or pur. En boutique, le prix de vente d'une pièce ou d'un lingot ajoute une <strong>prime</strong> (frais de fabrication, rareté, demande), et le prix de rachat retire une marge qui couvre l'analyse, l'affinage et la sécurité. Nous affichons les deux pour que vous puissiez comparer.</p>
+      <h3>Comment calculer la valeur d'un bijou ?</h3>
+      <p>Multipliez le poids par le titre, puis par le cours. Exemple : une chaîne de 10 g en or 18 carats contient 10 × 0,750 = 7,5 g d'or fin. Au cours de <span data-bind="cours-or"></span>/g, la valeur métal est donc d'environ 7,5 × ce cours.</p>
+      <h3>Pourquoi le cours bouge-t-il ?</h3>
+      <p>Le prix de l'or dépend de l'offre et de la demande mondiales, du dollar, des taux d'intérêt et du contexte économique. Il est coté en dollars par once (31,1 g) : un dollar qui baisse fait souvent baisser le prix en euros.</p>
+      <div class="btn-row" style="margin-top:24px"><a class="btn btn-gold" href="vendre-de-lor.html#estimation">Estimer mon or</a><a class="btn btn-ghost" href="contact.html">Prendre rendez-vous</a></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  // Tableau des pièces (WP : shortcode [cdo_cours_pieces])
+  (function () {
+    const { produits } = window.CDO, { valeurMetal, eur, num, onCours } = window.CDO.calc;
+    const refs = ["napoleon-20-francs", "marianne-coq-20-francs", "vreneli-20-francs-suisse", "souverain", "krugerrand", "50-pesos", "silver-eagle"];
+    const rows = refs.map(r => produits.find(p => p.ref === r)).filter(Boolean);
+    onCours(() => {
+      document.getElementById("pieces-cours").innerHTML =
+        `<thead><tr><th>Pièce</th><th class="num">Métal fin</th><th class="num">Valeur métal</th></tr></thead><tbody>` +
+        rows.map(p => `<tr><td><a href="produit.html?ref=${p.ref}">${p.nom}</a></td><td class="num">${num(p.fin, 2)} g</td><td class="num"><strong>${eur(valeurMetal(p))}</strong></td></tr>`).join("") + `</tbody>`;
+    });
+  })();
+</script>
+</body>
+</html>

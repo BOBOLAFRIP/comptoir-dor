@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fiscalité de la vente d'or : taxe forfaitaire ou plus-value | Le Comptoir d'Or</title>
+  <meta name="description" content="Taxe forfaitaire de 11,5 % ou impôt sur la plus-value : comprenez la fiscalité de la vente de pièces et lingots d'or et simulez le régime le plus avantageux.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Le Comptoir d'Or">
+  <meta property="og:title" content="Fiscalité de la vente d'or : taxe forfaitaire ou plus-value | Le Comptoir d'Or">
+  <meta property="og:description" content="Taxe forfaitaire de 11,5 % ou impôt sur la plus-value : comprenez la fiscalité de la vente de pièces et lingots d'or et simulez le régime le plus avantageux.">
+  <meta property="og:image" content="assets/img/boutique-versailles.webp">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="faq.html">Guide</a><span>›</span>Fiscalité</nav>
+      <h1>Fiscalité de la vente d'or</h1>
+      <p class="lead">Deux régimes possibles pour les pièces et lingots. Le simulateur vous indique le plus avantageux.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div class="prose">
+        <h2 style="margin-top:0">Les deux régimes</h2>
+        <h3>1. La taxe forfaitaire (par défaut)</h3>
+        <p><strong>11,5 % du prix de vente</strong> (11 % + 0,5 % de CRDS), quel que soit le gain. C'est le régime appliqué si vous n'avez pas de justificatif d'achat.</p>
+        <h3>2. Le régime des plus-values (sur option)</h3>
+        <p>Si vous pouvez prouver le prix et la date d'achat (facture, relevé bancaire, acte de succession…), vous pouvez choisir d'être imposé sur le <strong>gain réalisé</strong> : 36,2 % (19 % d'impôt + 17,2 % de prélèvements sociaux).</p>
+        <ul>
+          <li>Abattement de <strong>5 % par année</strong> de détention au-delà de la deuxième.</li>
+          <li><strong>Exonération totale</strong> après 22 ans de détention.</li>
+          <li>Aucun impôt si vous vendez à perte.</li>
+        </ul>
+        <h3>Et les bijoux ?</h3>
+        <p>Les bijoux relèvent en principe d'un régime distinct, avec une exonération pour les cessions de faible montant. Les débris et l'or vendu pour être fondu peuvent être traités comme des métaux précieux. Nous vous indiquons le régime applicable avant la vente.</p>
+        <div class="callout warn small">Informations générales données à la date de publication. Les taux et seuils doivent être vérifiés chaque année (loi de finances). En cas de doute, consultez un conseiller fiscal.</div>
+      </div>
+
+      <div class="tool" id="fiscal">
+        <h3>Simulateur</h3>
+        <div class="field"><label for="fis-vente">Prix de vente (€)</label><input id="fis-vente" type="number" min="0" step="10" value="10000"></div>
+        <div class="field"><label for="fis-justif">Avez-vous un justificatif d'achat ?</label>
+          <select id="fis-justif"><option value="oui">Oui</option><option value="non">Non</option></select></div>
+        <div class="field-row">
+          <div class="field" id="fis-achat-wrap"><label for="fis-achat">Prix d'achat (€)</label><input id="fis-achat" type="number" min="0" step="10" value="6000"></div>
+          <div class="field" id="fis-ans-wrap"><label for="fis-ans">Années de détention</label><input id="fis-ans" type="number" min="0" max="40" value="8"></div>
+        </div>
+        <div class="result-grid" id="fis-res" aria-live="polite"></div>
+        <p class="notice">Simulation indicative pour les pièces et lingots d'or détenus par un particulier résidant en France.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
