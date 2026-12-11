@@ -152,6 +152,15 @@ window.CDO = {
       responsable: "Bernardi",
       photo: "",
       horaires: [["Lundi – Samedi", "10h00 – 20h00"], ["Accueil", "Sur rendez-vous uniquement"]],
+      /* Horaires exceptionnels (affichés jusqu'à « fin » inclus, puis masqués automatiquement).
+         Source : espacestquentin.com/informations (relevé le 11/12/2026). Le dimanche 13/12 est avant l'ouverture.
+         « jours » sert au statut « Ouvert / Fermé » de l'accueil ces jours-là. */
+      horairesSpeciaux: {
+        titre: "Horaires de Noël",
+        fin: "2026-12-31",
+        lignes: [["Dimanches 20 et 27 décembre", "10h00 – 19h00"], ["Jeudis 24 et 31 décembre", "10h00 – 18h00"]],
+        jours: { "2026-12-20": "10h00 – 19h00", "2026-12-24": "10h00 – 18h00", "2026-12-27": "10h00 – 19h00", "2026-12-31": "10h00 – 18h00" }
+      },
       acces: "Gare de Saint-Quentin-en-Yvelines (RER C, Transilien N et U), juste à côté du centre commercial. Parking du centre." }
   ]
 };
