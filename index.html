@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <!-- Polices du logo, limitées aux seules lettres utilisées (quelques Ko) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&text=LeComptoirD%E2%80%99OrAchatV-&display=block">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=20261211m">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=20261211n">
 </head>
 <body>
 
@@ -62,67 +62,23 @@
       <div class="hero-txt">
         <p class="eyebrow">Versailles · Paris 17 · Saint-Quentin-en-Yvelines</p>
         <h1>Combien vaut votre or <em>aujourd'hui</em>&nbsp;?</h1>
-        <p class="lead">Une estimation en 10 secondes ici, une offre écrite en 30 minutes en boutique, un virement instantané si vous acceptez. Vous êtes libre de refuser.</p>
+        <p class="lead">Une estimation en 10 secondes un peu plus bas, une offre écrite en 30 minutes en boutique, un virement instantané si vous acceptez. Vous êtes libre de refuser.</p>
         <ul class="hero-proofs">
           <li><b data-bind="score">5,0</b><span>sur <span data-bind="count">33</span> avis Google</span></li>
           <li><b><span data-bind="years">15</span> ans</b><span>d'expertise</span></li>
           <li><b>0 €</b><span>pour l'analyse et la pesée</span></li>
         </ul>
+        <div class="hero-btns">
+          <a class="btn btn-gold" href="#estimation">Estimer mon or <span class="hero-down" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost light" href="contact.html?sujet=vente">Prendre rendez-vous</a>
+        </div>
       </div>
 
-      <!-- Estimateur -->
-      <div class="est" id="estimation">
-        <div class="est-tabs" role="tablist" aria-label="Type d'objet">
-          <button role="tab" aria-selected="true" data-tab="bijoux">Bijoux & débris</button>
-          <button role="tab" aria-selected="false" data-tab="pieces">Pièces</button>
-          <button role="tab" aria-selected="false" data-tab="lingots">Lingots</button>
-        </div>
-
-        <div class="est-pane" data-pane="bijoux">
-          <label>Titre (gravé dans le poinçon)
-            <div class="chips" data-group="titre">
-              <button type="button" data-v="18" aria-pressed="true">18 carats <small>750</small></button>
-              <button type="button" data-v="14" aria-pressed="false">14 ct <small>585</small></button>
-              <button type="button" data-v="9" aria-pressed="false">9 ct <small>375</small></button>
-              <button type="button" data-v="22" aria-pressed="false">22 ct <small>916</small></button>
-              <button type="button" data-v="24" aria-pressed="false">24 ct <small>999</small></button>
-            </div>
-          </label>
-          <label for="est-poids">Poids
-            <div class="field-unit"><input id="est-poids" type="number" inputmode="decimal" min="0" step="0.1" value="10"><span>grammes</span></div>
-          </label>
-        </div>
-
-        <div class="est-pane" data-pane="pieces" hidden>
-          <label for="est-piece">Pièce
-            <select id="est-piece"></select>
-          </label>
-          <label for="est-qte">Quantité
-            <div class="stepper"><button type="button" data-step="-1" aria-label="Retirer une pièce">−</button><input id="est-qte" type="number" inputmode="numeric" min="1" value="1"><button type="button" data-step="1" aria-label="Ajouter une pièce">+</button></div>
-          </label>
-        </div>
-
-        <div class="est-pane" data-pane="lingots" hidden>
-          <label>Poids du lingot
-            <div class="chips" data-group="lingot">
-              <button type="button" data-v="10" aria-pressed="false">10 g</button>
-              <button type="button" data-v="50" aria-pressed="false">50 g</button>
-              <button type="button" data-v="100" aria-pressed="true">100 g</button>
-              <button type="button" data-v="250" aria-pressed="false">250 g</button>
-              <button type="button" data-v="500" aria-pressed="false">500 g</button>
-              <button type="button" data-v="1000" aria-pressed="false">1 kg</button>
-            </div>
-          </label>
-        </div>
-
-        <div class="est-out" aria-live="polite">
-          <span class="est-label">Estimation minimale</span>
-          <strong class="est-val" data-est-val>…</strong>
-          <span class="est-detail" data-est-detail></span>
-        </div>
-        <a class="btn btn-gold btn-block" href="contact.html?sujet=vente">Faire confirmer en boutique</a>
-        <p class="est-note">Calcul prudent sur le cours du jour : l'offre écrite en boutique est égale ou supérieure.</p>
-      </div>
+      <!-- Visuel (l'estimateur est plus bas, dans sa propre section) -->
+      <figure class="hero-visual">
+        <img src="assets/img/service-bijoux.webp" alt="Bijoux en or présentés en boutique" width="800" height="533" fetchpriority="high">
+        <figcaption><b>Estimation gratuite</b><span>Analyse et pesée devant vous, sans engagement</span></figcaption>
+      </figure>
     </div>
     <div class="wrap hero-trust">
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Registre de police et bordereau légal</span>
@@ -153,6 +109,74 @@
         <div class="mini-prods" data-mini-prods></div>
         <span class="path-cta">Voir tout le catalogue →</span>
       </a>
+    </div>
+  </section>
+
+  <!-- ============ ESTIMATEUR ============ -->
+  <section class="sec sec-cream sec-est">
+    <div class="wrap est-grid">
+      <div class="est-intro">
+        <p class="eyebrow">Estimation en ligne</p>
+        <h2>Combien valent vos bijoux&nbsp;?</h2>
+        <p>Choisissez le titre gravé dans le poinçon et indiquez le poids&nbsp;: l'estimation se calcule en direct sur le cours du jour.</p>
+        <ul class="est-steps">
+          <li><b>1</b><span>Le titre&nbsp;: 18 carats (750) est le plus courant en France.</span></li>
+          <li><b>2</b><span>Le poids&nbsp;: une balance de cuisine suffit pour une première idée.</span></li>
+          <li><b>3</b><span>En boutique&nbsp;: pesée et test devant vous, offre écrite égale ou supérieure.</span></li>
+        </ul>
+      </div>
+    <div class="est" id="estimation">
+      <div class="est-tabs" role="tablist" aria-label="Type d'objet">
+        <button role="tab" aria-selected="true" data-tab="bijoux">Bijoux & débris</button>
+        <button role="tab" aria-selected="false" data-tab="pieces">Pièces</button>
+        <button role="tab" aria-selected="false" data-tab="lingots">Lingots</button>
+      </div>
+
+      <div class="est-pane" data-pane="bijoux">
+        <label>Titre (gravé dans le poinçon)
+          <div class="chips" data-group="titre">
+            <button type="button" data-v="18" aria-pressed="true">18 carats <small>750</small></button>
+            <button type="button" data-v="14" aria-pressed="false">14 ct <small>585</small></button>
+            <button type="button" data-v="9" aria-pressed="false">9 ct <small>375</small></button>
+            <button type="button" data-v="22" aria-pressed="false">22 ct <small>916</small></button>
+            <button type="button" data-v="24" aria-pressed="false">24 ct <small>999</small></button>
+          </div>
+        </label>
+        <label for="est-poids">Poids
+          <div class="field-unit"><input id="est-poids" type="number" inputmode="decimal" min="0" step="0.1" value="10"><span>grammes</span></div>
+        </label>
+      </div>
+
+      <div class="est-pane" data-pane="pieces" hidden>
+        <label for="est-piece">Pièce
+          <select id="est-piece"></select>
+        </label>
+        <label for="est-qte">Quantité
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Retirer une pièce">−</button><input id="est-qte" type="number" inputmode="numeric" min="1" value="1"><button type="button" data-step="1" aria-label="Ajouter une pièce">+</button></div>
+        </label>
+      </div>
+
+      <div class="est-pane" data-pane="lingots" hidden>
+        <label>Poids du lingot
+          <div class="chips" data-group="lingot">
+            <button type="button" data-v="10" aria-pressed="false">10 g</button>
+            <button type="button" data-v="50" aria-pressed="false">50 g</button>
+            <button type="button" data-v="100" aria-pressed="true">100 g</button>
+            <button type="button" data-v="250" aria-pressed="false">250 g</button>
+            <button type="button" data-v="500" aria-pressed="false">500 g</button>
+            <button type="button" data-v="1000" aria-pressed="false">1 kg</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="est-out" aria-live="polite">
+        <span class="est-label">Estimation minimale</span>
+        <strong class="est-val" data-est-val>…</strong>
+        <span class="est-detail" data-est-detail></span>
+      </div>
+      <a class="btn btn-gold btn-block" href="contact.html?sujet=vente">Faire confirmer en boutique</a>
+      <p class="est-note">Calcul prudent sur le cours du jour : l'offre écrite en boutique est égale ou supérieure.</p>
+    </div>
     </div>
   </section>
 
@@ -216,6 +240,6 @@
 </nav>
 
 <script src="assets/js/data.js?v=20261211m"></script>
-<script src="assets/js/accueil.js?v=20261211m"></script>
+<script src="assets/js/accueil.js?v=20261211n"></script>
 </body>
 </html>
