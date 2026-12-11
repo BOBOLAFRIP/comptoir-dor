@@ -48,25 +48,30 @@
 
   const isCurrent = (h) => h.split("#")[0] === page ? ' aria-current="page"' : "";
 
+  // Bandeau des cours : même contenu et même présentation que sur l'accueil (accueil.js)
   const tickerItems = () => {
-    const items = [
+    const live = D.cours.source === "direct";
+    const maj = live
+      ? `En direct · ${new Date(D.cours.updated).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
+      : D.cours.chargement ? "Mise à jour…" : `Cours du ${new Date(D.cours.updated).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
+    const items = `<span class="ticker-item ticker-live${live ? " is-live" : ""}"><span class="dot" aria-hidden="true"></span>${maj}</span>` + [
       ["Or 24k", eur(D.cours.or) + "/g"],
       ["Or 18k", eur(coursGramme("18")) + "/g"],
       ["Or 14k", eur(coursGramme("14")) + "/g"],
-      ["Lingot 1kg", eur(D.cours.or * 1000, 0)],
+      ["Lingot 1 kg", eur(D.cours.or * 1000, 0)],
       ["Once", eur(D.cours.or * 31.1035, 0)],
       ["Napoléon", eur(D.cours.or * 5.806)],
       ["Souverain", eur(D.cours.or * 7.322)],
       ["Argent", eur(D.cours.argent) + "/g"]
-    ].map(([l, v]) => `<div class="ticker-item"><span class="ticker-name">${l}</span><span class="ticker-val">${v}</span></div>`).join("");
-    return items + items; // dupliqué pour un défilement continu
+    ].map(([l, v]) => `<span class="ticker-item"><span class="ticker-name">${l}</span><span class="ticker-val">${v}</span></span>`).join("");
+    return `<div class="ticker-group">${items}</div><div class="ticker-group" aria-hidden="true">${items}</div>`; // dupliqué pour un défilement continu
   };
 
   const header = `
   <a class="skip" href="#main">Aller au contenu</a>
-  <div class="topbar"><div class="topbar-row">
-    <div class="ticker-wrap" aria-label="Cours des métaux précieux"><div class="ticker-track"></div></div>
-  </div></div>
+  <div class="topbar">
+    <a class="ticker-wrap" href="cours-de-lor.html" aria-label="Cours des métaux précieux : voir le détail"><div class="ticker-track"></div></a>
+  </div>
   <header class="site-header"><div class="wrap">
     <a class="logo" href="index.html" aria-label="${D.site.name}, accueil">
       <span class="brand" aria-hidden="true"><span class="brand-t">Le Comptoir D’Or</span><span class="brand-s">Achat - Vente</span></span>
