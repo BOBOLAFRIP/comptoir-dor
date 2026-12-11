@@ -369,6 +369,15 @@ section { padding: 84px 0; }
 .prose li { margin-bottom: .4em; }
 /* Poinçons (WP : bloc liste ou champ répéteur ACF) */
 .pc-list { list-style: none; padding: 0; margin: 0; }
+/* Poinçons : l'essentiel visible, la liste complète repliée */
+.pc-essentiel { max-width: 720px; margin-inline: auto; }
+.pc-more { margin-top: 28px; }
+.pc-more > summary { display: block; width: max-content; max-width: 100%; margin: 0 auto; padding: .85em 1.5em; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; font-size: .95rem; cursor: pointer; list-style: none; text-align: center; }
+.pc-more > summary::-webkit-details-marker { display: none; }
+.pc-more > summary::after { content: " +"; }
+.pc-more[open] > summary::after { content: " –"; }
+.pc-more > summary:hover { border-color: var(--gold); color: var(--gold); }
+.pc-more-t { text-align: center; margin: 40px 0 20px; }
 .pc-list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line, #e8e2d4); }
 .pc-list li:last-child { border-bottom: 0; }
 .pc-list img { width: 76px; height: 62px; object-fit: contain; mix-blend-mode: multiply; }
