@@ -1,6 +1,6 @@
 /* =========================================================
-   LE COMPTOIR D'OR · MAQUETTE V3 (page d'accueil)
-   Même charte que la V2 (marine + or, Cormorant + Inter),
+   LE COMPTOIR D'OR · PAGE D'ACCUEIL
+   Même charte que le reste du site (marine + or, Cormorant + Inter),
    plus d'air, des chiffres plus lisibles, l'action en premier.
    ========================================================= */
 :root {
@@ -97,7 +97,7 @@ p { margin: 0 0 1em; }
   background:
     radial-gradient(800px 500px at 85% 10%, rgba(212,176,98,.16), transparent 60%),
     linear-gradient(180deg, var(--navy) 0%, #0f1420 100%); }
-.hero::after { content: ""; position: absolute; inset: 0; background: url("../assets/img/boutique-ternes.webp") right center / cover no-repeat; opacity: .07; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background: url("../img/boutique-ternes.webp") right center / cover no-repeat; opacity: .07; pointer-events: none; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
 .hero h1 { color: #fff; }
 .hero h1 em { color: var(--gold-2); font-style: italic; }
