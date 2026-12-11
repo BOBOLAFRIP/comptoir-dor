@@ -1,6 +1,6 @@
 /* =========================================================
-   LE COMPTOIR D'OR · MAQUETTE V3
-   Réutilise les données de la V2 (assets/js/data.js) :
+   LE COMPTOIR D'OR · PAGE D'ACCUEIL
+   Réutilise les données du site (assets/js/data.js) :
    cours, marges, pièces, produits, boutiques, avis, articles.
    ========================================================= */
 (function () {
@@ -120,7 +120,7 @@
       const p = D.produits.find(x => x.ref === r);
       const prix = p.fin * D.cours[p.metal] * (1 + p.prime) * (p.tva ? 1.2 : 1);
       const img = (D.photos[r] || [])[0];
-      return `<div class="mini-prod">${img ? `<img src="../assets/img/produits/${img}.jpg" alt="" loading="lazy">` : ""}<span>${esc(p.nom)}</span><b>${eur(prix, 0)}</b></div>`;
+      return `<div class="mini-prod">${img ? `<img src="assets/img/produits/${img}.jpg" alt="" loading="lazy">` : ""}<span>${esc(p.nom)}</span><b>${eur(prix, 0)}</b></div>`;
     }).join("");
   }
 
@@ -159,9 +159,9 @@
     $("[data-shops]").innerHTML = D.boutiques.map(b => {
       const s = statut(b);
       const img = b.photo
-        ? `<div class="shop-img" style="background-image:url('../${b.photo}')">`
+        ? `<div class="shop-img" style="background-image:url('${b.photo}')">`
         : `<div class="shop-img ph">${esc(b.quartier)}`;
-      return `<a class="shop" href="../${b.page}">
+      return `<a class="shop" href="${b.page}">
         ${img}<span class="status ${s.cls}">${esc(s.txt)}</span></div>
         <div class="shop-body">
           <h3>${esc(b.nom)}</h3>
@@ -176,6 +176,18 @@
   $("[data-reviews]").innerHTML = D.site.avis.slice(0, 3).map(a =>
     `<figure class="review"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« ${esc(a.texte)} »</blockquote><figcaption>${esc(a.nom)} · avis Google</figcaption></figure>`
   ).join("");
+
+  /* ---------- Données structurées Google (comme site.js sur les autres pages) ---------- */
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "Organization", name: D.site.name,
+    url: new URL(".", location.href).href, logo: new URL("assets/img/logo.webp", location.href).href,
+    telephone: D.site.phoneIntl, email: D.site.email, sameAs: [D.site.instagram, D.site.facebook],
+    location: D.boutiques.filter(b => !b.bientot).map(b => ({ "@type": "Store", name: `${D.site.name} ${b.nom}`,
+      address: { "@type": "PostalAddress", streetAddress: b.adresse, postalCode: b.cp, addressLocality: b.ville, addressCountry: "FR" } }))
+  });
+  document.head.appendChild(ld);
 
   /* ---------- Démarrage ---------- */
   boutiques();
