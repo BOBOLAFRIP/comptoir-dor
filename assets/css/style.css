@@ -680,3 +680,25 @@ a.note-google.on-dark:hover { border-color: rgba(212, 176, 98, .5); }
 #reserver + section { padding-top: 0; }
 .form-ok { font-weight: 500; color: var(--text); background: var(--cream); }
 .form-ok .btn-row { margin: 0; }
+
+/* Bandeau : flèche de tendance (dernier mouvement du cours en direct) */
+.tk-dir { font-size: .6rem; line-height: 1; margin-left: -5px; padding: 3px 4px; border-radius: 4px; }
+.tk-dir.up { color: #075224; }
+.tk-dir.down { color: #8f1d16; }
+.tk-dir.flash.up { animation: tk-flash-up 3s ease-out; }
+.tk-dir.flash.down { animation: tk-flash-down 3s ease-out; }
+@keyframes tk-flash-up { 0%, 35% { background: #1f8a4c; color: #fff; } 100% { background: transparent; } }
+@keyframes tk-flash-down { 0%, 35% { background: #c0392b; color: #fff; } 100% { background: transparent; } }
+
+/* En-tête : badge de la note Google, à côté du logo */
+.g-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; line-height: 1; color: #fff; padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .18); }
+.g-badge-top { display: flex; align-items: center; gap: 7px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .04em; }
+.g-badge-top i { width: 1.5px; height: 12px; background: rgba(255, 255, 255, .6); }
+.g-badge-g { font-family: "Product Sans", Arial, sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; }
+.g-badge-g span:nth-child(1), .g-badge-g span:nth-child(4) { color: #4285F4; }
+.g-badge-g span:nth-child(2), .g-badge-g span:nth-child(6) { color: #EA4335; }
+.g-badge-g span:nth-child(3) { color: #FBBC05; }
+.g-badge-g span:nth-child(5) { color: #34A853; }
+@media (max-width: 1100px) { .hd-logo { margin-right: 0 !important; } .g-badge { margin-right: auto; } }
+@media (max-width: 640px) { .g-badge { padding-left: 12px; gap: 3px; } .g-badge-top { font-size: .66rem; gap: 5px; } .g-badge-top i { height: 10px; } .g-badge-g { font-size: .9rem; } }
+@media (max-width: 380px) { .g-badge-top b:first-child, .g-badge-top i { display: none; } }
