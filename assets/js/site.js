@@ -9,6 +9,14 @@
   D.boutiques.forEach(b => { if (b.bientot && b.ouvertureDate && auj >= b.ouvertureDate) b.bientot = false; });
   /* Libellé des boutiques pas encore ouvertes : « Ouverture en décembre 2026 » si la date est connue. */
   const soon = b => b.ouverture ? `Ouverture ${/^\d/.test(b.ouverture) ? "le" : "en"} ${b.ouverture.toLowerCase()}` : "Ouverture prochaine";
+  // Liste des horaires d'une boutique, avec ses horaires exceptionnels (Noël…) tant qu'ils sont d'actualité
+  const horairesHtml = b => {
+    const li = h => `<li><span>${h[0]}</span><span>${h[1]}</span></li>`;
+    const sp = b.horairesSpeciaux;
+    const extra = sp && auj <= sp.fin
+      ? `<li class="hours-special-title"><span>🎄 ${sp.titre}</span></li>${sp.lignes.map(h => li(h).replace("<li>", '<li class="hours-special">')).join("")}` : "";
+    return b.horaires.map(li).join("") + extra;
+  };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const eur = (n, dec = 2) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -419,7 +427,7 @@
           <span class="tag${b.bientot ? " tag-soon" : ""}">${b.bientot ? soon(b) : b.quartier}</span>
           <h3>${b.nom}</h3>
           <div>${b.adresse}<br>${b.cp} ${b.ville}${b.repere ? `<br><span class="small muted">${b.repere}</span>` : ""}</div>
-          <ul class="hours">${b.horaires.map(h => `<li><span>${h[0]}</span><span>${h[1]}</span></li>`).join("")}</ul>
+          <ul class="hours">${horairesHtml(b)}</ul>
           <div class="btn-row">
             <a class="btn btn-dark" href="${b.page}">${b.bientot ? "En savoir plus" : "Voir la boutique"}</a>
             ${b.bientot
@@ -438,7 +446,7 @@
     $$("[data-shop]").forEach(el => {
       const k = el.dataset.shop;
       if (k === "adresse") el.innerHTML = `${b.adresse}<br>${b.cp} ${b.ville}${b.repere ? `<br><span class="small muted">${b.repere}</span>` : ""}`;
-      if (k === "horaires") el.innerHTML = b.horaires.map(h => `<li><span>${h[0]}</span><span>${h[1]}</span></li>`).join("");
+      if (k === "horaires") el.innerHTML = horairesHtml(b);
       if (k === "acces") el.textContent = b.acces;
       if (k === "itineraire") el.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
       if (k === "rdv") {
