@@ -145,6 +145,10 @@
     const d = now.getDay(), min = now.getHours() * 60 + now.getMinutes();
     const planning = {};
     b.horaires.forEach(([lbl, h]) => joursDe(lbl).forEach(j => planning[j] = { txt: h, c: creneaux(h) }));
+    // Horaires exceptionnels (Noël…) : remplacent les horaires habituels ce jour-là
+    const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const special = b.horairesSpeciaux?.jours?.[iso];
+    if (special) planning[d] = { txt: special, c: creneaux(special) };
     const today = planning[d];
     if (today) {
       const en = today.c.find(([a, z]) => min >= a && min < z);
@@ -158,6 +162,7 @@
     }
     return { cls: "", txt: "Sur rendez-vous" };
   }
+  const iso = (n = new Date()) => `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
   function boutiques() {
     $("[data-shops]").innerHTML = D.boutiques.map(b => {
       const s = statut(b);
@@ -171,6 +176,7 @@
           <p>${esc(b.adresse)}, ${esc(b.cp)} ${esc(b.ville)}</p>
           ${b.repere ? `<p>${esc(b.repere)}</p>` : ""}
           <p class="shop-when">${esc(b.horaires[0][0])} · ${esc(b.horaires[0][1])}</p>
+          ${b.horairesSpeciaux && iso() <= b.horairesSpeciaux.fin ? `<p class="shop-when shop-special">🎄 ${esc(b.horairesSpeciaux.titre)} : ${b.horairesSpeciaux.lignes.map(([j, h]) => `${esc(j.toLowerCase())} ${esc(h)}`).join(" · ")}</p>` : ""}
         </div></a>`;
     }).join("");
   }
