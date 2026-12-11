@@ -242,14 +242,13 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Bandeau : flèche de tendance (dernier mouvement du cours en direct) */
-.tk-dir { font-size: .6rem; line-height: 1; margin-left: -5px; padding: 3px 4px; border-radius: 4px; }
-.tk-dir.up { color: #075224; }
-.tk-dir.down { color: #8f1d16; }
-.tk-dir.flash.up { animation: tk-flash-up 3s ease-out; }
-.tk-dir.flash.down { animation: tk-flash-down 3s ease-out; }
-@keyframes tk-flash-up { 0%, 35% { background: #1f8a4c; color: #fff; } 100% { background: transparent; } }
-@keyframes tk-flash-down { 0%, 35% { background: #c0392b; color: #fff; } 100% { background: transparent; } }
+/* Bandeau : le chiffre entier passe en vert (hausse) ou en rouge (baisse) selon le dernier mouvement du cours */
+.tk-px { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 6px; line-height: 1.1; transition: background-color .5s, color .5s; }
+.tk-px.up { background: #1e7d43; color: #fff; }
+.tk-px.down { background: #b3261e; color: #fff; }
+.tk-px i { font-style: normal; font-size: .62rem; }
+.tk-px.flash { animation: tk-pop 1.4s ease-out; }
+@keyframes tk-pop { 0% { transform: scale(1.1); box-shadow: 0 0 0 0 rgba(255, 255, 255, .85); } 100% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); } }
 
 /* En-tête : badge de la note Google, à côté du logo */
 .g-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; line-height: 1; color: #fff; padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .18); }
