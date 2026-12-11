@@ -35,16 +35,17 @@
       ? `En direct · ${new Date(D.cours.updated).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
       : `Cours du ${new Date(D.cours.updated).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
     // Bandeau défilant (mêmes valeurs que la V2), dupliqué pour une boucle continue
+    const T = D.tendance;
     const items = `<span class="tk-item tk-live${live ? " is-live" : ""}"><span class="dot" aria-hidden="true"></span>${maj}</span>` + [
-      ["Or 24k", eur(or) + "/g"],
-      ["Or 18k", eur(or * D.titres["18"]) + "/g"],
-      ["Or 14k", eur(or * D.titres["14"]) + "/g"],
-      ["Lingot 1 kg", eur(or * 1000, 0)],
-      ["Once", eur(or * OZ, 0)],
-      ["Napoléon", eur(or * 5.806)],
-      ["Souverain", eur(or * 7.322)],
-      ["Argent", eur(D.cours.argent) + "/g"]
-    ].map(([l, v]) => `<span class="tk-item"><span class="tk-name">${l}</span><b>${v}</b></span>`).join("");
+      ["Or 24k", eur(or) + "/g", "or"],
+      ["Or 18k", eur(or * D.titres["18"]) + "/g", "or"],
+      ["Or 14k", eur(or * D.titres["14"]) + "/g", "or"],
+      ["Lingot 1 kg", eur(or * 1000, 0), "or"],
+      ["Once", eur(or * OZ, 0), "or"],
+      ["Napoléon", eur(or * 5.806), "or"],
+      ["Souverain", eur(or * 7.322), "or"],
+      ["Argent", eur(D.cours.argent) + "/g", "argent"]
+    ].map(([l, v, m]) => `<span class="tk-item"><span class="tk-name">${l}</span><b>${v}</b>${live ? T.fleche(m) : ""}</span>`).join("");
     $("[data-ticker]").innerHTML = `<div class="tk-group">${items}</div><div class="tk-group" aria-hidden="true">${items}</div>`;
     estimer();
     miniProduits();
@@ -56,7 +57,9 @@
       const [au, ag] = await Promise.all([lire("XAU"), lire("XAG")]);
       const or = au.price / OZ, argent = ag.price / OZ;
       if (!(or > 20 && or < 1000 && argent > 0.1 && argent < 50)) throw new Error("cours hors limites");
-      Object.assign(D.cours, { or, argent, updated: new Date().toISOString(), source: "direct" });
+      Object.assign(D.cours, { or, argent, updated: au.updatedAt || new Date().toISOString(), source: "direct" });
+      D.tendance.noter("or", or);
+      D.tendance.noter("argent", argent);
     } catch (e) { /* on garde le cours de secours de data.js */ }
     afficherCours();
   }
@@ -193,6 +196,8 @@
   boutiques();
   afficherCours();
   lireCours();
-  setInterval(lireCours, D.live.refreshMin * 60 * 1000);
+  // Toutes les minutes, seulement quand l'onglet est visible ; relecture immédiate au retour sur l'onglet
+  setInterval(() => { if (!document.hidden) lireCours(); }, D.live.refreshMin * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) lireCours(); });
   setInterval(boutiques, 60 * 1000);
 })();
