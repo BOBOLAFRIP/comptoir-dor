@@ -13,7 +13,11 @@
   <meta property="og:description" content="Cours de l'or et de l'argent du jour en euros : prix du gramme d'or 24, 22, 18, 14 et 9 carats, de l'once, du lingot d'un kilo et des pièces les plus échangées.">
   <meta property="og:image" content="assets/img/boutique-versailles.webp">
   <meta property="og:locale" content="fr_FR">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261211p">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&text=LeComptoirD%E2%80%99OrAchatV-&display=block">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261211q">
 </head>
 <body>
 <div id="site-header"></div>
@@ -35,42 +39,12 @@
         <h2>Cours de l'or en euros</h2>
         <p class="muted">Prix de l'once d'or (31,1 g) en euros, en temps réel. Choisissez la période sous le graphique.</p>
       </div>
-      <div class="or-chart">
-        <div class="tradingview-widget-container" style="height:100%;width:100%">
-          <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
-          {
-            "symbols": [["Or (€ / once)", "OANDA:XAUEUR|1D"]],
-            "chartOnly": false,
-            "width": "100%",
-            "height": "100%",
-            "locale": "fr",
-            "colorTheme": "light",
-            "autosize": true,
-            "showVolume": false,
-            "showMA": false,
-            "hideDateRanges": false,
-            "hideMarketStatus": false,
-            "hideSymbolLogo": true,
-            "scalePosition": "right",
-            "scaleMode": "Normal",
-            "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
-            "fontSize": "12",
-            "noTimeScale": false,
-            "valuesTracking": "1",
-            "changeMode": "price-and-percent",
-            "chartType": "area",
-            "lineWidth": 2,
-            "lineType": 0,
-            "dateRanges": ["1d|1", "1w|15", "1m|30", "3m|60", "12m|1D", "60m|1W", "all|1M"],
-            "lineColor": "rgba(180, 138, 50, 1)",
-            "topColor": "rgba(212, 176, 98, 0.35)",
-            "bottomColor": "rgba(212, 176, 98, 0)",
-            "upColor": "#1e7d43",
-            "downColor": "#b3261e",
-            "timeZone": "Europe/Paris"
-          }
-          </script>
+      <!-- Le graphique TradingView n'est chargé qu'après un clic (pas de service tiers sans accord) : voir site.js, [data-or-chart] -->
+      <div class="or-chart" data-or-chart>
+        <div class="or-chart-ph">
+          <svg viewBox="0 0 120 40" aria-hidden="true"><polyline points="0,32 14,28 26,30 38,20 50,24 62,14 74,18 86,9 98,15 110,6 120,10" fill="none" stroke="#b48a32" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <button class="btn btn-gold" type="button">Afficher le graphique</button>
+          <p class="small muted">Le graphique est fourni par TradingView : en l'affichant, vous acceptez le chargement de ce service tiers (<a href="confidentialite.html">en savoir plus</a>). Votre choix est mémorisé sur cet appareil.</p>
         </div>
       </div>
       <p class="small muted" style="margin-top:10px">Graphique fourni par <a href="https://fr.tradingview.com/symbols/XAUEUR/" rel="noopener" target="_blank">TradingView</a> (cotation OANDA). Le prix au gramme est dans le tableau ci-dessous.</p>
@@ -108,8 +82,8 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/js/data.js?v=20261211p"></script>
-<script src="assets/js/site.js?v=20261211p"></script>
+<script src="assets/js/data.js?v=20261211q"></script>
+<script src="assets/js/site.js?v=20261211q"></script>
 <script>
   // Tableau des pièces (WP : shortcode [cdo_cours_pieces])
   (function () {

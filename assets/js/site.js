@@ -651,6 +651,34 @@
         </figure>`).join("")}</div>` : ""}`;
   });
 
+  /* ---------- Graphique de l'or (TradingView), chargé seulement après accord ----------
+     Le service tiers n'est contacté qu'au clic ; l'accord est mémorisé sur l'appareil. */
+  $$("[data-or-chart]").forEach(box => {
+    const CLE = "cdo-tradingview-ok";
+    const charger = () => {
+      try { localStorage.setItem(CLE, "1"); } catch (e) {}
+      box.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+      const s = document.createElement("script");
+      s.src = "https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js";
+      s.async = true;
+      s.textContent = JSON.stringify({
+        symbols: [["Or (€ / once)", "OANDA:XAUEUR|1D"]], chartOnly: false, width: "100%", height: "100%",
+        locale: "fr", colorTheme: "light", autosize: true, showVolume: false, showMA: false,
+        hideDateRanges: false, hideMarketStatus: false, hideSymbolLogo: true, scalePosition: "right", scaleMode: "Normal",
+        fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif", fontSize: "12", noTimeScale: false,
+        valuesTracking: "1", changeMode: "price-and-percent", chartType: "area", lineWidth: 2, lineType: 0,
+        dateRanges: ["1d|1", "1w|15", "1m|30", "3m|60", "12m|1D", "60m|1W", "all|1M"],
+        lineColor: "rgba(180, 138, 50, 1)", topColor: "rgba(212, 176, 98, 0.35)", bottomColor: "rgba(212, 176, 98, 0)",
+        upColor: "#1e7d43", downColor: "#b3261e", timeZone: "Europe/Paris"
+      });
+      box.firstChild.appendChild(s);
+    };
+    let ok = false;
+    try { ok = localStorage.getItem(CLE) === "1"; } catch (e) {}
+    if (ok) charger();
+    else box.querySelector("button")?.addEventListener("click", charger);
+  });
+
   /* Note Google compacte (haut de page, fiches produit, estimateur) */
   $$("[data-note-google]").forEach(el => {
     el.innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span><strong>${D.site.reviews.score}/5</strong><span>· ${D.site.reviews.count} avis Google</span>`;
