@@ -69,7 +69,7 @@
   </div></div>
   <header class="site-header"><div class="wrap">
     <a class="logo" href="index.html" aria-label="${D.site.name}, accueil">
-      <img class="logo-img" src="assets/img/logo.webp" alt="Le Comptoir d'Or, achat et vente" width="190" height="32">
+      <img class="logo-img" src="assets/img/logo-header.png" srcset="assets/img/logo-header.png 1x, assets/img/logo-header@2x.png 2x" alt="Le Comptoir d'Or, achat et vente" width="201" height="34">
     </a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Menu principal"><ul>
@@ -86,7 +86,7 @@
   <footer class="site-footer"><div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="index.html"><img class="logo-img" src="assets/img/logo.webp" alt="Le Comptoir d'Or" width="220" height="37"></a>
+        <a class="logo" href="index.html"><img class="logo-img" src="assets/img/logo-footer.png" srcset="assets/img/logo-footer.png 1x, assets/img/logo-footer@2x.png 2x" alt="Le Comptoir d'Or" width="224" height="38"></a>
         <p>Achat et vente d'or, d'argent et de métaux précieux. Estimation gratuite, paiement le jour même par virement instantané.</p>
         <p class="footer-contact"><a href="tel:${D.site.phoneIntl}">☎ ${D.site.phone}</a><a href="https://wa.me/${D.site.whatsapp}" rel="noopener">✆ WhatsApp</a><a href="mailto:${D.site.email}">✉ ${D.site.email}</a></p>
         <a class="btn btn-gold" href="contact.html">Prendre rendez-vous</a>
