@@ -72,8 +72,8 @@ p { margin: 0 0 1em; }
 /* Logo en texte (Cinzel + Playfair) : calé sur les pixels, net à tous les zooms */
 .logo { display: inline-flex; flex-direction: column; align-items: center; color: #dbbe6c; line-height: 1; }
 .logo-t { font: 400 25px/1 Cinzel, "Times New Roman", serif; letter-spacing: .01em; white-space: nowrap; }
-.logo-s { font: 400 11.5px/1 "Playfair Display", Georgia, serif; letter-spacing: .1em; margin: 4px -.1em 0 0; white-space: nowrap; }
-.hd-logo { display: block; text-decoration: none; }
+.logo-s { font: 400 11px/1 "Playfair Display", Georgia, serif; letter-spacing: .1em; margin: 4px -.1em 0 0; white-space: nowrap; }
+.hd-logo { display: flex; text-decoration: none; }
 .hd-nav { display: flex; gap: 26px; margin-left: 12px; margin-right: auto; }
 .hd-nav a { color: #e6e9f0; text-decoration: none; font-size: .93rem; font-weight: 500; }
 .hd-nav a:hover { color: var(--gold-2); }
@@ -227,7 +227,7 @@ p { margin: 0 0 1em; }
   body { padding-bottom: 72px; }
   .hd-in { height: 64px; gap: 12px; }
   .hd-logo .logo-t { font-size: 21px; }
-  .hd-logo .logo-s { font-size: 10px; }
+  .hd-logo .logo-s { font-size: 11px; }
   .hd .btn-gold { display: none; }
   .est { padding: 18px; border-radius: 18px; }
   .est-val { font-size: 2.5rem; }
