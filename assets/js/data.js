@@ -21,6 +21,11 @@ window.CDO = {
        « Widget autonome » → code du type loader.js?XXXXXXXX). Laisser vide tant qu'il n'existe pas.
        WordPress : installer simplement le plugin « Widgets for Google Reviews » (Trustindex). */
     trustindexWidget: "",
+    /* Statistiques de visite sans cookies (Plausible Analytics, plausible.io).
+       Désactivées tant que ce champ est vide. Pour activer : créer le site sur plausible.io
+       avec le domaine définitif, puis l'indiquer ici, par exemple "lecomptoirdor.fr".
+       Mesure aussi : utilisation de l'estimateur, clics Rendez-vous, Téléphone et WhatsApp. */
+    statsPlausible: "",
     /* Sélection d'avis Google réels (5 étoiles), repris du widget Trustindex de lecomptoirdor.fr le 08/12/2026.
        Noms abrégés (prénom + initiale). WordPress : remplacé par le plugin, qui les met à jour tout seul. */
     avis: [
@@ -325,4 +330,32 @@ window.CDO.tendance = (function () {
       return `<${tag} class="${cls} tk-px ${sens}${this.recent(metal) ? " flash" : ""}" aria-label="${valeur}, ${d > 0 ? "en hausse" : "en baisse"}">${valeur}<i aria-hidden="true">${d > 0 ? "▲" : "▼"}</i></${tag}>`;
     }
   };
+})();
+
+/* Statistiques de visite (Plausible, sans cookies) : chargées seulement si site.statsPlausible est rempli.
+   CDO.stat("Nom") enregistre un événement ; sans Plausible, l'appel ne fait rien. */
+(function () {
+  const dom = window.CDO.site.statsPlausible;
+  window.CDO.stat = function () {};
+  if (!dom) return;
+  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+  window.CDO.stat = (nom, props) => window.plausible(nom, props ? { props } : undefined);
+  const s = document.createElement("script");
+  s.defer = true; s.src = "https://plausible.io/js/script.js"; s.setAttribute("data-domain", dom);
+  document.head.appendChild(s);
+  // Événements utiles : estimateur utilisé (une fois par page), clics de contact
+  let estime = false;
+  const surEstimateur = e => {
+    if (estime || !e.target.closest("#estimation, #estimateur")) return;
+    estime = true; window.CDO.stat("Estimateur utilisé", { page: location.pathname.split("/").pop() || "index.html" });
+  };
+  document.addEventListener("input", surEstimateur, true);
+  document.addEventListener("click", e => {
+    surEstimateur(e);
+    const a = e.target.closest("a[href]"); if (!a) return;
+    const h = a.getAttribute("href");
+    if (h.startsWith("tel:")) window.CDO.stat("Clic téléphone");
+    else if (h.includes("wa.me")) window.CDO.stat("Clic WhatsApp");
+    else if (h.startsWith("contact.html")) window.CDO.stat("Clic rendez-vous");
+  }, true);
 })();
