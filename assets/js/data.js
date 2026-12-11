@@ -316,11 +316,13 @@ window.CDO.tendance = (function () {
     dir: metal => (t[metal] && t[metal].dir) || 0,
     // vrai pendant quelques secondes après un changement : déclenche le clignotement
     recent: metal => !!(t[metal] && t[metal].at && Date.now() - t[metal].at < 4000),
-    // flèche HTML prête à insérer dans le bandeau
-    fleche(metal) {
+    // Prix du bandeau : le chiffre entier en vert (hausse) ou en rouge (baisse), avec la flèche.
+    // tag/cls : balise et classe propres à chaque bandeau (accueil : <b>, autres pages : span.ticker-val)
+    prix(metal, valeur, tag = "b", cls = "") {
       const d = (t[metal] && t[metal].dir) || 0;
-      if (!d) return "";
-      return `<span class="tk-dir ${d > 0 ? "up" : "down"}${this.recent(metal) ? " flash" : ""}" aria-label="${d > 0 ? "en hausse" : "en baisse"}">${d > 0 ? "▲" : "▼"}</span>`;
+      if (!d) return `<${tag} class="${cls}">${valeur}</${tag}>`;
+      const sens = d > 0 ? "up" : "down";
+      return `<${tag} class="${cls} tk-px ${sens}${this.recent(metal) ? " flash" : ""}" aria-label="${valeur}, ${d > 0 ? "en hausse" : "en baisse"}">${valeur}<i aria-hidden="true">${d > 0 ? "▲" : "▼"}</i></${tag}>`;
     }
   };
 })();
