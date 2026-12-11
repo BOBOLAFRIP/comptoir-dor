@@ -35,15 +35,12 @@
   window.CDO.calc = { valeurMetal, prixVente, eur, num, onCours };
 
   /* ---------- En-tête (WP : header.php + wp_nav_menu) ---------- */
+  // Même menu que l'accueil : 4 liens (libellé court, libellé du menu mobile, page)
   const NAV = [
-    { t: "Acheter de l'or", h: "acheter-de-lor.html", sub: [
-      ["Pièces d'or", "acheter-de-lor.html#pieces-or"], ["Lingots & lingotins", "acheter-de-lor.html#lingots-or"], ["Argent", "acheter-de-lor.html#argent"], ["Pourquoi investir dans l'or ?", "acheter-de-lor.html#investir"] ] },
-    { t: "Vendre de l'or", h: "vendre-de-lor.html", sub: [
-      ["Rachat de bijoux", "rachat-de-bijoux.html"], ["Pièces & lingots", "vendre-de-lor.html#pieces"], ["Valeur de vos pièces", "valeur-pieces.html"],["Débris & or dentaire", "vendre-de-lor.html#debris"], ["Argent, platine, palladium", "autres-metaux.html"], ["Diamants", "diamant.html"], ["Poinçons : trouver le titre", "vendre-de-lor.html#poincons"], ["Estimer en ligne", "vendre-de-lor.html#estimation"] ] },
-    { t: "Cours de l'or", h: "cours-de-lor.html" },
-    { t: "Boutiques", h: "nos-boutiques.html", sub: D.boutiques.map(b => [b.nom + (b.bientot ? (b.ouverture ? ` (${b.ouverture.toLowerCase()})` : " (bientôt)") : ""), b.page]) },
-    { t: "Guide & FAQ", h: "articles.html", sub: [["Conseils & articles", "articles.html"], ["Questions fréquentes", "faq.html"], ["Fiscalité de l'or", "fiscalite.html"], ["Valeur de vos pièces", "valeur-pieces.html"]] },
-    { t: "Qui sommes-nous", h: "qui-sommes-nous.html" }
+    ["Vendre", "Vendre mon or", "vendre-de-lor.html"],
+    ["Acheter", "Acheter de l'or", "acheter-de-lor.html"],
+    ["Boutiques", "Nos boutiques", "nos-boutiques.html"],
+    ["Contact", "Contact", "contact.html"]
   ];
 
   const isCurrent = (h) => h.split("#")[0] === page ? ' aria-current="page"' : "";
@@ -72,19 +69,22 @@
   <div class="topbar">
     <a class="ticker-wrap" href="cours-de-lor.html" aria-label="Cours des métaux précieux : voir le détail"><div class="ticker-track"></div></a>
   </div>
-  <header class="site-header"><div class="wrap">
-    <a class="logo" href="index.html" aria-label="${D.site.name}, accueil">
-      <span class="brand" aria-hidden="true"><span class="brand-t">Le Comptoir D’Or</span><span class="brand-s">Achat - Vente</span></span>
-    </a>
-    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-    <nav class="nav" id="nav" aria-label="Menu principal"><ul>
-      ${NAV.map(n => `<li class="${n.sub ? "has-sub" : ""}"><a href="${n.h}"${isCurrent(n.h)}>${n.t}</a>${n.sub ? `<ul class="sub">${n.sub.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>` : ""}</li>`).join("")}
-    </ul></nav>
-    <div class="header-cta">
-      <a class="btn btn-ghost" href="tel:${D.site.phoneIntl}">Appeler</a>
-      <a class="btn btn-gold" href="contact.html">Prendre RDV</a>
+  <header class="site-header">
+    <div class="wrap hd-in">
+      <a class="hd-logo" href="index.html" aria-label="${D.site.name}, accueil">
+        <span class="brand" aria-hidden="true"><span class="brand-t">Le Comptoir D’Or</span><span class="brand-s">Achat - Vente</span></span>
+      </a>
+      <nav class="hd-nav" aria-label="Navigation principale">
+        ${NAV.map(([t, , h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
+      </nav>
+      <a class="hd-tel" href="tel:${D.site.phoneIntl}">${D.site.phone}</a>
+      <a class="hd-rdv" href="contact.html">Rendez-vous</a>
+      <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
     </div>
-  </div></header>`;
+    <nav class="menu-mobile" id="menu-mobile" hidden aria-label="Menu mobile">
+      ${NAV.map(([, t, h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
+    </nav>
+  </header>`;
 
   /* ---------- Pied de page (WP : footer.php + widgets) ---------- */
   const footer = `
@@ -174,10 +174,11 @@
   });
 
   // Menu mobile
-  const burger = $(".burger");
+  const burger = $(".hd-burger"), menuMobile = $("#menu-mobile");
   if (burger) burger.addEventListener("click", () => {
-    const nav = $("#nav"); const open = nav.classList.toggle("open");
+    const open = burger.getAttribute("aria-expanded") !== "true";
     burger.setAttribute("aria-expanded", open);
+    menuMobile.hidden = !open;
   });
 
   /* ---------- Remplissage générique : data-bind ---------- */
