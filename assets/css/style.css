@@ -105,11 +105,37 @@ html { scroll-padding-top: calc(var(--tb-h) + 90px); }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .dot { animation: none; } }
 
 /* ---------- En-tête ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: #1a2232; border-bottom: 1px solid rgba(255,255,255,.08); }
-.site-header .nav > ul > li > a { color: #e6e9ef; }
-.site-header .nav > ul > li > a:hover, .site-header .nav > ul > li > a[aria-current="page"] { color: var(--gold-2); }
-.site-header .burger span { background: #fff; }
-.site-header .wrap { width: min(1320px, 100% - 40px); display: flex; align-items: center; gap: 16px; min-height: 76px; }
+/* En-tête : identique à celui de l'accueil (accueil.css, .hd) */
+.site-header { position: sticky; top: 0; z-index: 50; background: #141b29; border-bottom: 1px solid rgba(255,255,255,.1); }
+.site-header .hd-in { width: min(1200px, 100% - 40px); display: flex; align-items: center; gap: 22px; height: 76px; }
+.hd-logo { display: flex; text-decoration: none !important; }
+.hd-nav { display: flex; gap: 26px; margin-left: 12px; margin-right: auto; }
+.hd-nav a { color: #e6e9f0; text-decoration: none; font-size: .93rem; font-weight: 500; line-height: 1.6; }
+.hd-nav a:hover, .hd-nav a[aria-current="page"] { color: var(--gold-2); }
+.hd-tel { color: #fff; text-decoration: none; font-weight: 600; font-size: .93rem; line-height: 1.6; white-space: nowrap; }
+.hd-rdv { display: inline-flex; align-items: center; padding: 11px 18px; border: 1.5px solid transparent; border-radius: 999px; font: 600 .88rem/1 var(--sans); white-space: nowrap; color: #1b1407; text-decoration: none !important; background: linear-gradient(135deg, var(--gold-2), var(--gold)); transition: transform .15s, background .15s; }
+.hd-rdv:hover { transform: translateY(-1px); background: linear-gradient(135deg, #e0c07a, #c09640); }
+.hd-burger { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; position: relative; }
+.hd-burger span, .hd-burger span::before, .hd-burger span::after { position: absolute; left: 11px; width: 22px; height: 2px; background: #fff; content: ""; transition: .2s; }
+.hd-burger span { top: 21px; }
+.hd-burger span::before { left: 0; top: -7px; }
+.hd-burger span::after { left: 0; top: 7px; }
+.hd-burger[aria-expanded="true"] span { background: transparent; }
+.hd-burger[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.hd-burger[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+.menu-mobile { display: grid; padding: 8px 20px 20px; border-top: 1px solid rgba(255,255,255,.1); }
+.menu-mobile[hidden] { display: none; }
+.menu-mobile a { color: #fff; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-family: var(--serif); font-size: 1.35rem; }
+@media (max-width: 1100px) {
+  .hd-nav, .hd-tel { display: none; }
+  .hd-burger { display: block; }
+  .hd-logo { margin-right: auto; }
+}
+@media (max-width: 640px) {
+  .site-header .hd-in { height: 64px; gap: 12px; }
+  .site-header .brand-t { font-size: 21px; }
+  .hd-rdv { display: none; }
+}
 .logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none !important; }
 .logo-mark { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6e3a6, var(--gold) 60%, #7d5d1c); display: grid; place-items: center; color: #fff; font-family: var(--serif); font-weight: 700; font-size: 1.15rem; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
 .logo-text { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1; }
@@ -305,10 +331,8 @@ section { padding: 84px 0; }
 /* Photos */
 /* Logo en texte (comme l'accueil) : net à tous les zooms, contrairement à une image */
 .brand { display: inline-flex; flex-direction: column; align-items: center; color: #dbbe6c; line-height: 1; flex-shrink: 0; }
-.brand-t { font: 400 21px/1 Cinzel, "Times New Roman", serif; letter-spacing: .01em; white-space: nowrap; }
-.brand-s { font: 400 10px/1 "Playfair Display", Georgia, serif; letter-spacing: .1em; margin: 5px -.1em 0 0; white-space: nowrap; }
-.site-footer .brand-t { font-size: 25px; }
-.site-footer .brand-s { font-size: 11px; margin-top: 4px; }
+.brand-t { font: 400 25px/1 Cinzel, "Times New Roman", serif; letter-spacing: .01em; white-space: nowrap; }
+.brand-s { font: 400 11px/1 "Playfair Display", Georgia, serif; letter-spacing: .1em; margin: 4px -.1em 0 0; white-space: nowrap; }
 .site-header .logo { flex-shrink: 0; }
 .card-img { width: calc(100% + 56px); height: auto; max-width: none; margin: -28px -28px 18px; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
 .card:has(.card-img) { overflow: hidden; }
