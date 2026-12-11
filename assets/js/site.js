@@ -61,7 +61,7 @@
       ["Napoléon", eur(D.cours.or * 5.806), "or"],
       ["Souverain", eur(D.cours.or * 7.322), "or"],
       ["Argent", eur(D.cours.argent) + "/g", "argent"]
-    ].map(([l, v, m]) => `<span class="ticker-item"><span class="ticker-name">${l}</span><span class="ticker-val">${v}</span>${live ? T.fleche(m) : ""}</span>`).join("");
+    ].map(([l, v, m]) => `<span class="ticker-item"><span class="ticker-name">${l}</span>${live ? T.prix(m, v, "span", "ticker-val") : `<span class="ticker-val">${v}</span>`}</span>`).join("");
     return `<div class="ticker-group">${items}</div><div class="ticker-group" aria-hidden="true">${items}</div>`; // dupliqué pour un défilement continu
   };
 
