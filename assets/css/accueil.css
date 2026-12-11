@@ -284,3 +284,4 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) { #estimation { scroll-margin-top: 118px; } }
 @media (max-width: 900px) { .est-grid { grid-template-columns: 1fr; gap: 32px; } .hero-visual { aspect-ratio: 16 / 10; } }
 @media (max-width: 640px) { .hero-btns .btn { flex: 1 1 100%; } }
+.shop-special { color: #8a6a1f !important; margin-top: 4px !important; }
