@@ -13,7 +13,7 @@
   <meta property="og:description" content="Vendez vos bijoux en or, pièces, lingots, débris et or dentaire au cours du jour. Estimation gratuite, analyse XRF devant vous, paiement par virement instantané. Versailles et Paris 17.">
   <meta property="og:image" content="assets/img/boutique-versailles.webp">
   <meta property="og:locale" content="fr_FR">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261211j">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261211k">
 </head>
 <body>
 <div id="site-header"></div>
@@ -34,12 +34,7 @@
         <span class="eyebrow">Estimation en ligne</span>
         <h2>Première estimation en 10 secondes</h2>
         <p class="lead">Calculée sur le cours du jour. L'offre définitive est confirmée après pesée et test du titre en boutique.</p>
-        <ul class="checklist" style="margin-top:24px">
-          <li>Le poinçon est gravé à l'intérieur d'une bague, sur le fermoir d'une chaîne ou au dos d'une médaille. Une loupe aide beaucoup.</li>
-          <li>Les bijoux étrangers portent souvent le titre en chiffres : 750, 585, 375, 925…</li>
-          <li>Pas de poinçon ? Ce n'est pas forcément du faux : les petits bijoux (moins de 3 g d'or) en sont dispensés. Notre test XRF tranche.</li>
-        </ul>
-        <a class="btn btn-ghost" href="#poincons">Lire les poinçons</a>
+        <p>Vous ne connaissez pas le titre ? Regardez le poinçon : <a href="#poincons">voir les poinçons courants</a>. Sans poinçon, nous testons le bijou gratuitement.</p>
       </div>
       <div class="tool" id="estimateur">
         <div class="field-row">
@@ -203,79 +198,65 @@
         <span class="eyebrow">Ce que nous rachetons</span>
         <h2>Tous vos objets en métal précieux</h2>
       </div>
-      <div class="grid g-2">
+      <div class="grid g-4">
         <div class="card" id="bijoux">
-          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="m9.5 5.5 2.5-3 2.5 3-2.5 3.5z"/></svg></div><h3>Bijoux en or</h3>
-          <p class="muted">Bagues, chaînes, bracelets, alliances, boucles d'oreilles, montres en or, même cassés ou incomplets. Or jaune, blanc ou rose, de 9 à 24 carats.</p>
-          <p class="small">Vous souhaitez vendre un bijou de créateur ou ancien ? Nous évaluons aussi sa valeur au-delà du poids d'or.</p>
-          <a class="card-link" href="rachat-de-bijoux.html">Rachat de bijoux →</a>
+          <h3>Bijoux en or</h3>
+          <p class="muted small">Bagues, chaînes, alliances, montres, même cassés. De 9 à 24 carats.</p>
+          <a class="card-link" href="rachat-de-bijoux.html">En savoir plus</a>
         </div>
         <div class="card" id="pieces">
-          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/></svg></div><h3>Pièces & lingots</h3>
-          <p class="muted">Napoléon, Marianne Coq, Vreneli, Souverain, Krugerrand, Maple Leaf, pesos, dollars, lingots et lingotins. Rachat au plus près du cours.</p>
-          <p class="small">Avec facture ou certificat, vous pouvez choisir le régime fiscal le plus avantageux.</p>
-          <a class="card-link" href="valeur-pieces.html">Calculer la valeur de mes pièces →</a>
+          <h3>Pièces & lingots</h3>
+          <p class="muted small">Napoléon, Souverain, Krugerrand, lingots et lingotins, au plus près du cours.</p>
+          <a class="card-link" href="valeur-pieces.html">Valeur de mes pièces</a>
         </div>
         <div class="card" id="debris">
-          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8M4 7h16"/><path d="M6 7 3 14h6zM18 7l-3 7h6z"/></svg></div><h3>Débris & or dentaire</h3>
-          <p class="muted">Chutes d'atelier, couronnes et bridges, fils, plaqué épais : chaque lot est trié, pesé et analysé pour en déterminer la teneur réelle.</p>
+          <h3>Débris & or dentaire</h3>
+          <p class="muted small">Chutes, couronnes, bridges : chaque lot est trié, pesé et analysé.</p>
         </div>
         <div class="card" id="autres">
-          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div><h3>Argent, platine, diamants</h3>
-          <p class="muted">Argenterie, pièces d'argent (Hercule, Semeuse, Turin), platine 950 et diamants. Les diamants sont évalués selon les 4C, avec ou sans certificat (GIA, HRD, IGI).</p>
-          <a class="card-link" href="autres-metaux.html">Argent, platine, palladium →</a><br><a class="card-link" href="diamant.html">Diamants →</a>
+          <h3>Argent, platine, diamants</h3>
+          <p class="muted small">Argenterie, pièces d'argent, platine et diamants, avec ou sans certificat.</p>
+          <a class="card-link" href="autres-metaux.html">Autres métaux</a><br><a class="card-link" href="diamant.html">Diamants</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROCESSUS -->
+  <!-- DÉROULEMENT -->
   <section>
     <div class="wrap">
       <div class="section-head center">
         <span class="eyebrow">Déroulement</span>
-        <h2>Une vente claire, étape par étape</h2>
+        <h2>Une vente en 4 étapes</h2>
       </div>
       <div class="grid g-4 steps">
-        <div class="step"><h3>Accueil</h3><p class="muted">En boutique, dans un espace discret. Avec ou sans rendez-vous.</p></div>
-        <div class="step"><h3>Analyse</h3><p class="muted">Tri, pesée sur balance certifiée, contrôle du titre par spectrométrie XRF, devant vous.</p></div>
-        <div class="step"><h3>Offre</h3><p class="muted">Offre écrite : poids fin, cours du jour, taxe éventuelle, montant net. Vous êtes libre de refuser.</p></div>
-        <div class="step"><h3>Paiement</h3><p class="muted">Virement instantané, bordereau d'achat remis. La taxe due est déclarée et reversée par nos soins.</p></div>
+        <div class="step"><h3>Accueil</h3><p class="muted">En boutique, avec ou sans rendez-vous.</p></div>
+        <div class="step"><h3>Analyse</h3><p class="muted">Pesée et test du titre, devant vous.</p></div>
+        <div class="step"><h3>Offre écrite</h3><p class="muted">Poids, cours, taxe, montant net. Vous êtes libre de refuser.</p></div>
+        <div class="step"><h3>Paiement</h3><p class="muted">Virement instantané le jour même. La taxe est déclarée par nos soins.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- DOCUMENTS & PAIEMENT -->
+  <!-- À SAVOIR -->
   <section class="bg-cream">
     <div class="wrap grid g-2">
       <div class="card">
         <h3>À apporter</h3>
         <ul class="checklist">
-          <li>Une pièce d'identité en cours de validité : obligatoire pour toute vente.</li>
+          <li>Une pièce d'identité valide (obligatoire).</li>
           <li>Votre RIB, pour le virement.</li>
-          <li>Pour les pièces et lingots : factures, certificats ou relevés de coffre si vous en avez.</li>
+          <li>Pour les pièces et lingots : facture ou certificat si vous en avez.</li>
         </ul>
-        <p class="small muted">Les vendeurs doivent être majeurs et propriétaires des objets. Chaque achat est inscrit au registre de police, comme la loi l'exige.</p>
+        <p class="small muted">Pas d'espèces : la loi interdit aux professionnels de payer en liquide l'achat de métaux précieux à un particulier.</p>
       </div>
       <div class="card">
-        <h3>Mode de paiement</h3>
-        <p><strong>Virement bancaire instantané</strong>, le jour même. Selon votre banque, les fonds arrivent en quelques secondes.</p>
-        <div class="callout small">Pourquoi pas d'espèces ? Le Code monétaire et financier interdit aux professionnels de payer en espèces l'achat de métaux précieux à un particulier. Un comptoir qui le propose ne respecte pas la loi.</div>
+        <h3>Quel impôt ?</h3>
+        <p><strong>Pièces et lingots :</strong> taxe forfaitaire de 11,5 %, ou impôt sur la plus-value si vous avez une facture (exonéré après 22 ans).</p>
+        <p><strong>Bijoux :</strong> exonération en dessous d'un certain montant. Nous vous indiquons le régime applicable avant toute vente.</p>
+        <p class="small muted">Taux indicatifs, qui ne remplacent pas l'avis d'un conseiller fiscal.</p>
+        <a class="card-link" href="fiscalite.html">Simuler mon imposition</a>
       </div>
-    </div>
-  </section>
-
-  <!-- FISCALITÉ RÉSUMÉ -->
-  <section>
-    <div class="wrap split">
-      <div>
-        <span class="eyebrow">Fiscalité</span>
-        <h2>Quel impôt sur la vente ?</h2>
-        <p><strong>Pièces et lingots :</strong> taxe forfaitaire de 11,5 % du prix de vente, ou, si vous avez un justificatif d'achat, impôt sur la plus-value (36,2 %) avec un abattement de 5 % par an à partir de la 3<sup>e</sup> année. Exonération totale au-delà de 22 ans de détention.</p>
-        <p><strong>Bijoux :</strong> régime spécifique, avec exonération en dessous d'un certain montant. Nous vous indiquons le régime applicable avant toute vente.</p>
-        <a class="btn btn-dark" href="fiscalite.html">Simuler mon imposition</a>
-      </div>
-      <div class="callout warn small">Les taux indiqués sont ceux en vigueur à la date de publication et sont donnés à titre d'information. Ils ne remplacent pas l'avis d'un conseiller fiscal.</div>
     </div>
   </section>
 
@@ -290,7 +271,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/js/data.js?v=20261211j"></script>
-<script src="assets/js/site.js?v=20261211j"></script>
+<script src="assets/js/data.js?v=20261211k"></script>
+<script src="assets/js/site.js?v=20261211k"></script>
 </body>
 </html>
