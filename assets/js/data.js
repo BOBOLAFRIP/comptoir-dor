@@ -52,8 +52,8 @@ window.CDO = {
   live: {
     url: (sym) => `https://api.gold-api.com/price/${sym}/EUR`,
     cacheKey: "cdo-cours-direct",
-    maxAgeMin: 10,       // réutilise le dernier cours pendant 10 min
-    refreshMin: 5        // relit le cours toutes les 5 min si la page reste ouverte
+    maxAgeMin: 1,        // réutilise le dernier cours pendant 1 min
+    refreshMin: 1        // relit le cours toutes les minutes si la page reste ouverte et visible
   },
 
   /* Marges de rachat appliquées au cours (À DÉFINIR par la direction).
@@ -295,4 +295,32 @@ window.CDO.villes = [
         c.platine ? { platine: c.platine } : {}, c.palladium ? { palladium: c.palladium } : {});
     }
   } catch (e) { /* pas de cache : valeurs de secours */ }
+})();
+
+/* Tendance du bandeau : compare chaque nouveau cours en direct au précédent.
+   dir = 1 (hausse, flèche verte), -1 (baisse, flèche rouge), 0 (pas encore de mouvement).
+   Mémorisé dans le navigateur pour garder la flèche d'une page à l'autre.
+   L'API gratuite ne donne pas la clôture de la veille : c'est le dernier mouvement observé. */
+window.CDO.tendance = (function () {
+  const K = "cdo-tendance";
+  let t = {};
+  try { t = JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch (e) {}
+  return {
+    noter(metal, v) {
+      const p = t[metal];
+      if (!p || !p.v) t[metal] = { v, dir: 0, at: 0 };
+      else if (Math.abs(v - p.v) / p.v > 0.00001) t[metal] = { v, dir: v > p.v ? 1 : -1, at: Date.now() };
+      else return;
+      try { localStorage.setItem(K, JSON.stringify(t)); } catch (e) {}
+    },
+    dir: metal => (t[metal] && t[metal].dir) || 0,
+    // vrai pendant quelques secondes après un changement : déclenche le clignotement
+    recent: metal => !!(t[metal] && t[metal].at && Date.now() - t[metal].at < 4000),
+    // flèche HTML prête à insérer dans le bandeau
+    fleche(metal) {
+      const d = (t[metal] && t[metal].dir) || 0;
+      if (!d) return "";
+      return `<span class="tk-dir ${d > 0 ? "up" : "down"}${this.recent(metal) ? " flash" : ""}" aria-label="${d > 0 ? "en hausse" : "en baisse"}">${d > 0 ? "▲" : "▼"}</span>`;
+    }
+  };
 })();

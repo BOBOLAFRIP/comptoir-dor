@@ -51,16 +51,17 @@
     const maj = live
       ? `En direct · ${new Date(D.cours.updated).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
       : D.cours.chargement ? "Mise à jour…" : `Cours du ${new Date(D.cours.updated).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
+    const T = D.tendance;
     const items = `<span class="ticker-item ticker-live${live ? " is-live" : ""}"><span class="dot" aria-hidden="true"></span>${maj}</span>` + [
-      ["Or 24k", eur(D.cours.or) + "/g"],
-      ["Or 18k", eur(coursGramme("18")) + "/g"],
-      ["Or 14k", eur(coursGramme("14")) + "/g"],
-      ["Lingot 1 kg", eur(D.cours.or * 1000, 0)],
-      ["Once", eur(D.cours.or * 31.1035, 0)],
-      ["Napoléon", eur(D.cours.or * 5.806)],
-      ["Souverain", eur(D.cours.or * 7.322)],
-      ["Argent", eur(D.cours.argent) + "/g"]
-    ].map(([l, v]) => `<span class="ticker-item"><span class="ticker-name">${l}</span><span class="ticker-val">${v}</span></span>`).join("");
+      ["Or 24k", eur(D.cours.or) + "/g", "or"],
+      ["Or 18k", eur(coursGramme("18")) + "/g", "or"],
+      ["Or 14k", eur(coursGramme("14")) + "/g", "or"],
+      ["Lingot 1 kg", eur(D.cours.or * 1000, 0), "or"],
+      ["Once", eur(D.cours.or * 31.1035, 0), "or"],
+      ["Napoléon", eur(D.cours.or * 5.806), "or"],
+      ["Souverain", eur(D.cours.or * 7.322), "or"],
+      ["Argent", eur(D.cours.argent) + "/g", "argent"]
+    ].map(([l, v, m]) => `<span class="ticker-item"><span class="ticker-name">${l}</span><span class="ticker-val">${v}</span>${live ? T.fleche(m) : ""}</span>`).join("");
     return `<div class="ticker-group">${items}</div><div class="ticker-group" aria-hidden="true">${items}</div>`; // dupliqué pour un défilement continu
   };
 
@@ -74,6 +75,7 @@
       <a class="hd-logo" href="index.html" aria-label="${D.site.name}, accueil">
         <span class="brand" aria-hidden="true"><span class="brand-t">Le Comptoir D’Or</span><span class="brand-s">Achat - Vente</span></span>
       </a>
+      <span class="g-badge" role="img" aria-label="Note Google : ${D.site.reviews.label}, ${D.site.reviews.score} sur 5"><span class="g-badge-top"><b>${D.site.reviews.label.toUpperCase()}</b><i></i><b>${D.site.reviews.score}</b></span><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span></span>
       <nav class="hd-nav" aria-label="Navigation principale">
         ${NAV.map(([t, , h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
       </nav>
@@ -679,6 +681,8 @@
     try {
       const c = await lireCours();
       Object.assign(D.cours, c, { source: "direct" });
+      D.tendance.noter("or", c.or);
+      D.tendance.noter("argent", c.argent);
       try { localStorage.setItem(L.cacheKey, JSON.stringify({ ...c, fetchedAt: Date.now() })); } catch (e) {}
     } catch (e) {
       console.warn("Cours en direct indisponible, nouvel essai bientôt.", e);
@@ -690,5 +694,7 @@
   };
   window.addEventListener("online", () => majCours());
   if (D.cours.source !== "direct") majCours();      // pas de cache récent : on lit tout de suite
-  setInterval(() => majCours(), L.refreshMin * 60000);
+  // Toutes les minutes, seulement quand l'onglet est visible ; relecture immédiate au retour sur l'onglet
+  setInterval(() => { if (!document.hidden) majCours(); }, L.refreshMin * 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) majCours(); });
 })();
