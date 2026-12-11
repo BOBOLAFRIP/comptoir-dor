@@ -45,7 +45,7 @@
       ["Napoléon", eur(or * 5.806), "or"],
       ["Souverain", eur(or * 7.322), "or"],
       ["Argent", eur(D.cours.argent) + "/g", "argent"]
-    ].map(([l, v, m]) => `<span class="tk-item"><span class="tk-name">${l}</span><b>${v}</b>${live ? T.fleche(m) : ""}</span>`).join("");
+    ].map(([l, v, m]) => `<span class="tk-item"><span class="tk-name">${l}</span>${live ? T.prix(m, v) : `<b>${v}</b>`}</span>`).join("");
     $("[data-ticker]").innerHTML = `<div class="tk-group">${items}</div><div class="tk-group" aria-hidden="true">${items}</div>`;
     estimer();
     miniProduits();
