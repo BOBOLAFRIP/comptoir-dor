@@ -266,14 +266,10 @@
   if (grid && chips.length) {
     const apply = () => {
       const active = $(".chip[aria-pressed='true']").dataset.filter;
-      const sort = $("#tri").value;
-      let list = D.produits.filter(p => active === "all" || p.cat === active);
-      if (sort === "asc") list.sort((a, b) => prixVente(a) - prixVente(b));
-      if (sort === "desc") list.sort((a, b) => prixVente(b) - prixVente(a));
+      const list = D.produits.filter(p => active === "all" || (active === "populaires" ? p.populaire : p.cat === active));
       grid.innerHTML = list.map(card).join("");
     };
     chips.forEach(c => c.addEventListener("click", () => { chips.forEach(x => x.setAttribute("aria-pressed", "false")); c.setAttribute("aria-pressed", "true"); apply(); }));
-    $("#tri").addEventListener("change", apply);
     const hash = location.hash.slice(1);
     const match = chips.find(c => c.dataset.filter === hash);
     if (match) match.click();
