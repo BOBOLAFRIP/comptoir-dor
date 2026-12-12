@@ -36,16 +36,14 @@
     const maj = live
       ? `En direct · ${new Date(D.cours.updated).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
       : `Cours du ${new Date(D.cours.updated).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
-    // Bandeau défilant (mêmes valeurs que la V2), dupliqué pour une boucle continue
+    // Barre des cours fixe : or, argent, platine
     const T = D.tendance;
     const items = `<span class="tk-item tk-live${live ? " is-live" : ""}"><span class="dot" aria-hidden="true"></span>${maj}</span>` + [
       ["Or", eur(or) + "/g", "or"],
       ["Argent", eur(D.cours.argent) + "/g", "argent"],
       ["Platine", eur(D.cours.platine) + "/g", "platine"]
     ].map(([l, v, m]) => `<span class="tk-item"><span class="tk-name">${l}</span>${live ? T.prix(m, v) : `<b>${v}</b>`}</span>`).join("");
-    // 3 métaux seulement : répétés pour remplir les grands écrans, puis dupliqués pour une boucle continue
-    const moitie = items + items + items;
-    $("[data-ticker]").innerHTML = `<div class="tk-group">${moitie}</div><div class="tk-group" aria-hidden="true">${moitie}</div>`;
+    $("[data-ticker]").innerHTML = `<div class="tk-group">${items}</div>`; // barre fixe : or, argent, platine
     estimer();
     miniProduits();
   }

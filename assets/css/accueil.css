@@ -333,3 +333,18 @@ a.g-badge:hover { opacity: .85; }
 .tk-px.down i { color: #ff5a4f; }
 .tk-px.flash { animation: tk-blink 1.4s ease-out; }
 @keyframes tk-blink { 0%, 40% { opacity: .35; } 100% { opacity: 1; } }
+
+/* Barre des cours FIXE (plus de défilement) : or, argent, platine, centrés */
+.tk-track { animation: none !important; width: 100%; justify-content: center; }
+.tk-group { justify-content: center; }
+.tk-item { padding: 0 30px; }
+.tk-item:last-child { border-right: 0; }
+.tk-live { font-weight: 500; letter-spacing: .02em; }
+@media (max-width: 640px) {
+  .tk-item { padding: 0 11px; gap: 6px; font-size: .8rem; }
+  .tk-name { font-size: .6rem; letter-spacing: .1em; }
+  .tk-live { font-size: 0; gap: 0; padding: 0 10px; }
+}
+@media (max-width: 360px) { .tk-item { padding: 0 8px; } }
+@media (max-width: 640px) { .tk-live { display: none; } .tk-item { padding: 0 10px; gap: 5px; font-size: .78rem; } .tk-name { letter-spacing: .06em; } }
+@media (max-width: 360px) { .tk-item { padding: 0 7px; font-size: .74rem; } .tk-name { font-size: .56rem; } }
