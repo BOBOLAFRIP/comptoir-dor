@@ -360,9 +360,9 @@
       marge = D.rachat.estimation ?? (metal === "or" ? D.rachat.bijoux : D.rachat[metal]);
       const offre = valeur * (1 - marge);
       $("#est-res").innerHTML = poids > 0
-        ? `<div class="small muted">Estimation indicative</div><div class="big">${eur(offre)}</div>
+        ? `<div class="small muted"><strong>Prix exclusif web</strong></div><div class="big">${eur(offre)}</div>
            <div class="small muted">${num(poids)} g × ${num(titre * 1000, 0)}‰ = ${num(poids * titre)} g de métal fin.</div>
-           <div class="est-bonus">Estimation indicative calculée sur le cours du jour. Le prix définitif est fixé en boutique, après pesée et analyse du titre devant vous.</div>`
+           <div class="est-bonus"><strong>Exclusivité web :</strong> ce tarif est réservé aux estimations faites sur notre site, calculé sur le cours du jour. Présentez votre estimation en boutique ; le prix définitif est confirmé après pesée et analyse du titre devant vous.</div>`
         : `<div class="small muted">Indiquez un poids pour obtenir une estimation.</div>`;
     };
     $$("#estimateur input, #estimateur select").forEach(e => e.addEventListener("input", run));
