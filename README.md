@@ -27,7 +27,7 @@ Ce site a été imaginé, conçu et piloté de A à Z par **[BOBOLAFRIP](https:/
 | 🏪 **Quatre boutiques** | Photos, adresses, horaires et un badge « Ouvert / Fermé » calculé en temps réel. |
 | 📅 **Prise de rendez-vous** | Réservation en ligne ou par WhatsApp, en un clic. |
 | ⭐ **Avis clients Google** | Note et avis affichés sur le site. |
-| 🪙 **Catalogue d'achat** | Napoléon, Souverain, lingots et lingotins certifiés, prix indexés sur le cours. |
+| 🪙 **Achat de pièces et lingots** | Napoléon, Souverain, lingots certifiés : demande via le formulaire de contact, retrait en boutique. |
 | 📚 **Guides pratiques** | Poinçons, carats, fiscalité, valeur des pièces, conseils de vente… |
 | 📱 **100 % responsive** | Pensé pour le téléphone, la tablette et l'ordinateur, avec une barre d'action en bas d'écran sur mobile. |
 

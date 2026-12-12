@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&text=LeComptoirD%E2%80%99OrAchatV-&display=block">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261214g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214j">
 </head>
 <body>
 <div id="site-header"></div>
@@ -62,7 +62,7 @@
       <div>
         <h2>Pièces les plus échangées</h2>
         <div class="table-scroll"><table class="table" id="pieces-cours"></table></div>
-        <p class="small muted" style="margin-top:14px">Valeur du métal fin. Nos prix d'achat et de vente sont indiqués sur chaque <a href="acheter-de-lor.html">fiche produit</a>.</p>
+        <p class="small muted" style="margin-top:14px">Valeur du métal fin. Nos prix de vente, prime comprise, sont <a href="contact.html?sujet=achat#rdv-form">communiqués sur demande</a>.</p>
         <p style="margin-top:14px"><a class="btn btn-ghost" href="valeur-pieces.html">Calculer la valeur de mes pièces (32 pièces)</a></p>
       </div>
     </div>
@@ -83,8 +83,8 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/js/data.js?v=20261214g"></script>
-<script src="assets/js/site.js?v=20261214g"></script>
+<script src="assets/js/data.js?v=20261214j"></script>
+<script src="assets/js/site.js?v=20261214j"></script>
 <script>
   // Tableau des pièces (WP : shortcode [cdo_cours_pieces])
   (function () {
@@ -94,7 +94,7 @@
     onCours(() => {
       document.getElementById("pieces-cours").innerHTML =
         `<thead><tr><th>Pièce</th><th class="num">Métal fin</th><th class="num">Valeur métal</th></tr></thead><tbody>` +
-        rows.map(p => `<tr><td><a href="produit.html?ref=${p.ref}">${p.nom}</a></td><td class="num">${num(p.fin, 2)} g</td><td class="num"><strong>${eur(valeurMetal(p))}</strong></td></tr>`).join("") + `</tbody>`;
+        rows.map(p => `<tr><td><a href="contact.html?sujet=achat&produit=${p.ref}#rdv-form">${p.nom}</a></td><td class="num">${num(p.fin, 2)} g</td><td class="num"><strong>${eur(valeurMetal(p))}</strong></td></tr>`).join("") + `</tbody>`;
     });
   })();
 </script>

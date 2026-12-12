@@ -25,6 +25,8 @@
     majDateMin();
     const sujet = params.get("sujet");
     if (sujet) $("#f-sujet").value = sujet;
+    // Arrivée par un lien vers le formulaire : on y descend une fois la page (et le calendrier) chargés
+    if (location.hash === "#rdv-form") { const go = () => form.scrollIntoView({ block: "start", behavior: "instant" }); addEventListener("load", () => { go(); setTimeout(go, 800); }); }
     const ouv = D.boutiques.find(b => b.slug === params.get("ouverture"));
     if (ouv) $("#f-message").value = `Bonjour, je souhaite être prévenu(e) de l'ouverture de la boutique de ${ouv.nom}.`;
     const prod = D.produits.find(p => p.ref === params.get("produit"));
