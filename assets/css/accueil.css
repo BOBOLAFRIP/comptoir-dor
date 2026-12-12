@@ -97,7 +97,7 @@ p { margin: 0 0 1em; }
   background:
     radial-gradient(800px 500px at 85% 10%, rgba(212,176,98,.16), transparent 60%),
     linear-gradient(180deg, var(--navy) 0%, #0f1420 100%); }
-.hero::after { content: ""; position: absolute; inset: 0; background: url("../img/boutique-ternes.webp") right center / cover no-repeat; opacity: .07; pointer-events: none; }
+/* Pas de photo en fond : fond sombre uni (la photo de boutique, agrandie, paraissait pixelisée) */
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
 .hero h1 { color: #fff; }
 .hero h1 em { color: var(--gold-2); font-style: italic; }
@@ -348,3 +348,10 @@ a.g-badge:hover { opacity: .85; }
 @media (max-width: 360px) { .tk-item { padding: 0 8px; } }
 @media (max-width: 640px) { .tk-live { display: none; } .tk-item { padding: 0 10px; gap: 5px; font-size: .78rem; } .tk-name { letter-spacing: .06em; } }
 @media (max-width: 360px) { .tk-item { padding: 0 7px; font-size: .74rem; } .tk-name { font-size: .56rem; } }
+
+/* Visuel de l'accueil sur mobile : étiquette compacte pour laisser voir la photo */
+@media (max-width: 560px) {
+  .hero-visual figcaption { left: 12px; bottom: 12px; padding: 8px 12px; border-radius: 10px; }
+  .hero-visual figcaption b { font-size: 1rem; }
+  .hero-visual figcaption span { display: none; }
+}
