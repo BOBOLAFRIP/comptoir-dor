@@ -917,3 +917,4 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .vp-tools { top: 78px; }
 @media (min-width: 1101px) and (max-width: 1339px) { .gp-stars { display: none; } }
 .hd-contact { gap: 8px; } .hd-contact a { padding: 1px 0; }
+.hd-contact { align-items: center; text-align: center; }
