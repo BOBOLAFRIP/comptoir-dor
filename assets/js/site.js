@@ -83,7 +83,7 @@
         ${NAV.map(([t, , h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
       </nav>
       <a class="hd-wa" href="https://wa.me/${D.site.whatsapp}" rel="noopener" aria-label="Nous écrire sur WhatsApp" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#25D366" stroke-width="2.4" stroke-linejoin="round" d="M16 4.2a11.8 11.8 0 0 0-10.1 17.9L4.4 27.6l5.7-1.5A11.8 11.8 0 1 0 16 4.2z"/><path fill="#25D366" d="M12.4 10.2c-.2-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-1 .5-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.3 2.5 4 6.1 5.4 3 1.2 3.6 1 4.3.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.4l-2.4-1.2c-.3-.2-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.3-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.4 0-.6l-1.1-2.5z"/></svg><span>WhatsApp</span></a>
-      <a class="hd-tel" href="tel:${D.site.phoneIntl}">${D.site.phone}</a>
+      <span class="hd-contact"><a class="hd-tel" href="tel:${D.site.phoneIntl}">${D.site.phone}</a><a class="hd-mail" href="mailto:${D.site.email}">${D.site.email}</a></span>
       <a class="hd-rdv" href="contact.html">Prendre rendez-vous</a>
       <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
     </div>
