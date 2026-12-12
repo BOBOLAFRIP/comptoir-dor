@@ -355,3 +355,66 @@ a.g-badge:hover { opacity: .85; }
   .hero-visual figcaption b { font-size: 1rem; }
   .hero-visual figcaption span { display: none; }
 }
+
+/* =========================================================
+   THÈME BLANC (12/12/2026) : tout le site en clair,
+   seule la barre des cours (.tk) reste sombre.
+   ========================================================= */
+:root { --line-d: #e7e1d3; --muted-d: #646a76; }
+/* En-tête */
+.hd { background: #fff; border-bottom: 1px solid #ece6d8; box-shadow: 0 6px 24px rgba(20, 16, 8, .05); }
+.logo { color: #a8812f; }
+.hd-nav a { color: var(--ink); }
+.hd-nav a:hover { color: var(--gold); }
+.hd-tel { color: var(--ink); }
+.hd-burger span, .hd-burger span::before, .hd-burger span::after { background: var(--ink); }
+.hd-burger[aria-expanded="true"] span { background: transparent; }
+.menu-mobile a { color: var(--ink); }
+.g-badge { color: var(--ink); }
+a.g-badge { border-right-color: #e2dccd; }
+.g-badge-top i { background: #c9c2b2; }
+.g-badge-n { color: var(--muted); }
+/* Haut de page */
+.hero { color: var(--ink); background: radial-gradient(900px 520px at 85% 0%, rgba(212,176,98,.14), transparent 60%), linear-gradient(180deg, #fff 0%, #fbf8f1 100%); }
+.hero h1 { color: var(--ink); }
+.hero h1 em { color: var(--gold); }
+.hero .lead { color: #4a505c; }
+.hero-proofs b { color: var(--gold); }
+.hero-proofs li > span { color: var(--muted); }
+.hero-trust { border-top-color: #e7e1d3; }
+.hero-trust span { color: var(--ink); }
+.hero-trust svg { stroke: var(--gold); }
+.btn-ghost.light { border-color: var(--ink); color: var(--ink); }
+.hero-visual { box-shadow: 0 24px 60px rgba(20, 16, 8, .14), 0 0 0 1px rgba(180, 138, 50, .2); }
+.hero-visual figcaption { box-shadow: 0 8px 24px rgba(20, 16, 8, .15); }
+/* Carte « Je vends » */
+.path-sell { background: #fff; color: #4a505c; border: 1.5px solid #e4d6b4; }
+.path-sell h2 { color: var(--ink); }
+.path-sell .eyebrow, .path-sell .path-cta { color: var(--gold); }
+/* Boutiques */
+.sec-dark { background: #fbf8f1; color: #4a505c; }
+.sec-dark h2, .sec-dark h3 { color: var(--ink); }
+.sec-dark .eyebrow { color: var(--gold); }
+.shop { background: #fff; border-color: #e7e1d3; box-shadow: 0 10px 30px rgba(20, 16, 8, .06); }
+.shop:hover { border-color: rgba(180, 138, 50, .55); }
+.shop-img { background-color: #f1ebdd; }
+.shop-img.ph { color: var(--gold); background: radial-gradient(circle at 50% 40%, #fbf5e6, #efe4c9); }
+.shop-body p { color: #4a505c; }
+.shop-when { color: var(--gold) !important; }
+.shop-special { color: #8a6a1f !important; }
+/* Appel final */
+.cta { background: linear-gradient(135deg, #fbf5e6 0%, #f3e8cc 100%); color: #4a505c; }
+.cta::before { opacity: .35; }
+.cta h2 { color: var(--ink); }
+/* Pied de page */
+.ft { background: #f7f3ea; color: #4a505c; border-top: 1px solid #e7e1d3; }
+.ft h4 { color: var(--ink); }
+.ft a { color: #4a505c; }
+.ft a:hover { color: var(--gold); }
+.ft-legal { border-top-color: #e2dccd; }
+/* Barre mobile du bas */
+@media (max-width: 760px) {
+  .mbar { background: rgba(255, 255, 255, .97); border-top: 1px solid #e7e1d3; box-shadow: 0 -6px 20px rgba(20, 16, 8, .06); }
+  .mbar a { color: var(--ink); background: #f5f0e4; }
+  .mbar a.mbar-main { color: #1b1407; }
+}
