@@ -441,3 +441,6 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
   .hd-nav { margin-left: 20px; gap: 22px; }
   .hd-nav a { font-size: .92rem; }
 }
+/* Logo WhatsApp carré, plus visible */
+.hd-wa { margin-right: -10px; }
+.hd-wa svg { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(37, 211, 102, .35); }
