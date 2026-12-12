@@ -74,9 +74,9 @@ window.CDO = {
   /* Marges de rachat appliquées au cours (À DÉFINIR par la direction).
      Exemple : 0.15 = l'estimation affichée est 15 % sous la valeur métal. */
   rachat: {
-    /* Estimateur en ligne « 10 secondes » : marge prudente de 20 % sur tous les métaux,
-       pour que l'offre faite en boutique soit égale ou meilleure (décision de la direction, 08/12/2026). */
-    estimation: 0.20,
+    /* Estimateur en ligne : tarif « exclusivité web », marge de 13 % sur tous les métaux
+       (décision de la direction, 12/12/2026 ; auparavant 20 %). */
+    estimation: 0.13,
     bijoux: 0.15,
     pieces: 0.04,
     lingots: 0.02,
