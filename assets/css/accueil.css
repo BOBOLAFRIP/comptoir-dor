@@ -428,3 +428,16 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 /* En-tête plus fin (76 → 62 px sur ordinateur, 64 → 56 px sur mobile) */
 .hd-in { height: 62px; }
 @media (max-width: 1100px) { .hd-in { height: 56px; } }
+
+/* En-tête : onglets ramenés vers la gauche + logo WhatsApp avant le téléphone */
+@media (min-width: 1101px) {
+  .hd-nav { margin-left: 48px; margin-right: auto; }
+}
+.hd-wa { display: inline-flex; align-items: center; flex-shrink: 0; margin-right: -12px; transition: transform .15s; }
+.hd-wa svg { width: 26px; height: 26px; display: block; }
+.hd-wa:hover { transform: scale(1.08); }
+@media (max-width: 1100px) { .hd-wa { display: none; } }
+@media (min-width: 1101px) and (max-width: 1260px) {
+  .hd-nav { margin-left: 20px; gap: 22px; }
+  .hd-nav a { font-size: .92rem; }
+}
