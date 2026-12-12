@@ -771,17 +771,8 @@ a.g-badge:hover { opacity: .85; }
 a.g-badge { border-right-color: #e2dccd; }
 .g-badge-top i { background: #c9c2b2; }
 .g-badge-n { color: var(--muted); }
-/* Bandeau de titre des pages */
-.page-hero { background: radial-gradient(900px 360px at 90% 0, rgba(212, 176, 98, .14), transparent 60%), linear-gradient(180deg, #fff, #fbf8f1); color: #4a505c; border-bottom: 1px solid #ece6d8; }
-.page-hero h1 { color: var(--ink); }
-.page-hero .lead { color: #4a505c; }
-.page-hero .breadcrumb, .page-hero .breadcrumb a { color: var(--muted); }
-/* Grand haut de page (diamant) */
-.hero { background: radial-gradient(1000px 460px at 85% 0, rgba(212, 176, 98, .16), transparent 60%), linear-gradient(180deg, #fff, #fbf8f1); color: #4a505c; }
-.hero h1 { color: var(--ink); }
-.hero h1 em { color: var(--gold); }
-.hero .lead, .hero-badges { color: #4a505c; }
-.hero .btn-ghost.light { color: var(--ink); border-color: var(--ink); }
+/* Haut de page (bandeau de titre) : garde l'ancien bleu nuit (mix voulu) */
+.page-hero { border-bottom: 0; }
 /* Sections sombres → crème */
 .bg-dark { background: #fbf8f1; color: #4a505c; }
 .bg-dark h1, .bg-dark h2, .bg-dark h3 { color: var(--ink); }
