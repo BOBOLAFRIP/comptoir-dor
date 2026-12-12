@@ -945,3 +945,11 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .fab-pop a { font-size: 1.02rem; font-weight: 700; color: #1d1607; text-decoration: none; }
 .fab-pop a:hover { color: #8a6a24; text-decoration: underline; }
 @media (max-width: 640px) { .fab { display: none; } }
+
+/* Boutons flottants superposés, avec les mêmes icônes colorées que la barre mobile */
+.fab { flex-direction: column; align-items: flex-end; gap: 10px; }
+.fab-btn { width: 52px; height: 52px; background: #f5f0e4; border: 1px solid #e7dcc2; color: #1d1607; }
+.fab-btn span { font-size: 1.35rem; line-height: 1; }
+.fab-btn:hover, .fab-btn[aria-expanded="true"] { background: #efe6d1; transform: translateX(-2px); }
+.fab-item { display: flex; justify-content: center; width: 56px; }
+.fab-pop { right: calc(100% + 12px); bottom: 50%; transform: translateY(50%); }

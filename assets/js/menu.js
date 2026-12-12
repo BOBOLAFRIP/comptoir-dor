@@ -64,11 +64,11 @@
   fab.className = "fab";
   fab.innerHTML = `
     <div class="fab-item">
-      <button type="button" class="fab-btn fab-tel" aria-expanded="false" aria-controls="fab-tel" aria-label="Afficher notre numéro de téléphone">${TEL}</button>
+      <button type="button" class="fab-btn fab-tel" aria-expanded="false" aria-controls="fab-tel" aria-label="Afficher notre numéro de téléphone"><span aria-hidden="true">☎</span></button>
       <div class="fab-pop" id="fab-tel" hidden><span>Appelez-nous</span><a href="tel:${S.phoneIntl}">${S.phone}</a></div>
     </div>
     <div class="fab-item">
-      <button type="button" class="fab-btn fab-mail" aria-expanded="false" aria-controls="fab-mail" aria-label="Afficher notre adresse e-mail">${MAIL}</button>
+      <button type="button" class="fab-btn fab-mail" aria-expanded="false" aria-controls="fab-mail" aria-label="Afficher notre adresse e-mail"><span aria-hidden="true">📧</span></button>
       <div class="fab-pop" id="fab-mail" hidden><span>Écrivez-nous</span><a href="mailto:${S.email}">${S.email}</a></div>
     </div>`;
   // Le bouton WhatsApp existant (pages intérieures) rejoint le groupe ; sur l'accueil, on le crée.
