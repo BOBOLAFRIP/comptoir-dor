@@ -17,6 +17,16 @@ window.CDO = {
     instagram: "https://www.instagram.com/lecomptoirdor.paris/",
     facebook: "https://www.facebook.com/share/1BdcMpkAjL/",
     reviews: { score: "5,0", label: "Excellent", count: 33 },  // relevé sur lecomptoirdor.fr le 07/12/2026
+    /* Note Google de CHAQUE boutique (fiche Google Maps) : { note: 4.9, avis: 120 }.
+       Dès qu'au moins une est remplie, le badge et les blocs d'avis affichent la note
+       rassemblée de toutes les boutiques (moyenne pondérée par le nombre d'avis + total des avis).
+       Tant qu'elles sont vides : note globale ci-dessus (reviews). */
+    avisParBoutique: {
+      "versailles": null,
+      "paris-batignolles": null,
+      "paris-ternes": null,
+      "montigny-le-bretonneux": null
+    },
     /* Avis Google en direct : identifiant du widget Trustindex (gratuit sur trustindex.io,
        « Widget autonome » → code du type loader.js?XXXXXXXX). Laisser vide tant qu'il n'existe pas.
        WordPress : installer simplement le plugin « Widgets for Google Reviews » (Trustindex). */
@@ -367,4 +377,18 @@ window.CDO.tendance = (function () {
     else if (h.includes("wa.me")) window.CDO.stat("Clic WhatsApp");
     else if (h.startsWith("contact.html")) window.CDO.stat("Clic rendez-vous");
   }, true);
+})();
+
+/* Note Google rassemblée : toutes les boutiques réunies (voir site.avisParBoutique). */
+(function () {
+  const S = window.CDO.site;
+  const l = Object.values(S.avisParBoutique || {}).filter(x => x && x.avis > 0 && x.note > 0);
+  if (!l.length) return;
+  const total = l.reduce((s, x) => s + x.avis, 0);
+  const note = l.reduce((s, x) => s + x.note * x.avis, 0) / total;
+  S.reviews = {
+    score: (Math.floor(note * 10 + 1e-9) / 10).toFixed(1).replace(".", ","),   // arrondi vers le bas : jamais surévalué
+    label: note >= 4.5 ? "Excellent" : note >= 4 ? "Très bien" : "Bien",
+    count: total
+  };
 })();

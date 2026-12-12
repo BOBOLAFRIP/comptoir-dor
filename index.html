@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <!-- Polices du logo, limitées aux seules lettres utilisées (quelques Ko) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&text=LeComptoirD%E2%80%99OrAchatV-&display=block">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=20261211r">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=20261212b">
 </head>
 <body>
 
@@ -35,15 +35,15 @@
     <a class="hd-logo" href="index.html" aria-label="Le Comptoir d'Or, accueil">
       <span class="logo" aria-hidden="true"><span class="logo-t">Le Comptoir D’Or</span><span class="logo-s">Achat - Vente</span></span>
     </a>
-    <span class="g-badge" data-g-badge role="img" aria-label="Note Google : Excellent, 5,0 sur 5"><span class="g-badge-top"><b>EXCELLENT</b><i></i><b data-bind="score">5,0</b></span><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span></span>
     <nav class="hd-nav" aria-label="Navigation principale">
       <a href="vendre-de-lor.html">Vendre</a>
       <a href="acheter-de-lor.html">Acheter</a>
       <a href="nos-boutiques.html">Boutiques</a>
       <a href="contact.html">Contact</a>
     </nav>
+    <a class="g-badge" data-g-badge href="#avis" aria-label="Avis Google : Excellent, 5,0 sur 5, toutes boutiques réunies"><span class="g-badge-top"><b data-bind="label">EXCELLENT</b><i></i><b data-bind="score">5,0</b><span class="g-badge-star" aria-hidden="true">★</span></span><span class="g-badge-bot"><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="g-badge-n"><span data-bind="count">33</span> avis</span></span></a>
     <a class="hd-tel" href="tel:+33767852805">07 67 85 28 05</a>
-    <a class="btn btn-gold btn-sm" href="contact.html">Rendez-vous</a>
+    <a class="btn btn-gold btn-sm" href="#rendez-vous">Rendez-vous</a>
     <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
   </div>
   <nav class="menu-mobile" id="menu-mobile" hidden aria-label="Menu mobile">
@@ -70,7 +70,7 @@
         </ul>
         <div class="hero-btns">
           <a class="btn btn-gold" href="#estimation">Estimer mon or <span class="hero-down" aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost light" href="contact.html?sujet=vente">Prendre rendez-vous</a>
+          <a class="btn btn-ghost light" href="#rendez-vous">Prendre rendez-vous</a>
         </div>
       </div>
 
@@ -174,9 +174,53 @@
         <strong class="est-val" data-est-val>…</strong>
         <span class="est-detail" data-est-detail></span>
       </div>
-      <a class="btn btn-gold btn-block" href="contact.html?sujet=vente">Faire confirmer en boutique</a>
+      <a class="btn btn-gold btn-block" href="#rendez-vous">Faire confirmer en boutique</a>
       <p class="est-note">Calcul prudent sur le cours du jour : l'offre écrite en boutique est égale ou supérieure.</p>
     </div>
+    </div>
+  </section>
+
+  <!-- ============ RENDEZ-VOUS ============ -->
+  <section class="sec sec-rdv" id="rendez-vous">
+    <div class="wrap rdv-grid">
+      <div class="rdv-intro">
+        <p class="eyebrow">Rendez-vous</p>
+        <h2>Prenez rendez-vous en 1 minute</h2>
+        <p>Indiquez la boutique et le jour qui vous arrangent : nous vous confirmons le créneau rapidement, par téléphone ou par message.</p>
+        <ul class="rdv-points">
+          <li>Analyse et pesée gratuites, devant vous</li>
+          <li>Offre écrite, sans engagement</li>
+          <li>Paiement par virement instantané</li>
+        </ul>
+        <p class="rdv-alt">Vous préférez choisir l'heure exacte ? <a href="contact.html#reserver">Réservez un créneau en ligne</a></p>
+      </div>
+      <!-- Même formulaire que la page Contact (assets/js/rdv.js) -->
+      <form class="rdv-form" id="rdv-form" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="f-nom">Nom et prénom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+          <div class="field"><label for="f-tel">Téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field-row">
+          <div class="field"><label for="f-sujet">Objet *</label>
+            <select id="f-sujet" name="sujet" required>
+              <option value="vente">Vendre de l'or / estimation</option>
+              <option value="achat">Acheter de l'or</option>
+              <option value="diamant">Diamants, argent, platine</option>
+              <option value="autre">Autre question</option>
+            </select></div>
+          <div class="field"><label for="f-boutique">Boutique</label><select id="f-boutique" name="boutique"></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-date">Date souhaitée</label><input id="f-date" name="date" type="date"></div>
+          <div class="field"><label for="f-creneau">Créneau</label>
+            <select id="f-creneau" name="creneau"><option>Matin</option><option>Début d'après-midi</option><option>Fin d'après-midi</option></select></div>
+        </div>
+        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="3" placeholder="Décrivez brièvement vos objets (type, nombre, poids si connu)…"></textarea></div>
+        <label class="check"><input type="checkbox" required><span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. *</span></label>
+        <button class="btn btn-gold btn-block" type="submit">Préparer ma demande</button>
+        <div class="form-ok" role="status"></div>
+      </form>
     </div>
   </section>
 
@@ -192,7 +236,7 @@
   </section>
 
   <!-- ============ AVIS ============ -->
-  <section class="sec">
+  <section class="sec" id="avis">
     <div class="wrap">
       <div class="sec-head sec-head-row">
         <div>
@@ -239,7 +283,8 @@
   <a href="#estimation" class="mbar-main">Estimer mon or</a>
 </nav>
 
-<script src="assets/js/data.js?v=20261211r"></script>
-<script src="assets/js/accueil.js?v=20261211r"></script>
+<script src="assets/js/data.js?v=20261212b"></script>
+<script src="assets/js/accueil.js?v=20261212b"></script>
+<script src="assets/js/rdv.js?v=20261212b"></script>
 </body>
 </html>
