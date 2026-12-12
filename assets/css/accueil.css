@@ -374,19 +374,10 @@ a.g-badge:hover { opacity: .85; }
 a.g-badge { border-right-color: #e2dccd; }
 .g-badge-top i { background: #c9c2b2; }
 .g-badge-n { color: var(--muted); }
-/* Haut de page */
-.hero { color: var(--ink); background: radial-gradient(900px 520px at 85% 0%, rgba(212,176,98,.14), transparent 60%), linear-gradient(180deg, #fff 0%, #fbf8f1 100%); }
-.hero h1 { color: var(--ink); }
-.hero h1 em { color: var(--gold); }
-.hero .lead { color: #4a505c; }
-.hero-proofs b { color: var(--gold); }
-.hero-proofs li > span { color: var(--muted); }
-.hero-trust { border-top-color: #e7e1d3; }
-.hero-trust span { color: var(--ink); }
-.hero-trust svg { stroke: var(--gold); }
-.btn-ghost.light { border-color: var(--ink); color: var(--ink); }
-.hero-visual { box-shadow: 0 24px 60px rgba(20, 16, 8, .14), 0 0 0 1px rgba(180, 138, 50, .2); }
-.hero-visual figcaption { box-shadow: 0 8px 24px rgba(20, 16, 8, .15); }
+/* Haut de page : garde l'ancien bleu nuit (mix voulu : en-tête blanc, haut de page sombre, reste clair) */
+.hero-proofs li > span { color: #a8afbe; }
+.hero-trust { border-top-color: rgba(255,255,255,.1); }
+.cta .btn-ghost.light { border-color: var(--ink); color: var(--ink); }
 /* Carte « Je vends » */
 .path-sell { background: #fff; color: #4a505c; border: 1.5px solid #e4d6b4; }
 .path-sell h2 { color: var(--ink); }
