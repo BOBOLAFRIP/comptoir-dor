@@ -459,3 +459,38 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .hd-wa span { line-height: 1; }
 .hd-wa svg { width: 24px; height: 24px; margin-top: -1px; }
 @media (min-width: 1101px) { .hd-nav a { font-size: .93rem; line-height: 1; } }
+
+/* Badge Google en pastille : ★★★★★ 5,0/5 Google */
+.g-pill { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; flex-shrink: 0; white-space: nowrap;
+  background: #fff; border: 1px solid #e4dfd3; border-radius: 999px; box-shadow: 0 2px 10px rgba(20, 16, 8, .07);
+  color: var(--ink); text-decoration: none; line-height: 1; transition: box-shadow .15s, transform .15s; }
+.g-pill:hover { box-shadow: 0 4px 16px rgba(20, 16, 8, .12); transform: translateY(-1px); }
+.gp-stars { color: #fbbc05; font-size: 1rem; letter-spacing: 1px; line-height: 1; }
+.gp-note { font: 700 .93rem/1 Inter, system-ui, sans-serif; color: var(--ink); }
+.g-pill .g-badge-g { font-size: 1.05rem; line-height: 1; }
+/* Réalignement : tout l'en-tête centré verticalement, mêmes hauteurs (38 px) */
+.hd-in { align-items: center; }
+.hd-in > * { align-self: center; }
+.hd-rdv, .hd-in .btn { height: 38px; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; line-height: 1; }
+.hd-wa, .hd-tel { height: 38px; }
+/* Place : sur écrans moyens, on garde l'essentiel */
+@media (min-width: 1101px) and (max-width: 1420px) { .hd-wa span { display: none; } .hd-wa { margin-right: -12px; } }
+@media (min-width: 1101px) and (max-width: 1240px) { .g-pill { padding: 0 12px; gap: 6px; } .gp-stars { font-size: .85rem; letter-spacing: 0; } }
+@media (max-width: 1100px) { .g-pill { height: 34px; padding: 0 12px; gap: 6px; } }
+@media (max-width: 640px) { .g-pill { height: 30px; padding: 0 10px; gap: 5px; box-shadow: none; } .gp-stars { display: none; } .gp-note { font-size: .8rem; } .g-pill .g-badge-g { font-size: .92rem; } }
+/* Place dans l'en-tête (ordinateur) : en-tête un peu plus large que le contenu,
+   et on retire progressivement le superflu quand l'écran rétrécit */
+@media (min-width: 1101px) {
+  .site-header .hd-in, .hd .hd-in { width: min(1320px, 100% - 40px); gap: 20px; }
+  .hd-nav { margin-left: 28px; gap: 24px; }
+  .hd-wa span { display: inline; }
+  .hd-wa { margin-right: -6px; }
+}
+@media (min-width: 1101px) and (max-width: 1379px) { .hd-wa span { display: none; } .hd-wa { margin-right: -12px; } }
+@media (min-width: 1101px) and (max-width: 1259px) { .gp-stars { display: none; } }
+@media (min-width: 1101px) and (max-width: 1199px) { .site-header .hd-in, .hd .hd-in { gap: 14px; } .hd-nav { margin-left: 16px; gap: 18px; } .hd-tel { display: none; } .hd-wa { margin-right: 0; } }
+@media (max-width: 1100px) { .hd-wa, .hd-tel { display: none; } .g-pill { margin-left: auto; } }
+@media (max-width: 1100px) { .hd-rdv { display: none; } }
+@media (max-width: 640px) { .hd .hd-in .btn-gold { display: none; } }
+@media (max-width: 640px) { .site-header .hd-in, .hd .hd-in { gap: 8px; } .g-pill { height: 28px; padding: 0 8px; gap: 4px; } .gp-note { font-size: .74rem; } .g-pill .g-badge-g { font-size: .8rem; } }
+@media (max-width: 360px) { .g-pill { display: none; } .hd-burger { margin-left: auto; } }
