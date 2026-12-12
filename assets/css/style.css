@@ -696,7 +696,7 @@ a.note-google.on-dark:hover { border-color: rgba(212, 176, 98, .5); }
 .g-badge-g span:nth-child(2), .g-badge-g span:nth-child(6) { color: #EA4335; }
 .g-badge-g span:nth-child(3) { color: #FBBC05; }
 .g-badge-g span:nth-child(5) { color: #34A853; }
-@media (max-width: 1100px) { .hd-logo { margin-right: 0 !important; } .g-badge { margin-right: auto; } }
+/* (badge désormais côté contact : plus de règle de placement à 1100px) */
 @media (max-width: 640px) { .g-badge { padding-left: 12px; gap: 3px; } .g-badge-top { font-size: .66rem; gap: 5px; } .g-badge-top i { height: 10px; } .g-badge-g { font-size: .9rem; } }
 @media (max-width: 380px) { .g-badge-top b:first-child, .g-badge-top i { display: none; } }
 
@@ -709,3 +709,46 @@ a.note-google.on-dark:hover { border-color: rgba(212, 176, 98, .5); }
 .hours .hours-special-title { border-bottom: 0; padding-top: 12px; font-weight: 600; color: var(--ink); }
 .hours .hours-special { color: #8a6a1f; }
 .hours .hours-special span:first-child { padding-right: 12px; }
+
+/* Bandeau des cours : barre noire défilante (or, argent, platine) */
+.topbar { background: #141b29; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.ticker-wrap { color: #fff; }
+.ticker-item { border-right-color: rgba(255, 255, 255, .12); padding: 0 34px; }
+.ticker-name { color: #d4b062; }
+.ticker-live { color: rgba(255, 255, 255, .8); }
+.ticker-live .dot { background: rgba(255, 255, 255, .4); }
+.ticker-live.is-live .dot { background: #3ccf7a; }
+.ticker-track { animation-duration: 30s; }
+
+/* Badge Google côté contact (avant le téléphone), avec le total des avis de toutes les boutiques */
+a.g-badge { text-decoration: none !important; padding-left: 0; padding-right: 20px; border-left: 0; border-right: 1px solid rgba(255, 255, 255, .18); transition: opacity .15s; }
+a.g-badge:hover { opacity: .85; }
+.g-badge-star { color: #fbbc05; font-size: .85rem; margin-left: -2px; }
+.g-badge-bot { display: flex; align-items: baseline; gap: 6px; }
+.g-badge-n { font: 600 .7rem/1 Inter, system-ui, sans-serif; color: rgba(255, 255, 255, .7); white-space: nowrap; }
+@media (max-width: 1100px) { a.g-badge { padding-right: 12px; } }
+@media (max-width: 640px) { a.g-badge { padding-right: 10px; } .g-badge-n { font-size: .62rem; } }
+@media (max-width: 380px) { .g-badge-n { display: none; } }
+
+/* Tendance : seule la flèche est colorée (vert = hausse, rouge = baisse), le prix reste en blanc */
+.tk-px, .tk-px.up, .tk-px.down { background: transparent; color: inherit; padding: 0; gap: 7px; }
+.tk-px i { font-size: .72rem; }
+.tk-px.up i { color: #3ccf7a; }
+.tk-px.down i { color: #ff5a4f; }
+.tk-px.flash { animation: tk-blink 1.4s ease-out; }
+@keyframes tk-blink { 0%, 40% { opacity: .35; } 100% { opacity: 1; } }
+
+/* Barre des cours FIXE (plus de défilement) : or, argent, platine, centrés */
+.ticker-track { animation: none !important; width: 100%; justify-content: center; }
+.ticker-group { justify-content: center; }
+.ticker-item { padding: 0 30px; }
+.ticker-item:last-child { border-right: 0; }
+.ticker-live { font-weight: 500; letter-spacing: .02em; }
+@media (max-width: 640px) {
+  .ticker-item { padding: 0 11px; gap: 6px; font-size: .8rem; }
+  .ticker-name { font-size: .6rem; letter-spacing: .1em; }
+  .ticker-live { font-size: 0; gap: 0; padding: 0 10px; }   /* mobile : seul le point « en direct » reste */
+}
+@media (max-width: 360px) { .ticker-item { padding: 0 8px; } }
+@media (max-width: 640px) { .ticker-live { display: none; } .ticker-item { padding: 0 10px; gap: 5px; font-size: .78rem; } .ticker-name { letter-spacing: .06em; } .ticker-item:nth-child(2) { border-left: 0; } }
+@media (max-width: 360px) { .ticker-item { padding: 0 7px; font-size: .74rem; } .ticker-name { font-size: .56rem; } }

@@ -17,6 +17,8 @@
   D.boutiques.forEach(b => { if (b.bientot && b.ouvertureDate && auj >= b.ouvertureDate) b.bientot = false; });
   $$('[data-bind="score"]').forEach(e => e.textContent = D.site.reviews.score);
   $$('[data-bind="count"]').forEach(e => e.textContent = D.site.reviews.count);
+  $$('[data-bind="label"]').forEach(e => e.textContent = D.site.reviews.label.toUpperCase());
+  $$("[data-g-badge]").forEach(e => e.setAttribute("aria-label", `Avis Google : ${D.site.reviews.label}, ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies`));
   $$('[data-bind="years"]').forEach(e => e.textContent = D.site.yearsExperience);
 
   /* ---------- Menu mobile ---------- */
@@ -34,19 +36,14 @@
     const maj = live
       ? `En direct · ${new Date(D.cours.updated).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
       : `Cours du ${new Date(D.cours.updated).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
-    // Bandeau défilant (mêmes valeurs que la V2), dupliqué pour une boucle continue
+    // Barre des cours fixe : or, argent, platine
     const T = D.tendance;
     const items = `<span class="tk-item tk-live${live ? " is-live" : ""}"><span class="dot" aria-hidden="true"></span>${maj}</span>` + [
-      ["Or 24k", eur(or) + "/g", "or"],
-      ["Or 18k", eur(or * D.titres["18"]) + "/g", "or"],
-      ["Or 14k", eur(or * D.titres["14"]) + "/g", "or"],
-      ["Lingot 1 kg", eur(or * 1000, 0), "or"],
-      ["Once", eur(or * OZ, 0), "or"],
-      ["Napoléon", eur(or * 5.806), "or"],
-      ["Souverain", eur(or * 7.322), "or"],
-      ["Argent", eur(D.cours.argent) + "/g", "argent"]
+      ["Or", eur(or) + "/g", "or"],
+      ["Argent", eur(D.cours.argent) + "/g", "argent"],
+      ["Platine", eur(D.cours.platine) + "/g", "platine"]
     ].map(([l, v, m]) => `<span class="tk-item"><span class="tk-name">${l}</span>${live ? T.prix(m, v) : `<b>${v}</b>`}</span>`).join("");
-    $("[data-ticker]").innerHTML = `<div class="tk-group">${items}</div><div class="tk-group" aria-hidden="true">${items}</div>`;
+    $("[data-ticker]").innerHTML = `<div class="tk-group">${items}</div>`; // barre fixe : or, argent, platine
     estimer();
     miniProduits();
   }
@@ -60,6 +57,8 @@
       Object.assign(D.cours, { or, argent, updated: au.updatedAt || new Date().toISOString(), source: "direct" });
       D.tendance.noter("or", or);
       D.tendance.noter("argent", argent);
+      // Platine : facultatif, on garde la valeur de secours s'il ne répond pas
+      try { const pt = (await lire("XPT")).price / OZ; if (pt > 5 && pt < 300) { D.cours.platine = pt; D.tendance.noter("platine", pt); } } catch (e) {}
     } catch (e) { /* on garde le cours de secours de data.js */ }
     afficherCours();
   }

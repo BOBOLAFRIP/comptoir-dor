@@ -259,7 +259,7 @@ p { margin: 0 0 1em; }
 .g-badge-g span:nth-child(2), .g-badge-g span:nth-child(6) { color: #EA4335; }
 .g-badge-g span:nth-child(3) { color: #FBBC05; }
 .g-badge-g span:nth-child(5) { color: #34A853; }
-@media (max-width: 1100px) { .hd-logo { margin-right: 0 !important; } .g-badge { margin-right: auto; } }
+/* (badge désormais côté contact : plus de règle de placement à 1100px) */
 @media (max-width: 640px) { .g-badge { padding-left: 12px; gap: 3px; } .g-badge-top { font-size: .66rem; gap: 5px; } .g-badge-top i { height: 10px; } .g-badge-g { font-size: .9rem; } }
 @media (max-width: 380px) { .g-badge-top b:first-child, .g-badge-top i { display: none; } }
 
@@ -285,3 +285,66 @@ p { margin: 0 0 1em; }
 @media (max-width: 900px) { .est-grid { grid-template-columns: 1fr; gap: 32px; } .hero-visual { aspect-ratio: 16 / 10; } }
 @media (max-width: 640px) { .hero-btns .btn { flex: 1 1 100%; } }
 .shop-special { color: #8a6a1f !important; margin-top: 4px !important; }
+
+/* Bandeau des cours : barre noire défilante (or, argent, platine) */
+.tk { background: #141b29; color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
+.tk-item { border-right-color: rgba(255,255,255,.12); padding: 0 34px; }
+.tk-name { color: #d4b062; }
+.tk-live { color: rgba(255,255,255,.8); }
+.tk-live .dot { background: rgba(255,255,255,.4); }
+.tk-live.is-live .dot { background: #3ccf7a; }
+.tk-track { animation-duration: 30s; }
+
+/* Badge Google côté contact (avant le téléphone), avec le total des avis de toutes les boutiques */
+a.g-badge { text-decoration: none !important; padding-left: 0; padding-right: 20px; border-left: 0; border-right: 1px solid rgba(255, 255, 255, .18); transition: opacity .15s; }
+a.g-badge:hover { opacity: .85; }
+.g-badge-star { color: #fbbc05; font-size: .85rem; margin-left: -2px; }
+.g-badge-bot { display: flex; align-items: baseline; gap: 6px; }
+.g-badge-n { font: 600 .7rem/1 Inter, system-ui, sans-serif; color: rgba(255, 255, 255, .7); white-space: nowrap; }
+@media (max-width: 1100px) { a.g-badge { padding-right: 12px; } }
+@media (max-width: 640px) { a.g-badge { padding-right: 10px; } .g-badge-n { font-size: .62rem; } }
+@media (max-width: 380px) { .g-badge-n { display: none; } }
+
+/* Formulaire de rendez-vous sur l'accueil (logique : assets/js/rdv.js) */
+.sec-rdv { background: var(--paper); }
+.rdv-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+.rdv-intro h2 { margin-top: 0; }
+.rdv-points { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 10px; }
+.rdv-points li { padding-left: 28px; position: relative; color: var(--ink); font-weight: 500; }
+.rdv-points li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--gold); font-weight: 700; }
+.rdv-alt { font-size: .92rem; color: var(--muted); }
+.rdv-form { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: 0 20px 60px rgba(20, 16, 8, .08); }
+.rdv-form .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.rdv-form .field label { font-weight: 600; font-size: .86rem; color: var(--ink); }
+.rdv-form .field input, .rdv-form .field select, .rdv-form .field textarea { font: 500 1rem var(--sans); padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+.rdv-form .field input:focus, .rdv-form .field select:focus, .rdv-form .field textarea:focus { border-color: var(--gold); outline: none; }
+.rdv-form .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rdv-form .check { display: flex; gap: 10px; align-items: flex-start; font-size: .84rem; color: var(--muted); margin: 4px 0 16px; }
+.rdv-form .form-ok { display: none; background: #e8f4ec; color: #1e7d43; padding: 14px 18px; border-radius: 10px; font-weight: 600; margin-top: 12px; }
+.rdv-form .form-ok .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+#rendez-vous { scroll-margin-top: 136px; }
+@media (max-width: 900px) { .rdv-grid { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 560px) { .rdv-form { padding: 20px; } .rdv-form .field-row { grid-template-columns: 1fr; gap: 0; } #rendez-vous { scroll-margin-top: 118px; } }
+
+/* Tendance : seule la flèche est colorée (vert = hausse, rouge = baisse), le prix reste en blanc */
+.tk-px, .tk-px.up, .tk-px.down { background: transparent; color: inherit; padding: 0; gap: 7px; }
+.tk-px i { font-size: .72rem; }
+.tk-px.up i { color: #3ccf7a; }
+.tk-px.down i { color: #ff5a4f; }
+.tk-px.flash { animation: tk-blink 1.4s ease-out; }
+@keyframes tk-blink { 0%, 40% { opacity: .35; } 100% { opacity: 1; } }
+
+/* Barre des cours FIXE (plus de défilement) : or, argent, platine, centrés */
+.tk-track { animation: none !important; width: 100%; justify-content: center; }
+.tk-group { justify-content: center; }
+.tk-item { padding: 0 30px; }
+.tk-item:last-child { border-right: 0; }
+.tk-live { font-weight: 500; letter-spacing: .02em; }
+@media (max-width: 640px) {
+  .tk-item { padding: 0 11px; gap: 6px; font-size: .8rem; }
+  .tk-name { font-size: .6rem; letter-spacing: .1em; }
+  .tk-live { font-size: 0; gap: 0; padding: 0 10px; }
+}
+@media (max-width: 360px) { .tk-item { padding: 0 8px; } }
+@media (max-width: 640px) { .tk-live { display: none; } .tk-item { padding: 0 10px; gap: 5px; font-size: .78rem; } .tk-name { letter-spacing: .06em; } }
+@media (max-width: 360px) { .tk-item { padding: 0 7px; font-size: .74rem; } .tk-name { font-size: .56rem; } }
