@@ -81,9 +81,9 @@
       <nav class="hd-nav" aria-label="Navigation principale">
         ${NAV.map(([t, , h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
       </nav>
-      <a class="g-badge" href="index.html#avis" aria-label="Avis Google : ${D.site.reviews.label}, ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies"><span class="g-badge-top"><b>${D.site.reviews.label.toUpperCase()}</b><i></i><b>${D.site.reviews.score}</b><span class="g-badge-star" aria-hidden="true">★</span></span><span class="g-badge-bot"><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="g-badge-n">${D.site.reviews.count} avis</span></span></a>
       <a class="hd-tel" href="tel:${D.site.phoneIntl}">${D.site.phone}</a>
       <a class="hd-rdv" href="contact.html">Rendez-vous</a>
+      <a class="g-badge g-badge-simple" href="index.html#avis" aria-label="Avis Google : ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies"><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="g-badge-note">${D.site.reviews.score}<span class="g-badge-star" aria-hidden="true">★</span></span></a>
       <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
     </div>
     <nav class="menu-mobile" id="menu-mobile" hidden aria-label="Menu mobile">

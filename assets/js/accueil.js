@@ -18,7 +18,7 @@
   $$('[data-bind="score"]').forEach(e => e.textContent = D.site.reviews.score);
   $$('[data-bind="count"]').forEach(e => e.textContent = D.site.reviews.count);
   $$('[data-bind="label"]').forEach(e => e.textContent = D.site.reviews.label.toUpperCase());
-  $$("[data-g-badge]").forEach(e => e.setAttribute("aria-label", `Avis Google : ${D.site.reviews.label}, ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies`));
+  $$("[data-g-badge]").forEach(e => e.setAttribute("aria-label", `Avis Google : ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies`));
   $$('[data-bind="years"]').forEach(e => e.textContent = D.site.yearsExperience);
 
   /* ---------- Menu mobile ---------- */
