@@ -212,8 +212,18 @@
 (() => {
   const box = document.querySelector(".promo");
   if (!box) return;
+  // Une diapositive avec data-fin="AAAA-MM-JJ" disparaît d'elle-même après ce jour (inclus)
+  const tous = [...box.querySelectorAll(".promo-slide")];
+  const tousPts = [...box.querySelectorAll(".promo-dots button")];
+  tous.forEach((s, k) => {
+    if (s.dataset.fin && new Date() > new Date(s.dataset.fin + "T23:59:59")) { s.remove(); if (tousPts[k]) tousPts[k].remove(); }
+  });
   const slides = [...box.querySelectorAll(".promo-slide")];
   const dots = [...box.querySelectorAll(".promo-dots button")];
+  if (!slides.length) { box.remove(); return; }
+  dots.forEach((d, k) => d.setAttribute("aria-label", "Diapositive " + (k + 1)));
+  slides.forEach((s, k) => s.setAttribute("aria-label", (k + 1) + " sur " + slides.length));
+  if (dots.length < 2) box.querySelector(".promo-dots").hidden = true;
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let i = 0, minuteur = null, pause = false;
   const aller = n => {
