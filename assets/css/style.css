@@ -813,3 +813,9 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .g-badge-simple .g-badge-star { color: #fbbc05; font-size: .9rem; margin: 0; }
 @media (max-width: 1100px) { a.g-badge.g-badge-simple { padding-left: 14px; margin-left: 0; } }
 @media (max-width: 640px) { a.g-badge.g-badge-simple { padding-left: 10px; border-left: 0; } .g-badge-simple .g-badge-g { font-size: .95rem; } .g-badge-note { font-size: .78rem; } }
+
+/* En-tête : onglets centrés entre le logo et les contacts (plus de grand vide avant le téléphone) */
+@media (min-width: 1101px) {
+  .hd-nav { margin-left: auto; margin-right: auto; gap: 36px; }
+  .hd-nav a { font-size: .98rem; }
+}
