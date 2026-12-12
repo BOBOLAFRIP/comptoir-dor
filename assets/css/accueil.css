@@ -409,3 +409,12 @@ a.g-badge { border-right-color: #e2dccd; }
   .mbar a { color: var(--ink); background: #f5f0e4; }
   .mbar a.mbar-main { color: #1b1407; }
 }
+
+/* En-tête : téléphone et Rendez-vous décalés à gauche, badge Google simplifié tout à droite
+   (logo Google, et en dessous la note + étoile) */
+a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; border-left: 1px solid #e2dccd; margin-left: 4px; }
+.g-badge-simple .g-badge-g { font-size: 1.12rem; }
+.g-badge-note { display: inline-flex; align-items: center; gap: 4px; font: 700 .9rem/1 Inter, system-ui, sans-serif; color: var(--ink); }
+.g-badge-simple .g-badge-star { color: #fbbc05; font-size: .9rem; margin: 0; }
+@media (max-width: 1100px) { a.g-badge.g-badge-simple { padding-left: 14px; margin-left: 0; } }
+@media (max-width: 640px) { a.g-badge.g-badge-simple { padding-left: 10px; border-left: 0; } .g-badge-simple .g-badge-g { font-size: .95rem; } .g-badge-note { font-size: .78rem; } }
