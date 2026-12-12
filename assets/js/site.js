@@ -46,7 +46,7 @@
   // Même menu que l'accueil : 4 liens (libellé court, libellé du menu mobile, page)
   const NAV = [
     ["Vendre", "Vendre mon or", "vendre-de-lor.html"],
-    // EN SOMMEIL (Acheter) : ["Acheter", "Acheter de l'or", "acheter-de-lor.html"],
+    ["Acheter", "Acheter de l'or", "acheter-de-lor.html"],
     ["Boutiques", "Nos boutiques", "nos-boutiques.html"],
     ["Contact", "Contact", "contact.html"]
   ];
@@ -105,7 +105,7 @@
       <div>
         <h4>Services</h4>
         <ul>
-          <li><a href="contact.html?sujet=achat#rdv-form">Acheter de l'or</a></li>
+          <li><a href="acheter-de-lor.html">Acheter de l'or</a></li>
           <li><a href="vendre-de-lor.html">Vendre de l'or</a></li>
           <li><a href="rachat-de-bijoux.html">Rachat de bijoux</a></li>
           <li><a href="autres-metaux.html">Argent, platine, palladium</a></li>
@@ -248,15 +248,16 @@
     const label = { "napoleon-20-francs": "20<br>F", "marianne-coq-20-francs": "20<br>F", "vreneli-20-francs-suisse": "20<br>Fr", "10-francs-napoleon": "10<br>F", "souverain": "£", "krugerrand": "1<br>oz", "maple-leaf": "1<br>oz", "50-pesos": "50<br>$", "silver-eagle": "1<br>oz", "5-francs-semeuse": "5<br>F", "50-francs-hercule": "50<br>F" }[p.ref] || "Au";
     return `<div class="coin${s}${lg}">${label}</div>`;
   };
+  const contactProduit = (p) => `contact.html?sujet=achat&produit=${p.ref}#rdv-form`;
   const card = (p) => `
     <article class="product" data-cat="${p.cat}">
-      <a class="product-media" href="produit.html?ref=${p.ref}" aria-hidden="true" tabindex="-1">${visual(p)}</a>
+      <a class="product-media" href="${contactProduit(p)}" aria-hidden="true" tabindex="-1">${visual(p)}</a>
       <div class="product-body">
         <span class="tag">${p.cat === "argent" ? "Argent" : p.cat === "lingots-or" ? "Lingot" : "Pièce d'or"}</span>
-        <h3><a href="produit.html?ref=${p.ref}">${p.nom}</a></h3>
+        <h3><a href="${contactProduit(p)}">${p.nom}</a></h3>
         <div class="product-meta">${num(p.fin, p.fin % 1 ? 3 : 0)} g de métal fin · ${String(p.titre).replace(".", ",")}‰</div>
-        <div class="product-price">${eur(prixVente(p))}<small>${p.tva ? "TTC, TVA 20 % incluse" : "Exonéré de TVA"} · indexé sur le cours</small></div>
-        <a class="btn btn-dark" href="produit.html?ref=${p.ref}">Voir le produit</a>
+        <div class="product-price product-price-contact">Prix sur demande<small>${p.tva ? "TVA 20 % incluse" : "Exonéré de TVA"} · au cours du jour</small></div>
+        <a class="btn btn-gold" href="${contactProduit(p)}">Nous contacter</a>
       </div>
     </article>`;
 
