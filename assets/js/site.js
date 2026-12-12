@@ -46,7 +46,7 @@
   // Même menu que l'accueil : 4 liens (libellé court, libellé du menu mobile, page)
   const NAV = [
     ["Vendre", "Vendre mon or", "vendre-de-lor.html"],
-    ["Acheter", "Acheter de l'or", "acheter-de-lor.html"],
+    // EN SOMMEIL (Acheter) : ["Acheter", "Acheter de l'or", "acheter-de-lor.html"],
     ["Boutiques", "Nos boutiques", "nos-boutiques.html"],
     ["Contact", "Contact", "contact.html"]
   ];
@@ -105,7 +105,7 @@
       <div>
         <h4>Services</h4>
         <ul>
-          <li><a href="acheter-de-lor.html">Acheter de l'or</a></li>
+          <li><a href="contact.html?sujet=achat#rdv-form">Acheter de l'or</a></li>
           <li><a href="vendre-de-lor.html">Vendre de l'or</a></li>
           <li><a href="rachat-de-bijoux.html">Rachat de bijoux</a></li>
           <li><a href="autres-metaux.html">Argent, platine, palladium</a></li>

@@ -2,7 +2,6 @@
 <!-- Plan du site pour Google. Le jour du lancement : remplacer https://bobolafrip.github.io/comptoir-dor/ par le domaine définitif ici ET dans les balises og:image / og:url de toutes les pages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bobolafrip.github.io/comptoir-dor/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/acheter-de-lor.html</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://bobolafrip.github.io/comptoir-dor/articles.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://bobolafrip.github.io/comptoir-dor/autres-metaux.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://bobolafrip.github.io/comptoir-dor/bijoux-or-herites.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
@@ -38,24 +37,4 @@
   <url><loc>https://bobolafrip.github.io/comptoir-dor/valeur-pieces.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://bobolafrip.github.io/comptoir-dor/vendre-de-lor.html</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://bobolafrip.github.io/comptoir-dor/vendre-son-or-conseils.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=napoleon-20-francs</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=marianne-coq-20-francs</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=vreneli-20-francs-suisse</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=10-francs-napoleon</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=souverain</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=krugerrand</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=maple-leaf</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=50-pesos</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingotin-5g</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingotin-10g</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingotin-20g</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingotin-50g</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingotin-100g</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingot-250g</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingot-500g</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingot-1kg</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=silver-eagle</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=5-francs-semeuse</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=50-francs-hercule</loc><priority>0.5</priority></url>
-  <url><loc>https://bobolafrip.github.io/comptoir-dor/produit.html?ref=lingot-argent-1kg</loc><priority>0.5</priority></url>
 </urlset>
