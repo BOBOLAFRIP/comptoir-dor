@@ -892,3 +892,25 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 /* Pastille Google à côté du logo */
 @media (min-width: 1101px) { .g-pill { margin-left: -2px; } }
 @media (max-width: 1100px) { .hd-logo { margin-right: 0; } .g-pill { margin-left: 4px; margin-right: auto; } }
+
+/* Nouveau logo WhatsApp partout (bouton flottant, pied de page, barre mobile, contact) */
+.wa-ico { width: 1.25em; height: 1.25em; flex-shrink: 0; vertical-align: -.25em; }
+.wa-float .wa-ico { width: 30px; height: 30px; color: #fff; vertical-align: 0; }
+.footer-contact a:has(.wa-ico) { display: flex; align-items: center; gap: 6px; }
+.footer-contact .wa-ico { color: #25D366; }
+.mobile-bar .wa-ico { color: #25D366; width: 20px; height: 20px; }
+.wa-h { display: flex; align-items: center; gap: 8px; } .wa-h .wa-ico { color: #25D366; }
+
+/* En-tête de nouveau en noir (bleu nuit), pastille Google blanche */
+.site-header, .hd { background: #141b29; border-bottom: 1px solid rgba(255, 255, 255, .08); box-shadow: none; }
+.site-header .brand, .hd .logo { color: #dbbe6c; }
+.hd-nav a { color: #e6e9f0; }
+.hd-nav a:hover, .hd-nav a[aria-current="page"] { color: var(--gold-2); }
+.hd-tel { color: #fff; }
+.hd-burger span, .hd-burger span::before, .hd-burger span::after { background: #fff; }
+.hd-burger[aria-expanded="true"] span { background: transparent; }
+.menu-mobile { background: #141b29; border-top-color: rgba(255, 255, 255, .1); }
+.menu-mobile a { color: #fff; border-bottom-color: rgba(255, 255, 255, .1); }
+.g-pill { border-color: transparent; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+/* Tablette (iPad) : logo WhatsApp visible dans l'en-tête */
+@media (min-width: 641px) and (max-width: 1100px) { .hd-wa { display: inline-flex; margin-right: 0; } .hd-wa span { display: none; } }
