@@ -11,6 +11,13 @@
       ["La vente en 4 étapes", "#etapes"],
       ["Prendre rendez-vous", "#rendez-vous"]
     ],
+    "acheter-de-lor.html": [
+      ["Un vrai spécialiste", "#specialiste"],
+      ["Ce que nous vendons", "#catalogue-produits"],
+      ["Comment acheter", "#comment-acheter"],
+      ["Pièces ou lingots ?", "#investir"],
+      ["Nous contacter", "contact.html?sujet=achat#rdv-form"]
+    ],
     "nos-boutiques.html": [
       ...(D.boutiques || []).map(b => [b.nom, b.page]),
       ["Toutes nos boutiques", ""]
