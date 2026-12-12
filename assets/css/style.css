@@ -840,3 +840,18 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 /* Logo WhatsApp carré, plus visible */
 .hd-wa { margin-right: -10px; }
 .hd-wa svg { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(37, 211, 102, .35); }
+/* Logo WhatsApp façon « contour vert + mot WhatsApp », fond transparent */
+.hd-wa { gap: 6px; margin-right: -6px; color: #25D366; text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap; }
+.hd-wa svg { width: 26px; height: 26px; border-radius: 0; box-shadow: none; }
+.hd-wa:hover { transform: none; color: #1ebe5a; }
+.hd-wa:hover svg { transform: scale(1.06); }
+@media (min-width: 1101px) and (max-width: 1260px) { .hd-wa span { display: none; } }
+.hd-in .btn, .hd-rdv, a.g-badge { white-space: nowrap; flex-shrink: 0; }
+@media (min-width: 1101px) and (max-width: 1380px) {
+  .hd-nav { margin-left: 28px; gap: 24px; }
+}
+/* Alignement : WhatsApp, téléphone et onglets sur la même ligne de texte */
+.hd-wa, .hd-tel { display: inline-flex; align-items: center; height: 32px; font-size: .93rem; line-height: 1; font-weight: 600; }
+.hd-wa span { line-height: 1; }
+.hd-wa svg { width: 24px; height: 24px; margin-top: -1px; }
+@media (min-width: 1101px) { .hd-nav a { font-size: .93rem; line-height: 1; } }
