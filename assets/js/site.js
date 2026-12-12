@@ -99,7 +99,7 @@
       <div>
         <a class="logo" href="index.html" aria-label="Le Comptoir d'Or, accueil"><span class="brand" aria-hidden="true"><span class="brand-t">Le Comptoir D’Or</span><span class="brand-s">Achat - Vente</span></span></a>
         <p>Achat et vente d'or, d'argent et de métaux précieux. Estimation gratuite, paiement le jour même par virement instantané.</p>
-        <p class="footer-contact"><a href="tel:${D.site.phoneIntl}">☎ ${D.site.phone}</a><a href="https://wa.me/${D.site.whatsapp}" rel="noopener">✆ WhatsApp</a><a href="mailto:${D.site.email}">✉ ${D.site.email}</a></p>
+        <p class="footer-contact"><a href="tel:${D.site.phoneIntl}">☎ ${D.site.phone}</a><a href="https://wa.me/${D.site.whatsapp}" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M16 4.2a11.8 11.8 0 0 0-10.1 17.9L4.4 27.6l5.7-1.5A11.8 11.8 0 1 0 16 4.2z"/><path fill="currentColor" d="M12.4 10.2c-.2-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-1 .5-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.3 2.5 4 6.1 5.4 3 1.2 3.6 1 4.3.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.4l-2.4-1.2c-.3-.2-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.3-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.4 0-.6l-1.1-2.5z"/></svg>WhatsApp</a><a href="mailto:${D.site.email}">✉ ${D.site.email}</a></p>
         <a class="btn btn-gold" href="contact.html">Prendre rendez-vous</a>
       </div>
       <div>
@@ -149,10 +149,10 @@
     </div>
   </div></footer>
   <div class="proto-note">Prototype V1 : <span data-bind="statut"></span>. Les primes et marges sont des valeurs de démonstration.</div>
-  <a class="wa-float" href="https://wa.me/${D.site.whatsapp}" aria-label="Nous écrire sur WhatsApp" rel="noopener">✆</a>
+  <a class="wa-float" href="https://wa.me/${D.site.whatsapp}" aria-label="Nous écrire sur WhatsApp" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M16 4.2a11.8 11.8 0 0 0-10.1 17.9L4.4 27.6l5.7-1.5A11.8 11.8 0 1 0 16 4.2z"/><path fill="currentColor" d="M12.4 10.2c-.2-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-1 .5-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.3 2.5 4 6.1 5.4 3 1.2 3.6 1 4.3.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.4l-2.4-1.2c-.3-.2-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.3-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.4 0-.6l-1.1-2.5z"/></svg></a>
   <nav class="mobile-bar" aria-label="Contact rapide">
     <a href="tel:${D.site.phoneIntl}"><span aria-hidden="true">☎</span>Appeler</a>
-    <a href="https://wa.me/${D.site.whatsapp}" rel="noopener"><span aria-hidden="true">✆</span>WhatsApp</a>
+    <a href="https://wa.me/${D.site.whatsapp}" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M16 4.2a11.8 11.8 0 0 0-10.1 17.9L4.4 27.6l5.7-1.5A11.8 11.8 0 1 0 16 4.2z"/><path fill="currentColor" d="M12.4 10.2c-.2-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-1 .5-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.3 2.5 4 6.1 5.4 3 1.2 3.6 1 4.3.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.4l-2.4-1.2c-.3-.2-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.3-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.4 0-.6l-1.1-2.5z"/></svg>WhatsApp</a>
     <a class="mb-gold" href="contact.html"><span aria-hidden="true">📅</span>Rendez-vous</a>
   </nav>`;
 
