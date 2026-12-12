@@ -752,3 +752,64 @@ a.g-badge:hover { opacity: .85; }
 @media (max-width: 360px) { .ticker-item { padding: 0 8px; } }
 @media (max-width: 640px) { .ticker-live { display: none; } .ticker-item { padding: 0 10px; gap: 5px; font-size: .78rem; } .ticker-name { letter-spacing: .06em; } .ticker-item:nth-child(2) { border-left: 0; } }
 @media (max-width: 360px) { .ticker-item { padding: 0 7px; font-size: .74rem; } .ticker-name { font-size: .56rem; } }
+
+/* =========================================================
+   THÈME BLANC (12/12/2026) : tout le site en clair,
+   seule la barre des cours (.topbar) reste sombre.
+   ========================================================= */
+/* En-tête */
+.site-header { background: #fff; border-bottom: 1px solid #ece6d8; box-shadow: 0 6px 24px rgba(20, 16, 8, .05); }
+.brand { color: #a8812f; }
+.hd-nav a { color: var(--ink); }
+.hd-nav a:hover, .hd-nav a[aria-current="page"] { color: var(--gold); }
+.hd-tel { color: var(--ink); }
+.hd-burger span, .hd-burger span::before, .hd-burger span::after { background: var(--ink); }
+.hd-burger[aria-expanded="true"] span { background: transparent; }
+.menu-mobile { border-top-color: #ece6d8; }
+.menu-mobile a { color: var(--ink); border-bottom-color: #ece6d8; }
+.g-badge { color: var(--ink); }
+a.g-badge { border-right-color: #e2dccd; }
+.g-badge-top i { background: #c9c2b2; }
+.g-badge-n { color: var(--muted); }
+/* Bandeau de titre des pages */
+.page-hero { background: radial-gradient(900px 360px at 90% 0, rgba(212, 176, 98, .14), transparent 60%), linear-gradient(180deg, #fff, #fbf8f1); color: #4a505c; border-bottom: 1px solid #ece6d8; }
+.page-hero h1 { color: var(--ink); }
+.page-hero .lead { color: #4a505c; }
+.page-hero .breadcrumb, .page-hero .breadcrumb a { color: var(--muted); }
+/* Grand haut de page (diamant) */
+.hero { background: radial-gradient(1000px 460px at 85% 0, rgba(212, 176, 98, .16), transparent 60%), linear-gradient(180deg, #fff, #fbf8f1); color: #4a505c; }
+.hero h1 { color: var(--ink); }
+.hero h1 em { color: var(--gold); }
+.hero .lead, .hero-badges { color: #4a505c; }
+.hero .btn-ghost.light { color: var(--ink); border-color: var(--ink); }
+/* Sections sombres → crème */
+.bg-dark { background: #fbf8f1; color: #4a505c; }
+.bg-dark h1, .bg-dark h2, .bg-dark h3 { color: var(--ink); }
+.bg-dark .muted, .bg-dark .lead { color: var(--muted); }
+.bg-dark .card { background: #fff; border-color: #e7e1d3; }
+.bg-dark .card h3 { color: var(--ink); }
+.bg-dark .card .icon { background: rgba(212, 176, 98, .14); }
+.shop-photo.empty { background: radial-gradient(500px 220px at 50% 0, rgba(212, 176, 98, .25), transparent 70%), #f5efe1; color: var(--muted); }
+/* Encadrés « Valeur de vos pièces » et fin d'article */
+.vp-total { background: #fff; color: #4a505c; border: 1.5px solid #e4d6b4; }
+.vp-total h2 { color: var(--ink); }
+.vp-sum { border-top-color: #e7e1d3; }
+.vp-total .btn-ghost { color: var(--ink); border-color: var(--ink); }
+.art-cta { background: #fbf5e6; color: #4a505c; border: 1px solid #ecdcb4; }
+.art-cta h3 { color: var(--ink); }
+.art-cta .btn-ghost { color: var(--ink); border-color: var(--ink); }
+/* Pied de page */
+.site-footer { background: #f7f3ea; color: #4a505c; }
+.site-footer h4 { color: var(--ink); }
+.site-footer a { color: #4a505c; }
+.site-footer a:hover { color: var(--gold); }
+.footer-grid .logo, .site-footer .brand { color: #a8812f; }
+.footer-bottom, .footer-trust { border-top-color: #e2dccd; }
+.footer-shops .footer-hours { color: var(--muted); }
+/* Barre mobile du bas */
+@media (max-width: 640px) {
+  .mobile-bar { background: rgba(255, 255, 255, .97); border-top: 1px solid #e7e1d3; box-shadow: 0 -6px 20px rgba(20, 16, 8, .06); }
+  .mobile-bar a { color: var(--ink); background: #f5f0e4; }
+  .mobile-bar .mb-gold { color: #1d1607; }
+}
+.proto-note { background: #f3ead2; color: #6b5420; border-top: 1px solid #e4d6b4; }   /* à retirer au lancement (site.js) */
