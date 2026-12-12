@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <!-- Polices du logo, limitées aux seules lettres utilisées (quelques Ko) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&text=LeComptoirD%E2%80%99OrAchatV-&display=block">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=20261214a">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=20261214b">
 </head>
 <body>
 
@@ -61,7 +61,18 @@
   <!-- ============ BANDE DÉFILANTE ============ -->
   <section class="promo" aria-roledescription="carrousel" aria-label="À la une">
     <div class="promo-track">
-      <article class="promo-slide is-on" aria-roledescription="diapositive" aria-label="1 sur 4">
+      <article class="promo-slide is-on" aria-roledescription="diapositive" aria-label="1 sur 4" data-fin="2026-12-31">
+        <div class="promo-img"><img src="assets/img/service-bijoux.webp" alt="" width="800" height="533"></div>
+        <div class="wrap promo-in">
+          <h2 class="promo-t">Vendez votre or<span>+5 % sur notre prix d'achat*</span></h2>
+          <hr class="promo-hr">
+          <p class="promo-pill">Jusqu'au 31 décembre</p>
+          <p class="promo-sub">Profitez-en pour faire estimer vos bijoux, pièces et lingots.</p>
+          <p class="promo-small">*Offre valable jusqu'au 31 décembre 2026 inclus.</p>
+          <a class="promo-cta" href="#estimation">J'en profite <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="promo-slide" aria-roledescription="diapositive" aria-label="2 sur 4" aria-hidden="true">
         <div class="promo-img promo-img-noel"><img src="assets/img/service-debris.webp" alt="" width="800" height="533"><img class="promo-coin" src="assets/img/produits/napoleon-20-francs-a.jpg" alt="Pièce d'or Napoléon 20 francs" width="720" height="720"></div>
         <div class="wrap promo-in">
           <h2 class="promo-t">Un cadeau en or<span>pour Noël</span></h2>
@@ -71,8 +82,8 @@
           <a class="promo-cta" href="acheter-de-lor.html">Je découvre <span aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="promo-slide" aria-roledescription="diapositive" aria-label="2 sur 4" aria-hidden="true">
-        <div class="promo-img"><img src="assets/img/service-bijoux.webp" alt="" width="800" height="533" loading="lazy"></div>
+      <article class="promo-slide" aria-roledescription="diapositive" aria-label="3 sur 4" aria-hidden="true">
+        <div class="promo-img"><img src="assets/img/boutique-versailles.webp" alt="" width="980" height="980" loading="lazy"></div>
         <div class="wrap promo-in">
           <h2 class="promo-t">Vendez votre or<span>au cours du jour</span></h2>
           <hr class="promo-hr">
@@ -82,7 +93,7 @@
           <a class="promo-cta" href="#estimation">Estimer mon or <span aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="promo-slide" aria-roledescription="diapositive" aria-label="3 sur 4" aria-hidden="true">
+      <article class="promo-slide" aria-roledescription="diapositive" aria-label="4 sur 4" aria-hidden="true">
         <div class="promo-img"><img src="assets/img/service-or.webp" alt="" width="800" height="533" loading="lazy"></div>
         <div class="wrap promo-in">
           <h2 class="promo-t">Pièces et lingots<span>d'investissement</span></h2>
@@ -90,16 +101,6 @@
           <p class="promo-pill">Au cours du jour</p>
           <p class="promo-sub">Napoléon, Krugerrand, lingots de 5 g à 1 kg.</p>
           <a class="promo-cta" href="acheter-de-lor.html">Voir les produits <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <article class="promo-slide" aria-roledescription="diapositive" aria-label="4 sur 4" aria-hidden="true">
-        <div class="promo-img"><img src="assets/img/boutique-versailles.webp" alt="" width="980" height="980" loading="lazy"></div>
-        <div class="wrap promo-in">
-          <h2 class="promo-t">4 boutiques<span>près de chez vous</span></h2>
-          <hr class="promo-hr">
-          <p class="promo-pill"><span data-bind="years">15</span> ans d'expertise</p>
-          <p class="promo-sub">Accueil discret, analyse transparente.</p>
-          <a class="promo-cta" href="#rendez-vous">Prendre rendez-vous <span aria-hidden="true">→</span></a>
         </div>
       </article>
     </div>
@@ -337,8 +338,8 @@
   <a href="#estimation" class="mbar-main">Estimer mon or</a>
 </nav>
 
-<script src="assets/js/data.js?v=20261214a"></script>
-<script src="assets/js/accueil.js?v=20261214a"></script>
-<script src="assets/js/rdv.js?v=20261214a"></script>
+<script src="assets/js/data.js?v=20261214b"></script>
+<script src="assets/js/accueil.js?v=20261214b"></script>
+<script src="assets/js/rdv.js?v=20261214b"></script>
 </body>
 </html>
