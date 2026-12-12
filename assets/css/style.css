@@ -919,3 +919,12 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .hd-contact { gap: 8px; } .hd-contact a { padding: 1px 0; }
 .hd-contact { align-items: center; text-align: center; }
 .hd-contact .hd-tel { font-size: 1.12rem; font-weight: 700; letter-spacing: .01em; }
+
+/* Onglets « Sur cette page » (onglets.js) : barre collée sous l en-tête, un onglet par bloc */
+.onglets { position: sticky; top: var(--onglets-top, 76px); z-index: 40; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid #ece6d8; box-shadow: 0 6px 18px rgba(20, 16, 8, .04); }
+.onglets-in { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 10px; padding-bottom: 10px; }
+.onglets-in::-webkit-scrollbar { display: none; }
+.onglets a { flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; font-size: .86rem; font-weight: 600; color: #4a4537; text-decoration: none; background: #f5f0e4; border: 1px solid transparent; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.onglets a:hover { color: #1d1607; border-color: #d8c08a; }
+.onglets a.is-on { background: linear-gradient(135deg, #d8b25a, #b88a2e); color: #1d1607; }
+@media (max-width: 640px) { .onglets-in { padding-top: 8px; padding-bottom: 8px; } .onglets a { padding: 7px 12px; font-size: .8rem; } }
