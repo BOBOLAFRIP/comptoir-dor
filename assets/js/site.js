@@ -65,9 +65,7 @@
       ["Argent", eur(D.cours.argent) + "/g", "argent"],
       ["Platine", eur(D.cours.platine) + "/g", "platine"]
     ].map(([l, v, m]) => `<span class="ticker-item"><span class="ticker-name">${l}</span>${live ? T.prix(m, v, "span", "ticker-val") : `<span class="ticker-val">${v}</span>`}</span>`).join("");
-    // 3 métaux seulement : répétés pour remplir les grands écrans, puis dupliqués pour une boucle continue
-    const moitie = items + items + items;
-    return `<div class="ticker-group">${moitie}</div><div class="ticker-group" aria-hidden="true">${moitie}</div>`;
+    return `<div class="ticker-group">${items}</div>`; // barre fixe : or, argent, platine
   };
 
   const header = `
