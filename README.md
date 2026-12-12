@@ -15,8 +15,6 @@ Ce site a été imaginé, conçu et piloté de A à Z par **[BOBOLAFRIP](https:/
 - **Référencement local** : une page par boutique et par ville proche pour être trouvé sur Google dans tout l'ouest parisien.
 - **Pilotage du projet** : chaque modification a été pensée, testée sur ordinateur, tablette et téléphone, puis validée avant la mise en ligne.
 
-> Le développement a été mené avec l'aide de [Claude Code](https://claude.com/claude-code), un assistant de programmation : BOBOLAFRIP décidait de chaque choix et validait chaque publication.
-
 ---
 
 ## 🧭 Ce que propose le site
