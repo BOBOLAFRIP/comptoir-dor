@@ -82,7 +82,7 @@
         ${NAV.map(([t, , h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
       </nav>
       <a class="hd-tel" href="tel:${D.site.phoneIntl}">${D.site.phone}</a>
-      <a class="hd-rdv" href="contact.html">Rendez-vous</a>
+      <a class="hd-rdv" href="contact.html">Prendre rendez-vous</a>
       <a class="g-badge g-badge-simple" href="index.html#avis" aria-label="Avis Google : ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies"><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="g-badge-note">${D.site.reviews.score}<span class="g-badge-star" aria-hidden="true">★</span></span></a>
       <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
     </div>
