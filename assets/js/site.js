@@ -81,6 +81,7 @@
       <nav class="hd-nav" aria-label="Navigation principale">
         ${NAV.map(([t, , h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
       </nav>
+      <a class="hd-wa" href="https://wa.me/${D.site.whatsapp}" rel="noopener" aria-label="Nous écrire sur WhatsApp" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/><path fill="#fff" d="M11.6 9.5c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.6 7.1 6.3 3.5 1.4 4.2 1.1 5 1 .8-.1 2.5-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.4-.3-.8-.5l-2.8-1.4c-.4-.2-.7-.2-.9.2-.3.4-1.1 1.4-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.5-2.4-2.9-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.2-2.9z"/></svg></a>
       <a class="hd-tel" href="tel:${D.site.phoneIntl}">${D.site.phone}</a>
       <a class="hd-rdv" href="contact.html">Prendre rendez-vous</a>
       <a class="g-badge g-badge-simple" href="index.html#avis" aria-label="Avis Google : ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies"><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="g-badge-note">${D.site.reviews.score}<span class="g-badge-star" aria-hidden="true">★</span></span></a>
