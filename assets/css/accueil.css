@@ -551,3 +551,12 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .hd-contact .hd-tel { font-size: 1.12rem; font-weight: 700; letter-spacing: .01em; }
 .promo-small a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .promo-small a:hover { color: #fff; }
+
+/* Barre mobile du bas : mêmes boutons et mêmes icônes que les autres pages (style.css .mobile-bar) */
+@media (max-width: 760px) {
+  .mbar.mbar-v { grid-template-columns: 1fr 1fr 1.2fr; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .mbar.mbar-v a { flex-direction: column; gap: 2px; padding: 7px 4px; border-radius: 10px; font-size: .78rem; }
+  .mbar.mbar-v a span { font-size: 1.05rem; line-height: 1; }
+  .mbar.mbar-v a.mbar-main { background: linear-gradient(135deg, #d8b25a, #b88a2e); color: #1d1607; }
+  .mbar.mbar-v .wa-ico { width: 20px; height: 20px; color: #25D366; fill: initial; stroke: initial; }
+}
