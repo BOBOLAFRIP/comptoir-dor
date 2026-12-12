@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&text=LeComptoirD%E2%80%99OrAchatV-&display=block">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261214g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214j">
 </head>
 <body>
 <div id="site-header"></div>
@@ -92,8 +92,8 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/js/data.js?v=20261214g"></script>
-<script src="assets/js/site.js?v=20261214g"></script>
+<script src="assets/js/data.js?v=20261214j"></script>
+<script src="assets/js/site.js?v=20261214j"></script>
 <script>
   /* Outil « Valeur de vos pièces » (WP : shortcode [cdo_valeur_pieces]) */
   (function () {
@@ -118,7 +118,7 @@
             <strong>${p.nom}</strong>
             <span class="small muted">${p.pays} · ${p.epoque}</span>
             <span class="small muted">${num(p.poids, p.poids < 10 ? 2 : 1)} g · ${num(p.titre, p.titre % 1 ? 1 : 0)} ‰ · <b>${num(p.fin, 2)} g ${p.metal === "or" ? "d'or" : "d'argent"} fin</b></span>
-            ${p.produit ? `<a class="small" href="produit.html?ref=${p.produit}">Nous la vendons aussi →</a>` : ""}
+            ${p.produit ? `<a class="small" href="contact.html?sujet=achat&produit=${p.produit}#rdv-form">Nous la vendons aussi : nous consulter →</a>` : ""}
           </div>
           <div class="vp-val"><span class="small muted">la pièce</span><strong>${eur(val(p))}</strong></div>
           <div class="qty vp-qty" role="group" aria-label="Quantité de ${p.nom}">
