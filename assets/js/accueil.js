@@ -206,3 +206,43 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) lireCours(); });
   setInterval(boutiques, 60 * 1000);
 })();
+
+/* Bande défilante de l'accueil : défilement auto toutes les 6 s,
+   pause au survol / focus, points cliquables, glisser du doigt sur mobile. */
+(() => {
+  const box = document.querySelector(".promo");
+  if (!box) return;
+  // Une diapositive avec data-fin="AAAA-MM-JJ" disparaît d'elle-même après ce jour (inclus)
+  const tous = [...box.querySelectorAll(".promo-slide")];
+  const tousPts = [...box.querySelectorAll(".promo-dots button")];
+  tous.forEach((s, k) => {
+    if (s.dataset.fin && new Date() > new Date(s.dataset.fin + "T23:59:59")) { s.remove(); if (tousPts[k]) tousPts[k].remove(); }
+  });
+  const slides = [...box.querySelectorAll(".promo-slide")];
+  const dots = [...box.querySelectorAll(".promo-dots button")];
+  if (!slides.length) { box.remove(); return; }
+  dots.forEach((d, k) => d.setAttribute("aria-label", "Diapositive " + (k + 1)));
+  slides.forEach((s, k) => s.setAttribute("aria-label", (k + 1) + " sur " + slides.length));
+  if (dots.length < 2) box.querySelector(".promo-dots").hidden = true;
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, minuteur = null, pause = false;
+  const aller = n => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle("is-on", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); s.inert = k !== i; });
+    dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+  };
+  const lancer = () => { clearInterval(minuteur); if (!calme) minuteur = setInterval(() => { if (!pause && !document.hidden) aller(i + 1); }, 6000); };
+  dots.forEach((d, k) => d.addEventListener("click", () => { aller(k); lancer(); }));
+  box.addEventListener("mouseenter", () => pause = true);
+  box.addEventListener("mouseleave", () => pause = false);
+  box.addEventListener("focusin", () => pause = true);
+  box.addEventListener("focusout", () => pause = false);
+  let x0 = null;
+  box.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { aller(i + (dx < 0 ? 1 : -1)); lancer(); }
+  });
+  aller(0); lancer();
+})();
