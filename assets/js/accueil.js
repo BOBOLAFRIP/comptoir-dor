@@ -122,7 +122,7 @@
       const p = D.produits.find(x => x.ref === r);
       const prix = p.fin * D.cours[p.metal] * (1 + p.prime) * (p.tva ? 1.2 : 1);
       const img = (D.photos[r] || [])[0];
-      return `<div class="mini-prod">${img ? `<img src="assets/img/produits/${img}.jpg" alt="" loading="lazy">` : ""}<span>${esc(p.nom)}</span><b>${eur(prix, 0)}</b></div>`;
+      return `<div class="mini-prod">${img ? `<img src="assets/img/produits/${img}.jpg" alt="" loading="lazy">` : ""}<span>${esc(p.nom)}</span><b class="mini-contact">Nous contacter</b></div>`;
     }).join("");
   }
 
