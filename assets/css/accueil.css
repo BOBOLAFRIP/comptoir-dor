@@ -494,3 +494,6 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 @media (max-width: 640px) { .hd .hd-in .btn-gold { display: none; } }
 @media (max-width: 640px) { .site-header .hd-in, .hd .hd-in { gap: 8px; } .g-pill { height: 28px; padding: 0 8px; gap: 4px; } .gp-note { font-size: .74rem; } .g-pill .g-badge-g { font-size: .8rem; } }
 @media (max-width: 360px) { .g-pill { display: none; } .hd-burger { margin-left: auto; } }
+/* Pastille Google à côté du logo */
+@media (min-width: 1101px) { .g-pill { margin-left: -2px; } }
+@media (max-width: 1100px) { .hd-logo { margin-right: 0; } .g-pill { margin-left: 4px; margin-right: auto; } }
