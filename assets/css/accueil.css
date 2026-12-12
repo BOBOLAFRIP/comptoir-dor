@@ -548,3 +548,4 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
   .promo-sub { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .promo-slide, .promo-slide.is-on { transition: none; } }
+.hd-contact .hd-tel { font-size: 1.12rem; font-weight: 700; letter-spacing: .01em; }
