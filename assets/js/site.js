@@ -61,16 +61,13 @@
       : D.cours.chargement ? "Mise à jour…" : `Cours du ${new Date(D.cours.updated).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
     const T = D.tendance;
     const items = `<span class="ticker-item ticker-live${live ? " is-live" : ""}"><span class="dot" aria-hidden="true"></span>${maj}</span>` + [
-      ["Or 24k", eur(D.cours.or) + "/g", "or"],
-      ["Or 18k", eur(coursGramme("18")) + "/g", "or"],
-      ["Or 14k", eur(coursGramme("14")) + "/g", "or"],
-      ["Lingot 1 kg", eur(D.cours.or * 1000, 0), "or"],
-      ["Once", eur(D.cours.or * 31.1035, 0), "or"],
-      ["Napoléon", eur(D.cours.or * 5.806), "or"],
-      ["Souverain", eur(D.cours.or * 7.322), "or"],
-      ["Argent", eur(D.cours.argent) + "/g", "argent"]
+      ["Or", eur(D.cours.or) + "/g", "or"],
+      ["Argent", eur(D.cours.argent) + "/g", "argent"],
+      ["Platine", eur(D.cours.platine) + "/g", "platine"]
     ].map(([l, v, m]) => `<span class="ticker-item"><span class="ticker-name">${l}</span>${live ? T.prix(m, v, "span", "ticker-val") : `<span class="ticker-val">${v}</span>`}</span>`).join("");
-    return `<div class="ticker-group">${items}</div><div class="ticker-group" aria-hidden="true">${items}</div>`; // dupliqué pour un défilement continu
+    // 3 métaux seulement : répétés pour remplir les grands écrans, puis dupliqués pour une boucle continue
+    const moitie = items + items + items;
+    return `<div class="ticker-group">${moitie}</div><div class="ticker-group" aria-hidden="true">${moitie}</div>`;
   };
 
   const header = `
@@ -83,10 +80,10 @@
       <a class="hd-logo" href="index.html" aria-label="${D.site.name}, accueil">
         <span class="brand" aria-hidden="true"><span class="brand-t">Le Comptoir D’Or</span><span class="brand-s">Achat - Vente</span></span>
       </a>
-      <span class="g-badge" role="img" aria-label="Note Google : ${D.site.reviews.label}, ${D.site.reviews.score} sur 5"><span class="g-badge-top"><b>${D.site.reviews.label.toUpperCase()}</b><i></i><b>${D.site.reviews.score}</b></span><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span></span>
       <nav class="hd-nav" aria-label="Navigation principale">
         ${NAV.map(([t, , h]) => `<a href="${h}"${isCurrent(h)}>${t}</a>`).join("")}
       </nav>
+      <a class="g-badge" href="index.html#avis" aria-label="Avis Google : ${D.site.reviews.label}, ${D.site.reviews.score} sur 5, ${D.site.reviews.count} avis, toutes boutiques réunies"><span class="g-badge-top"><b>${D.site.reviews.label.toUpperCase()}</b><i></i><b>${D.site.reviews.score}</b><span class="g-badge-star" aria-hidden="true">★</span></span><span class="g-badge-bot"><span class="g-badge-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="g-badge-n">${D.site.reviews.count} avis</span></span></a>
       <a class="hd-tel" href="tel:${D.site.phoneIntl}">${D.site.phone}</a>
       <a class="hd-rdv" href="contact.html">Rendez-vous</a>
       <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
@@ -540,56 +537,6 @@
     else if (toc) toc.remove();
   }
 
-  /* ---------- Formulaire de contact / RDV (WP : Contact Form 7 / WPForms + agenda) ---------- */
-  const form = $("#rdv-form");
-  if (form) {
-    const params = new URLSearchParams(location.search);
-    const sel = $("#f-boutique");
-    // Les boutiques pas encore ouvertes restent réservables (pré-réservation), avec leur mention d'ouverture.
-    sel.innerHTML = `<option value="">Indifférent</option>` + D.boutiques.map(b => `<option value="${b.slug}">${b.nom}${b.bientot ? ` (${soon(b).toLowerCase()})` : ""}</option>`).join("");
-    if (params.get("boutique")) sel.value = params.get("boutique");
-    // Date au plus tôt : aujourd'hui, ou le jour d'ouverture pour une boutique qui n'a pas encore ouvert.
-    const dateIn = $("#f-date");
-    const majDateMin = () => {
-      const b = D.boutiques.find(x => x.slug === sel.value);
-      dateIn.min = b && b.bientot && b.ouvertureDate > auj ? b.ouvertureDate : auj;
-      if (dateIn.value && dateIn.value < dateIn.min) dateIn.value = dateIn.min;
-    };
-    sel.addEventListener("change", majDateMin);
-    majDateMin();
-    const sujet = params.get("sujet");
-    if (sujet) $("#f-sujet").value = sujet;
-    const ouv = D.boutiques.find(b => b.slug === params.get("ouverture"));
-    if (ouv) $("#f-message").value = `Bonjour, je souhaite être prévenu(e) de l'ouverture de la boutique de ${ouv.nom}.`;
-    const prod = D.produits.find(p => p.ref === params.get("produit"));
-    if (prod) $("#f-message").value = `Bonjour, je souhaite réserver ${params.get("qte") || 1} × ${prod.nom}.`;
-    // V2 · liste venant de l'outil « Valeur de vos pièces » : pieces=id:qte,id:qte
-    const pcs = (params.get("pieces") || "").split(",").map(s => s.split(":")).map(([id, n]) => [(D.pieces || []).find(p => p.id === id), parseInt(n) || 0]).filter(([p, n]) => p && n > 0);
-    if (pcs.length) $("#f-message").value = `Bonjour, je souhaite faire estimer les pièces suivantes : ${pcs.map(([p, n]) => `${n} × ${p.nom}`).join(", ")}.`;
-    /* V2 · Le site n'a pas de serveur : la demande est envoyée par WhatsApp ou par e-mail,
-       depuis le téléphone ou la messagerie du client (WP : remplacé par l'envoi de Contact Form 7). */
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const v = (id) => ($("#" + id).value || "").trim();
-      const opt = (id) => { const s = $("#" + id); return s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : ""; };
-      const dateTxt = v("f-date") ? new Date(v("f-date") + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) : "";
-      const lignes = [
-        "Bonjour, je souhaite prendre rendez-vous.",
-        `Nom : ${v("f-nom")}`, `Téléphone : ${v("f-tel")}`, v("f-email") ? `E-mail : ${v("f-email")}` : "",
-        `Objet : ${opt("f-sujet")}`, `Boutique : ${opt("f-boutique")}`,
-        dateTxt ? `Date souhaitée : ${dateTxt}, ${opt("f-creneau").toLowerCase()}` : "",
-        v("f-message") ? `Message : ${v("f-message")}` : ""
-      ].filter(Boolean);
-      const txt = lignes.join("\n");
-      const ok = $(".form-ok");
-      ok.innerHTML = `<p style="margin:0 0 10px">Dernière étape : envoyez votre demande, nous vous confirmons le créneau rapidement.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="https://wa.me/${D.site.whatsapp}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
-        <a class="btn btn-ghost" href="mailto:${D.site.email}?subject=${encodeURIComponent("Demande de rendez-vous – " + v("f-nom"))}&body=${encodeURIComponent(txt)}">Envoyer par e-mail</a></div>`;
-      ok.style.display = "block";
-      ok.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    });
-  }
 
   /* ---------- V2 · Réservation en ligne Cal.com (contact.html, bloc [data-calcom]) ---------- */
   const calZone = $("[data-calcom]");
@@ -719,6 +666,7 @@
       Object.assign(D.cours, c, { source: "direct" });
       D.tendance.noter("or", c.or);
       D.tendance.noter("argent", c.argent);
+      if (c.platine) D.tendance.noter("platine", c.platine);
       try { localStorage.setItem(L.cacheKey, JSON.stringify({ ...c, fetchedAt: Date.now() })); } catch (e) {}
     } catch (e) {
       console.warn("Cours en direct indisponible, nouvel essai bientôt.", e);
