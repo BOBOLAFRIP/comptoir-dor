@@ -903,3 +903,16 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 
 /* Tablette (iPad) : logo WhatsApp visible dans l'en-tête */
 @media (min-width: 641px) and (max-width: 1100px) { .hd-wa { display: inline-flex; margin-right: 0; } .hd-wa span { display: none; } }
+
+/* Numéro + adresse mail du groupe en dessous */
+.hd-contact { display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; flex-shrink: 0; line-height: 1; }
+.hd-contact .hd-tel { height: auto; }
+.hd-mail { color: var(--muted); font-size: .8rem; font-weight: 500; text-decoration: none; white-space: nowrap; line-height: 1; }
+.hd-mail:hover { color: var(--gold); }
+@media (min-width: 1101px) and (max-width: 1199px) { .hd-contact { display: none; } }
+@media (max-width: 1100px) { .hd-contact { display: none; } }
+/* En-tête plus épais */
+.site-header .hd-in, .hd .hd-in, .hd-in { height: 78px; }
+@media (max-width: 1100px) { .site-header .hd-in, .hd .hd-in, .hd-in { height: 64px; } }
+.vp-tools { top: 78px; }
+@media (min-width: 1101px) and (max-width: 1339px) { .gp-stars { display: none; } }
