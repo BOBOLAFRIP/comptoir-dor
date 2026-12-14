@@ -596,3 +596,13 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .fab-btn:hover, .fab-btn[aria-expanded="true"] { background: #efe6d1; transform: translateX(-2px); }
 .fab-item { display: flex; justify-content: center; width: 56px; }
 .fab-pop { right: calc(100% + 12px); bottom: 50%; transform: translateY(50%); }
+
+/* ---------- Menu ☰ aussi sur ordinateur (14/12/2026, demande de la direction) ----------
+   Plus d'onglets ni de sous-menus dans la barre du haut : même interface que sur mobile.
+   Sur ordinateur, on garde WhatsApp, le téléphone, l'e-mail et « Prendre rendez-vous » à côté du ☰. */
+.hd-nav { display: none !important; }
+.hd-burger { display: block; flex-shrink: 0; }
+@media (min-width: 1101px) {
+  .hd-wa { margin-left: auto; }
+  .menu-mobile { width: min(1200px, 100% - 40px); margin: 0 auto; padding-left: 0; padding-right: 0; }
+}
