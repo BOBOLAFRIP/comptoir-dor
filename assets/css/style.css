@@ -954,14 +954,16 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .fab-item { display: flex; justify-content: center; width: 56px; }
 .fab-pop { right: calc(100% + 12px); bottom: 50%; transform: translateY(50%); }
 
-/* ---------- Menu ☰ aussi sur ordinateur (14/12/2026, demande de la direction) ----------
-   Plus d'onglets ni de sous-menus dans la barre du haut : même interface que sur mobile.
-   Sur ordinateur, on garde WhatsApp, le téléphone, l'e-mail et « Prendre rendez-vous » à côté du ☰. */
-.hd-nav { display: none !important; }
-.hd-burger { display: block; flex-shrink: 0; }
+/* ---------- Menu du haut (15/12/2026, demande du client) ----------
+   Ordinateur : 4 onglets visibles (Vendre mon or, Acheter de l'or, Nos boutiques, Contact), sans menu déroulant ni ☰.
+   Tablette et téléphone : menu ☰. */
 @media (min-width: 1101px) {
-  .hd-wa { margin-left: auto; }
-  .menu-mobile { width: min(1200px, 100% - 40px); margin: 0 auto; padding-left: 0; padding-right: 0; }
+  .hd-nav { display: flex !important; white-space: nowrap; }
+  .hd-burger, .menu-mobile { display: none !important; }
+}
+@media (max-width: 1100px) {
+  .hd-nav { display: none !important; }
+  .hd-burger { display: block; flex-shrink: 0; }
 }
 
 /* ---------- Fonds photo des bandeaux de page (14/12/2026) ----------
@@ -990,3 +992,32 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
       var(--ink);
   }
 }
+
+/* En-tête ordinateur avec les 4 onglets (15/12/2026) : on resserre sur les écrans moyens pour que tout tienne sur une ligne.
+   Sous 1440 px : l'e-mail disparaît de l'en-tête (il reste dans le bouton flottant et le pied de page) ;
+   sous 1240 px : le badge Google aussi. */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .hd-contact .hd-mail { display: none; }
+  .hd-nav { margin-left: 18px !important; gap: 20px !important; }
+}
+@media (min-width: 1101px) and (max-width: 1239px) {
+  .g-pill { display: none !important; }
+  .hd-contact { display: inline-flex !important; }
+}
+/* Logo WhatsApp avec son libellé, toujours visible sur ordinateur (15/12/2026) */
+@media (min-width: 1101px) {
+  .hd-wa span { display: inline !important; }
+  .hd-wa { margin-right: 0 !important; }
+}
+@media (min-width: 1101px) and (max-width: 1339px) {
+  .g-pill { display: none !important; }
+}
+/* En-tête ordinateur, réglage final (15/12/2026) : bande plus large et espacements resserrés ;
+   e-mail affiché à partir de 1600 px, badge Google à partir de 1500 px (sinon tout ne tient pas sur une ligne). */
+@media (min-width: 1101px) {
+  .site-header .hd-in, .hd .hd-in { width: min(1480px, 100% - 40px) !important; gap: 16px !important; }
+  .hd-nav { margin-left: 16px !important; gap: 22px !important; }
+}
+@media (min-width: 1101px) and (max-width: 1599px) { .hd-contact .hd-mail { display: none !important; } }
+@media (min-width: 1101px) and (max-width: 1499px) { .g-pill { display: none !important; } }
+@media (min-width: 1101px) and (max-width: 1239px) { .hd-contact { display: none !important; } }
