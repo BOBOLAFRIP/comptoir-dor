@@ -88,9 +88,10 @@
       val = p.fin * D.cours[p.metal] * q * (1 - marge);
       detail = `${q} × ${p.fin.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} g d'${p.metal === "or" ? "or" : "argent"} fin`;
     } else {
-      const g = parseFloat(choix("lingot"));
+      // Poids libre (les boutons 10 g… 1 kg remplissent ce champ)
+      const g = Math.max(0, parseFloat($("#est-lingot").value.replace(",", ".")) || 0);
       val = g * 0.9999 * D.cours.or * (1 - marge);
-      detail = `${g >= 1000 ? "1 kg" : g + " g"} d'or fin 999,9`;
+      detail = `${g === 1000 ? "1 kg" : g.toLocaleString("fr-FR") + " g"} d'or fin 999,9`;
     }
     $("[data-est-val]").textContent = eur(val, val >= 1000 ? 0 : 2);
     $("[data-est-detail]").textContent = detail;
@@ -105,8 +106,15 @@
   $$(".chips").forEach(g => g.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     $$("button", g).forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (g.dataset.group === "lingot") $("#est-lingot").value = b.dataset.v;
     estimer();
   }));
+  // Poids de lingot tapé à la main : on allume le bouton correspondant s'il existe
+  $("#est-lingot").addEventListener("input", e => {
+    const v = parseFloat(e.target.value.replace(",", "."));
+    $$('[data-group="lingot"] button').forEach(x => x.setAttribute("aria-pressed", +x.dataset.v === v));
+    estimer();
+  });
   $$(".stepper [data-step]").forEach(b => b.addEventListener("click", () => {
     const i = $("#est-qte");
     i.value = Math.max(1, (parseInt(i.value, 10) || 1) + +b.dataset.step);
