@@ -31,6 +31,10 @@
   };
   const ici = location.pathname.split("/").pop() || "index.html";
 
+  // 15/12/2026 : onglets simples, sans menu déroulant (demande du client). Mettre à true pour les rétablir.
+  const AVEC_SOUS_MENUS = false;
+  if (!AVEC_SOUS_MENUS) return;
+
   document.querySelectorAll(".hd-nav > a").forEach(lien => {
     const page = lien.getAttribute("href");
     const items = MENUS[page];
@@ -62,14 +66,15 @@
 
   const fab = document.createElement("div");
   fab.className = "fab";
+  // Ordre de haut en bas : e-mail, téléphone (rouge), WhatsApp.
   fab.innerHTML = `
-    <div class="fab-item">
-      <button type="button" class="fab-btn fab-tel" aria-expanded="false" aria-controls="fab-tel" aria-label="Afficher notre numéro de téléphone"><span aria-hidden="true">☎</span></button>
-      <div class="fab-pop" id="fab-tel" hidden><span>Appelez-nous</span><a href="tel:${S.phoneIntl}">${S.phone}</a></div>
-    </div>
     <div class="fab-item">
       <button type="button" class="fab-btn fab-mail" aria-expanded="false" aria-controls="fab-mail" aria-label="Afficher notre adresse e-mail"><span aria-hidden="true">📧</span></button>
       <div class="fab-pop" id="fab-mail" hidden><span>Écrivez-nous</span><a href="mailto:${S.email}">${S.email}</a></div>
+    </div>
+    <div class="fab-item">
+      <button type="button" class="fab-btn fab-tel" aria-expanded="false" aria-controls="fab-tel" aria-label="Afficher notre numéro de téléphone"><span aria-hidden="true">☎️</span></button>
+      <div class="fab-pop" id="fab-tel" hidden><span>Appelez-nous</span><a href="tel:${S.phoneIntl}">${S.phone}</a></div>
     </div>`;
   // Le bouton WhatsApp existant (pages intérieures) rejoint le groupe ; sur l'accueil, on le crée.
   let wa = document.querySelector(".wa-float");
