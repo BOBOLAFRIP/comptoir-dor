@@ -963,3 +963,30 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
   .hd-wa { margin-left: auto; }
   .menu-mobile { width: min(1200px, 100% - 40px); margin: 0 auto; padding-left: 0; padding-right: 0; }
 }
+
+/* ---------- Fonds photo des bandeaux de page (14/12/2026) ----------
+   Une photo par catégorie, sous un voile sombre pour garder le texte lisible.
+   Pages légales et 404 : fond uni, inchangé. */
+.page-hero[class*="fond-"] {
+  background:
+    linear-gradient(90deg, rgba(14,19,30,.94) 0%, rgba(14,19,30,.82) 45%, rgba(14,19,30,.45) 100%),
+    var(--fond) center / cover no-repeat,
+    var(--ink);
+}
+.fond-vente { --fond: url("../img/promo-bijoux.webp"); }
+.fond-bijoux { --fond: url("../img/service-bijoux.webp"); }
+.fond-lingots { --fond: url("../img/promo-lingots.webp"); }
+.fond-pieces { --fond: url("../img/promo-pieces-mains.webp"); }
+.fond-or { --fond: url("../img/service-or.webp"); }
+.fond-cadeau { --fond: url("../img/promo-cadeau.webp"); }
+.fond-versailles { --fond: url("../img/boutique-versailles.webp"); }
+.fond-ternes { --fond: url("../img/boutique-ternes.webp"); }
+.fond-batignolles { --fond: url("../img/boutique-batignolles.webp"); }
+@media (max-width: 700px) {
+  .page-hero[class*="fond-"] {
+    background:
+      linear-gradient(rgba(14,19,30,.84), rgba(14,19,30,.9)),
+      var(--fond) center / cover no-repeat,
+      var(--ink);
+  }
+}
