@@ -55,6 +55,12 @@
   });
 })();
 
+/* Liens « Réservez un créneau en ligne » : masqués tant qu'aucune page de réservation n'est renseignée (data.js, CDO.rdv). */
+(() => {
+  const L = (((window.CDO || {}).rdv || {}).calcom || {}).liens || {};
+  if (!Object.values(L).some(v => (v || "").trim())) document.querySelectorAll("[data-si-reservation]").forEach(e => e.remove());
+})();
+
 /* Boutons flottants en bas à droite, sur toutes les pages : téléphone et e-mail à côté de WhatsApp.
    Un clic sur le téléphone ou l'enveloppe affiche le numéro ou l'adresse (cliquables). */
 (() => {

@@ -283,15 +283,17 @@ window.CDO.articles = [
 /* V2 · Prise de rendez-vous en ligne avec Cal.com (gratuit) : un type de rendez-vous par boutique.
    Renseigner le lien de chaque boutique, sous la forme « identifiant/type-de-rdv »
    (ce qui suit cal.com/ dans l'adresse de la page de réservation). Lien vide = pas de réservation
-   en ligne pour cette boutique : le formulaire de demande prend le relais. */
+   en ligne pour cette boutique ; aucun lien = le bloc « Réserver un créneau » est masqué et le formulaire prend le relais.
+   ⚠ 18/12/2026 : l'identifiant du compte Cal.com est passé de « boris-hfiahu » à « lecomptoirdor ».
+   Si l'identifiant change encore dans Cal.com (Paramètres → Profil), les liens ci-dessous cassent (« Error 404 »). */
 window.CDO.rdv = {
   calcom: {
     origin: "https://cal.com",
     liens: {
-      "versailles": "boris-hfiahu/versailles",
-      "paris-batignolles": "boris-hfiahu/paris-batignolles",
-      "paris-ternes": "boris-hfiahu/paris-ternes",
-      "montigny-le-bretonneux": "boris-hfiahu/montigny-le-bretonneux"   // créneaux à partir du 14/12/2026
+      "versailles": "lecomptoirdor/versailles",
+      "paris-batignolles": "lecomptoirdor/paris-batignolles",
+      "paris-ternes": "lecomptoirdor/paris-ternes",
+      "montigny-le-bretonneux": "lecomptoirdor/montigny-le-bretonneux"
     }
   }
 };

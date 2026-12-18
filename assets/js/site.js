@@ -542,9 +542,9 @@
   const calZone = $("[data-calcom]");
   if (calZone) {
     const C = (D.rdv && D.rdv.calcom) || {};
-    const lien = (slug) => (C.liens || {})[slug] || "";
+    const lien = (slug) => ((C.liens || {})[slug] || "").trim();
     const shops = D.boutiques.filter(b => lien(b.slug));
-    if (!shops.length) calZone.remove();   // pas encore de compte Cal.com : seul le formulaire reste
+    if (!shops.length) calZone.remove();   // aucun lien Cal.com : seul le formulaire reste
     else {
       const choix = $("[data-cal-choix]", calZone), cadre = $("[data-cal-cadre]", calZone), secours = $("[data-cal-lien]", calZone);
       choix.innerHTML = shops.map(b => `<button type="button" class="chip" data-s="${b.slug}" aria-pressed="false">${b.nom}${b.bientot ? ` · ${b.ouvertureDate ? "dès le " + new Date(b.ouvertureDate + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : soon(b).toLowerCase()}` : ""}</button>`).join("");
