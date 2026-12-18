@@ -160,7 +160,7 @@ window.CDO = {
       adresse: "Centre commercial Espace Saint-Quentin", cp: "78180", ville: "Montigny-le-Bretonneux",
       repere: "Niveau -1, en face du magasin Morgan",
       responsable: "Bernardi",
-      photo: "",
+      photo: "assets/img/boutique-montigny.webp",   // devanture (photo du 18/12/2026)
       horaires: [["Lundi – Samedi", "10h00 – 20h00"], ["Accueil", "Sur rendez-vous uniquement"]],
       /* Horaires exceptionnels (affichés jusqu'à « fin » inclus, puis masqués automatiquement).
          Source : espacestquentin.com/informations (relevé le 11/12/2026). Le dimanche 13/12 est avant l'ouverture.
