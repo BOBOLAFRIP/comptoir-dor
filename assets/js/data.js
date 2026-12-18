@@ -161,7 +161,7 @@ window.CDO = {
       repere: "Niveau -1, en face du magasin Morgan",
       responsable: "Bernardi",
       photo: "assets/img/boutique-montigny.webp",   // devanture (photo du 18/12/2026)
-      horaires: [["Lundi – Samedi", "10h00 – 20h00"], ["Accueil", "Sur rendez-vous uniquement"]],
+      horaires: [["Lundi – Samedi", "10h00 – 20h00"], ["Accueil", "Avec ou sans rendez-vous"]],
       /* Horaires exceptionnels (affichés jusqu'à « fin » inclus, puis masqués automatiquement).
          Source : espacestquentin.com/informations (relevé le 11/12/2026). Le dimanche 13/12 est avant l'ouverture.
          « jours » sert au statut « Ouvert / Fermé » de l'accueil ces jours-là. */
