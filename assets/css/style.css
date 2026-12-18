@@ -982,6 +982,7 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .fond-or { --fond: url("../img/service-or.webp"); }
 .fond-cadeau { --fond: url("../img/promo-cadeau.webp"); }
 .fond-versailles { --fond: url("../img/boutique-versailles.webp"); }
+.fond-montigny { --fond: url("../img/boutique-montigny-large.webp"); }
 .fond-ternes { --fond: url("../img/boutique-ternes.webp"); }
 .fond-batignolles { --fond: url("../img/boutique-batignolles.webp"); }
 @media (max-width: 700px) {
