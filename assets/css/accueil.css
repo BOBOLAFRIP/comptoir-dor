@@ -637,3 +637,14 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 @media (min-width: 1101px) and (max-width: 1599px) { .hd-contact .hd-mail { display: none !important; } }
 @media (min-width: 1101px) and (max-width: 1499px) { .g-pill { display: none !important; } }
 @media (min-width: 1101px) and (max-width: 1239px) { .hd-contact { display: none !important; } }
+
+/* En-tête avec le 5e onglet « Nos bijoux » (24/12/2026). Ne s'applique que si l'onglet est présent :
+   numéro de téléphone à partir de 1340 px, badge Google à partir de 1600 px, bande un peu plus large à partir de 1600 px. */
+@media (min-width: 1101px) and (max-width: 1339px) { .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) .hd-contact { display: none !important; } }
+@media (min-width: 1101px) and (max-width: 1199px) {
+  header .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) { gap: 8px !important; }
+  .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) .hd-nav { margin-left: 8px !important; gap: 13px !important; }
+  .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) .hd-nav a { font-size: .88rem; }
+}
+@media (min-width: 1101px) and (max-width: 1599px) { .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) .g-pill { display: none !important; } }
+@media (min-width: 1600px) { header .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) { width: min(1530px, 100% - 40px) !important; } }
