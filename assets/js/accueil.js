@@ -164,8 +164,11 @@
       if (proch) return { cls: "", txt: `Fermé · ouvre à ${hm(proch[0])}` };
     }
     for (let i = 1; i <= 7; i++) {
-      const j = (d + i) % 7, p = planning[j];
-      if (p && p.c.length) return { cls: "", txt: `Fermé · ouvre ${i === 1 ? "demain" : jours[j]} à ${hm(p.c[0][0])}` };
+      const jour = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), j = jour.getDay();
+      // Un jour exceptionnel (férié, dimanche de Noël…) passe avant les horaires habituels
+      const sp = b.horairesSpeciaux?.jours?.[jour.toLocaleDateString("sv-SE")];
+      const c = sp ? creneaux(sp) : planning[j]?.c || [];
+      if (c.length) return { cls: "", txt: `Fermé · ouvre ${i === 1 ? "demain" : jours[j]} à ${hm(c[0][0])}` };
     }
     return { cls: "", txt: "Sur rendez-vous" };
   }

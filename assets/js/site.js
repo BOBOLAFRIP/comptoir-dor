@@ -47,6 +47,7 @@
   const NAV = [
     ["Vendre", "Vendre mon or", "vendre-de-lor.html"],
     ["Acheter", "Acheter de l'or", "acheter-de-lor.html"],
+    ["Bijoux", "Nos bijoux", "bijoux-en-boutique.html"],
     ["Boutiques", "Nos boutiques", "nos-boutiques.html"],
     ["Contact", "Contact", "contact.html"]
   ];

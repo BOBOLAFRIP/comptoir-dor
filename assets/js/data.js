@@ -137,16 +137,19 @@ window.CDO = {
       adresse: "36 rue de la Paroisse", cp: "78000", ville: "Versailles",
       photo: "assets/img/boutique-versailles.webp",
       horaires: [["Lundi – Samedi", "9h30 – 13h00 · 14h00 – 19h30"], ["Dimanche", "Sur rendez-vous"]],
+      horairesSpeciaux: { titre: "Fêtes", fin: "2027-01-01", lignes: [["25 décembre et 1er janvier", "fermé"]], jours: { "2026-12-25": "Fermé", "2027-01-01": "Fermé" } },
       acces: "À 5 min à pied de la gare Versailles Rive Droite. Stationnement : parking Notre-Dame." },
     { slug: "paris-batignolles", page: "boutique-paris-batignolles.html", nom: "Paris 17 · Batignolles", quartier: "Batignolles",
       adresse: "26 boulevard des Batignolles", cp: "75017", ville: "Paris",
       photo: "assets/img/boutique-batignolles.webp",
       horaires: [["Lundi – Samedi", "10h00 – 13h00 · 14h00 – 19h00"], ["Dimanche", "Fermé"]],
+      horairesSpeciaux: { titre: "Fêtes", fin: "2027-01-01", lignes: [["25 décembre et 1er janvier", "fermé"]], jours: { "2026-12-25": "Fermé", "2027-01-01": "Fermé" } },
       acces: "Métro Rome (ligne 2) ou Place de Clichy (lignes 2 et 13)." },
     { slug: "paris-ternes", page: "boutique-paris-ternes.html", nom: "Paris 17 · Les Ternes", quartier: "Les Ternes",
       adresse: "28 avenue Niel", cp: "75017", ville: "Paris",
       photo: "assets/img/boutique-ternes.webp",
       horaires: [["Lundi – Samedi", "9h30 – 13h00 · 14h00 – 19h30"], ["Dimanche", "Sur rendez-vous"]],
+      horairesSpeciaux: { titre: "Fêtes", fin: "2027-01-01", lignes: [["25 décembre et 1er janvier", "fermé"]], jours: { "2026-12-25": "Fermé", "2027-01-01": "Fermé" } },
       acces: "Métro Ternes (ligne 2) ou Pereire (RER C)." },
     /* Pas encore ouverte (08/12/2026) : « bientot: true » l'affiche « Ouverture en décembre 2026 » partout
        et la retire des avis et des données Google. Le formulaire de RDV la propose déjà (pré-réservation,
@@ -167,9 +170,9 @@ window.CDO = {
          « jours » sert au statut « Ouvert / Fermé » de l'accueil ces jours-là. */
       horairesSpeciaux: {
         titre: "Horaires de Noël",
-        fin: "2026-12-31",
-        lignes: [["Dimanches 20 et 27 décembre", "10h00 – 19h00"], ["Jeudis 24 et 31 décembre", "10h00 – 18h00"]],
-        jours: { "2026-12-20": "10h00 – 19h00", "2026-12-24": "10h00 – 18h00", "2026-12-27": "10h00 – 19h00", "2026-12-31": "10h00 – 18h00" }
+        fin: "2027-01-01",
+        lignes: [["Dimanches 20 et 27 décembre", "10h00 – 19h00"], ["Jeudis 24 et 31 décembre", "10h00 – 18h00"], ["25 décembre et 1er janvier", "fermé"]],
+        jours: { "2026-12-20": "10h00 – 19h00", "2026-12-24": "10h00 – 18h00", "2026-12-27": "10h00 – 19h00", "2026-12-31": "10h00 – 18h00", "2026-12-25": "Fermé", "2027-01-01": "Fermé" }
       },
       acces: "Gare de Saint-Quentin-en-Yvelines (RER C, Transilien N et U), juste à côté du centre commercial. Parking du centre." }
   ]

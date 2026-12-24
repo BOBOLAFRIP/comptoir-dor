@@ -31,6 +31,9 @@
     if (ouv) $("#f-message").value = `Bonjour, je souhaite être prévenu(e) de l'ouverture de la boutique de ${ouv.nom}.`;
     const prod = D.produits.find(p => p.ref === params.get("produit"));
     if (prod) $("#f-message").value = `Bonjour, je souhaite réserver ${params.get("qte") || 1} × ${prod.nom}.`;
+    // Bijou choisi sur la page « Bijoux en boutique » (bijoux.js)
+    const bijou = (params.get("bijou") || "").slice(0, 120);
+    if (bijou) $("#f-message").value = `Bonjour, je souhaite voir et essayer ce bijou en boutique : ${bijou}.`;
     // V2 · liste venant de l'outil « Valeur de vos pièces » : pieces=id:qte,id:qte
     const pcs = (params.get("pieces") || "").split(",").map(s => s.split(":")).map(([id, n]) => [(D.pieces || []).find(p => p.id === id), parseInt(n) || 0]).filter(([p, n]) => p && n > 0);
     if (pcs.length) $("#f-message").value = `Bonjour, je souhaite faire estimer les pièces suivantes : ${pcs.map(([p, n]) => `${n} × ${p.nom}`).join(", ")}.`;
