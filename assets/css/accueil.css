@@ -648,3 +648,10 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 }
 @media (min-width: 1101px) and (max-width: 1599px) { .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) .g-pill { display: none !important; } }
 @media (min-width: 1600px) { header .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) { width: min(1530px, 100% - 40px) !important; } }
+
+/* Téléphones étroits (26/12/2026) : l'en-tête dépassait l'écran de 3 px à 375 px de large. */
+@media (max-width: 389px) { .site-header .hd-in, .hd .hd-in { gap: 5px; } .g-pill { margin-left: 0; } }
+@media (max-width: 374px) { .g-pill { display: none; } .hd-burger { margin-left: auto; } }
+/* Accueil : bouton « Prendre rendez-vous » de l'en-tête masqué sur tablette (il poussait le menu hors de l'écran), blocs vendre / acheter ajustés aux petits téléphones. */
+@media (max-width: 860px) { .hd-in > .btn { display: none; } .paths { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 389px) { .path { padding: 28px 22px; } .path .btn, .path .path-cta { white-space: normal; } }

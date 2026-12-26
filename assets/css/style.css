@@ -1024,11 +1024,12 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 @media (min-width: 1101px) and (max-width: 1239px) { .hd-contact { display: none !important; } }
 
 /* ---------- Bijoux en boutique (bijoux-en-boutique.html, bijoux.js) ---------- */
-.bj-outils { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin: 26px 0 14px; }
-.bj-types { display: flex; flex-wrap: wrap; gap: 10px; }
-.bj-choix { display: inline-flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted); }
-.bj-choix select { padding: .55em 1em; border-radius: 6px; border: 1px solid var(--line); font: inherit; color: var(--text); background: #fff; }
-.bj-media { width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); font: inherit; cursor: pointer; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff, var(--cream)); }
+.page-hero.bj-hero { padding: 34px 0 32px; }
+.bj-section { padding-top: 32px; }
+.bj-types { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+.bj-types[hidden] { display: none; }
+.bj-section .callout { margin: 0 0 24px; }
+.bj-media { overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff, var(--cream)); }
 .bj-media img, .bj-grand img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bj-dessin { display: grid; justify-items: center; gap: 6px; color: var(--muted); }
 .bj-dessin svg { width: 120px; height: 120px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
@@ -1037,36 +1038,22 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .bj-badge { left: 12px; background: #8a6a24; color: #fff; }
 .bj-badge.is-reserve { background: var(--navy); }
 .bj-badge.is-vendu { background: #5a5f69; }
-.bj-exemple { right: 12px; background: #fff; color: var(--warn); border: 1px solid currentColor; }
-.bj-exemple { top: auto; bottom: 12px; }
-.bj-carte { position: relative; }
-.bj-coeur { position: absolute; top: 8px; right: 8px; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #8a6a24; cursor: pointer; }
-.bj-coeur svg, .bj-lien svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.bj-coeur:hover { background: var(--cream); }
-[data-choix][aria-pressed="true"] svg { fill: currentColor; }
-.bj-lien { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: .92rem; font-weight: 600; color: #8a6a24; cursor: pointer; }
-.bj-lien:hover { text-decoration: underline; }
-.bj-actions { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 12px; }
-.bj-voisins { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.bj-recherche { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
-.bj-recherche > div:first-child { flex: 1 1 420px; max-width: 62ch; }
-.bj-recherche h2 { margin-top: 0; }
-.bj-recherche p { margin-bottom: 0; }
-.bj-barre { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 55; display: flex; align-items: center; gap: 20px; padding: 10px 20px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 36px rgba(20, 16, 8, .2); white-space: nowrap; }
-.bj-barre[hidden] { display: none; }
-.bj-barre .btn { padding: .9em 1.3em; font-size: .78rem; }
-.bj-avec-barre { padding-bottom: 90px; }
+.bj-exemple { right: 12px; top: auto; bottom: 12px; background: #fff; color: var(--warn); border: 1px solid currentColor; }
 .bj-carte h3 { color: var(--ink); }
-.bj-carte .btn-ghost { justify-content: center; }
+.bj-carte { position: relative; }
+.bj-carte .btn-ghost { justify-content: center; margin-top: auto; }
+.bj-carte .btn-ghost::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.bj-carte .bj-lieu { padding-bottom: 12px; }
+.bj-recherche { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.bj-recherche h2 { margin: 0 0 .2em; }
+.bj-recherche p { margin: 0; }
 .bj-lieu { font-size: .84rem; color: var(--text); }
-.bj-vendu .bj-dessin, .bj-vendu .bj-media img { opacity: .45; filter: grayscale(1); }
-.bj-vendu .product-price { color: var(--muted); text-decoration: line-through; }
 .bj-vide { grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--cream); border-radius: 10px; }
 .bj-fiche { width: min(940px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 12px; background: #fff; color: var(--text); overflow: auto; }
 .bj-fiche::backdrop { background: rgba(18, 21, 28, .62); }
 .bj-fiche-in { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; padding: 34px; }
 .bj-fiche h2 { font-size: 2rem; margin: .35em 0 .1em; padding-right: 34px; }
-.bj-prix { font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.bj-prix { font-size: 1.15rem; font-weight: 700; color: #8a6a24; margin-bottom: 10px; }
 .bj-grand { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: radial-gradient(circle at 50% 40%, #fff, var(--cream)); border: 1px solid var(--line); }
 .bj-grand .bj-dessin svg { width: 210px; height: 210px; stroke-width: 1.2; }
 .bj-vignettes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -1075,24 +1062,18 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .bj-vignettes img { width: 100%; height: 100%; object-fit: cover; }
 .bj-fermer { position: sticky; float: right; top: 12px; margin: 12px 12px -56px 0; z-index: 2; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .bj-fiche .btn { padding: .95em 1.3em; font-size: .78rem; }
-@media (max-width: 760px) { .bj-fiche-in { grid-template-columns: 1fr; gap: 20px; padding: 20px; } .bj-fiche .btn { width: 100%; justify-content: center; } }
+@media (max-width: 760px) { .bj-fiche-in { grid-template-columns: 1fr; gap: 20px; padding: 20px; } .bj-fiche .btn { flex: 1; justify-content: center; padding-inline: .5em; letter-spacing: .02em; } .bj-fiche .btn-row { position: sticky; bottom: 0; flex-wrap: nowrap; gap: 10px; margin: 0 -20px -20px; padding: 12px 20px 16px; background: #fff; border-top: 1px solid var(--line); } .bj-grand { aspect-ratio: 4 / 3; } .bj-grand .bj-dessin svg { width: 150px; height: 150px; } }
 @media (max-width: 640px) {
   .bj-types { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; max-width: calc(100% + 40px); min-width: 0; scrollbar-width: none; }
   .bj-types .chip { flex: none; min-height: 44px; }
-  .bj-choix, .bj-choix select { width: 100%; }
-  .bj-choix select { min-height: 44px; }
   .bj-grille { grid-template-columns: 1fr 1fr; gap: 12px; }
   .bj-grille .product-body { padding: 14px 12px 16px; }
   .bj-grille h3 { font-size: 1.2rem; }
   .bj-grille .btn { padding: .95em .4em; letter-spacing: .03em; }
   .bj-grille .bj-dessin svg { width: 88px; height: 88px; }
   .bj-grille .bj-dessin small { display: none; }
-  .bj-badge { left: 8px; top: 8px; } .bj-exemple { right: 8px; bottom: 8px; }
-  .bj-barre { left: 8px; right: 8px; bottom: calc(82px + env(safe-area-inset-bottom)); transform: none; flex-wrap: wrap; gap: 0 16px; padding: 4px 14px 12px; }
-  .bj-barre strong { flex: 1; font-size: .95rem; }
-  .bj-barre .bj-lien { order: 1; }
-  .bj-barre .btn { order: 2; flex: 1 1 100%; justify-content: center; }
-  .bj-avec-barre { padding-bottom: 190px; }
+  .bj-badge { left: 8px; top: 8px; }
+  .bj-recherche .btn { width: 100%; justify-content: center; }
 }
 /* En-tête avec le 5e onglet « Nos bijoux » (24/12/2026). Ne s'applique que si l'onglet est présent :
    numéro de téléphone à partir de 1340 px, badge Google à partir de 1600 px, bande un peu plus large à partir de 1600 px. */
@@ -1104,3 +1085,7 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 }
 @media (min-width: 1101px) and (max-width: 1599px) { .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) .g-pill { display: none !important; } }
 @media (min-width: 1600px) { header .hd-in:has(.hd-nav a[href*="bijoux-en-boutique"]) { width: min(1530px, 100% - 40px) !important; } }
+
+/* Téléphones étroits (26/12/2026) : l'en-tête dépassait l'écran de 3 px à 375 px de large. */
+@media (max-width: 389px) { .site-header .hd-in, .hd .hd-in { gap: 5px; } .g-pill { margin-left: 0; } }
+@media (max-width: 374px) { .g-pill { display: none; } .hd-burger { margin-left: auto; } }
