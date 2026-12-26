@@ -18,61 +18,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&text=LeComptoirD%E2%80%99OrAchatV-&display=block">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261226b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261226e">
 </head>
 <body>
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero fond-vente">
+  <section class="page-hero fond-vente bj-hero">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span>Bijoux en boutique</nav>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span>Nos bijoux</nav>
       <h1>Nos bijoux en boutique</h1>
-      <p class="lead">Repérez un bijou ici, puis venez le voir et l'essayer dans la boutique où il se trouve. Le cœur garde vos préférés de côté, pour demander tous les prix en une fois.</p>
+      <p class="lead">Un bijou vous plaît ? Demandez-nous son prix, puis venez l'essayer.</p>
     </div>
   </section>
 
-  <section class="section-sm" id="bijoux">
+  <section class="section-sm bj-section" id="bijoux">
     <div class="wrap">
       <p class="callout small" id="bijoux-note" hidden><strong>Page de test.</strong> Les bijoux et les dessins ci-dessous sont des exemples, à remplacer par les vrais.</p>
-      <div class="bj-outils">
-        <div class="bj-types" id="bijoux-types" role="group" aria-label="Filtrer par type de bijou"></div>
-        <label class="bj-choix">Boutique <select id="bijoux-boutique"></select></label>
-      </div>
-      <p class="small muted" id="bijoux-compte" role="status"></p>
+      <p id="bijoux-lieu" hidden></p>
+      <div class="bj-types" id="bijoux-types" role="group" aria-label="Filtrer par type de bijou"></div>
+      <p class="sr-only" id="bijoux-compte" role="status"></p>
       <div class="grid g-4 bj-grille" id="bijoux-liste"></div>
-      <p class="small muted" style="margin-top:24px">Chaque bijou est visible dans une seule boutique et peut être vendu entre-temps. Écrivez-nous pour connaître son prix et vérifier qu'il est disponible.</p>
     </div>
   </section>
 
   <section class="section-sm bg-cream">
     <div class="wrap bj-recherche">
       <div>
-        <h2>Vous cherchez un bijou précis ?</h2>
-        <p>Une alliance, une chaîne, une montre : dites-nous ce que vous voulez, votre taille et votre budget. Nous vous répondons si nous l'avons en boutique.</p>
+        <h2>Vous ne trouvez pas votre bijou ?</h2>
+        <p>Dites-nous ce que vous cherchez. Nous vous répondons si nous l'avons en boutique.</p>
       </div>
-      <div class="btn-row">
-        <a class="btn btn-gold" id="bijoux-recherche-wa" href="contact.html?sujet=achat#rdv-form" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-        <a class="btn btn-ghost" href="contact.html?sujet=achat#rdv-form">Utiliser le formulaire</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-sm">
-    <div class="wrap">
-      <div class="cta-band">
-        <div><h2>Vous avez des bijoux à vendre ?</h2><p>Nous les estimons gratuitement devant vous, selon le cours du jour.</p></div>
-        <div class="btn-row"><a class="btn btn-dark" href="rachat-de-bijoux.html">Faire estimer mes bijoux</a></div>
-      </div>
+      <a class="btn btn-gold" id="bijoux-recherche-wa" href="contact.html?sujet=achat#rdv-form" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
     </div>
   </section>
 </main>
-
-<div class="bj-barre" id="bijoux-selection" role="region" aria-label="Ma sélection" hidden>
-  <strong id="bijoux-selection-nb" role="status"></strong>
-  <a class="btn btn-gold" id="bijoux-selection-wa" href="contact.html" target="_blank" rel="noopener">Demander les prix</a>
-  <button type="button" class="bj-lien" id="bijoux-selection-vider">Vider</button>
-</div>
 
 <dialog class="bj-fiche" id="bijou-fiche" aria-labelledby="bijou-titre"></dialog>
 
@@ -80,6 +59,6 @@
 <script src="assets/js/data.js?v=20261224a"></script>
 <script src="assets/js/site.js?v=20261224c"></script>
 <script src="assets/js/menu.js?v=20261224a"></script>
-<script src="assets/js/bijoux.js?v=20261226a"></script>
+<script src="assets/js/bijoux.js?v=20261226e"></script>
 </body>
 </html>
