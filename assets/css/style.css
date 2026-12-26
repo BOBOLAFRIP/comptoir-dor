@@ -1038,6 +1038,24 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
 .bj-badge.is-reserve { background: var(--navy); }
 .bj-badge.is-vendu { background: #5a5f69; }
 .bj-exemple { right: 12px; background: #fff; color: var(--warn); border: 1px solid currentColor; }
+.bj-exemple { top: auto; bottom: 12px; }
+.bj-carte { position: relative; }
+.bj-coeur { position: absolute; top: 8px; right: 8px; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #8a6a24; cursor: pointer; }
+.bj-coeur svg, .bj-lien svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.bj-coeur:hover { background: var(--cream); }
+[data-choix][aria-pressed="true"] svg { fill: currentColor; }
+.bj-lien { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: .92rem; font-weight: 600; color: #8a6a24; cursor: pointer; }
+.bj-lien:hover { text-decoration: underline; }
+.bj-actions { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 12px; }
+.bj-voisins { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.bj-recherche { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.bj-recherche > div:first-child { flex: 1 1 420px; max-width: 62ch; }
+.bj-recherche h2 { margin-top: 0; }
+.bj-recherche p { margin-bottom: 0; }
+.bj-barre { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 55; display: flex; align-items: center; gap: 20px; padding: 10px 20px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 36px rgba(20, 16, 8, .2); white-space: nowrap; }
+.bj-barre[hidden] { display: none; }
+.bj-barre .btn { padding: .9em 1.3em; font-size: .78rem; }
+.bj-avec-barre { padding-bottom: 90px; }
 .bj-carte h3 { color: var(--ink); }
 .bj-carte .btn-ghost { justify-content: center; }
 .bj-lieu { font-size: .84rem; color: var(--text); }
@@ -1069,7 +1087,12 @@ a.g-badge.g-badge-simple { gap: 3px; padding: 0 0 0 20px; border-right: 0; borde
   .bj-grille .btn { padding: .95em .4em; letter-spacing: .03em; }
   .bj-grille .bj-dessin svg { width: 88px; height: 88px; }
   .bj-grille .bj-dessin small { display: none; }
-  .bj-badge { left: 8px; top: 8px; } .bj-exemple { right: 8px; top: auto; bottom: 8px; }
+  .bj-badge { left: 8px; top: 8px; } .bj-exemple { right: 8px; bottom: 8px; }
+  .bj-barre { left: 8px; right: 8px; bottom: calc(82px + env(safe-area-inset-bottom)); transform: none; flex-wrap: wrap; gap: 0 16px; padding: 4px 14px 12px; }
+  .bj-barre strong { flex: 1; font-size: .95rem; }
+  .bj-barre .bj-lien { order: 1; }
+  .bj-barre .btn { order: 2; flex: 1 1 100%; justify-content: center; }
+  .bj-avec-barre { padding-bottom: 190px; }
 }
 /* En-tête avec le 5e onglet « Nos bijoux » (24/12/2026). Ne s'applique que si l'onglet est présent :
    numéro de téléphone à partir de 1340 px, badge Google à partir de 1600 px, bande un peu plus large à partir de 1600 px. */
