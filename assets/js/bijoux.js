@@ -62,9 +62,19 @@ window.CDO.bijoux = [
   const lienWa = b => `https://wa.me/${D.site.whatsapp}?text=${encodeURIComponent(`Bonjour, le bijou « ${b.nom} » (réf. ${b.ref}, boutique ${shop(b).nom}) est-il toujours disponible, et à quel prix ?`)}`;
   const lienRdv = b => `contact.html?sujet=achat&boutique=${b.boutique}&bijou=${encodeURIComponent(`${b.nom} (réf. ${b.ref})`)}#rdv-form`;
 
+  /* ---------- Ma sélection (gardée dans le navigateur du visiteur, rien n'est envoyé) ---------- */
+  const CLE = "cdo-bijoux";
+  let choix = [];
+  try { choix = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) {}
+  choix = D.bijoux.filter(b => b.statut !== "vendu" && Array.isArray(choix) && choix.includes(b.ref)).map(b => b.ref);
+  const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2z"/></svg>';
+  const coeur = (b, texte) => b.statut === "vendu" ? ""
+    : `<button type="button" class="${texte ? "bj-lien" : "bj-coeur"}" data-choix="${b.ref}" aria-pressed="${choix.includes(b.ref)}"${texte ? "" : ` aria-label="Ma sélection : ${b.nom}"`}>${COEUR}${texte ? "<span>Ma sélection</span>" : ""}</button>`;
+
   const carte = b => `
     <article class="product bj-carte${b.statut === "vendu" ? " bj-vendu" : ""}">
       <button type="button" class="product-media bj-media" data-ref="${b.ref}" aria-label="Voir le détail : ${b.nom}">${visuel(b)}${badge(b)}${b.exemple ? '<span class="bj-exemple">Exemple</span>' : ""}</button>
+      ${coeur(b)}
       <div class="product-body">
         <span class="tag">${(TYPES[b.type] || TYPES.bague)[1]}</span>
         <h3>${b.nom}</h3>
@@ -86,8 +96,9 @@ window.CDO.bijoux = [
   const voulue = new URLSearchParams(location.search).get("boutique");
   if (voulue && $$("option", select).some(o => o.value === voulue)) select.value = voulue;
 
+  let visibles = [];
   const afficher = () => {
-    const l = liste.filter(b => (type === "tous" || b.type === type) && (!select.value || b.boutique === select.value));
+    const l = visibles = liste.filter(b => (type === "tous" || b.type === type) && (!select.value || b.boutique === select.value));
     compte.textContent = l.length ? `${l.length} bijou${l.length > 1 ? "x" : ""}` : "";
     zone.innerHTML = l.length ? l.map(carte).join("")
       : `<div class="bj-vide"><h3>Aucun bijou ici pour le moment</h3><p class="muted">La vitrine change souvent. Dites-nous ce que vous cherchez, nous vous répondons.</p><a class="btn btn-gold" href="contact.html?sujet=achat#rdv-form">Nous dire ce que vous cherchez</a></div>`;
@@ -101,17 +112,43 @@ window.CDO.bijoux = [
   select.addEventListener("change", afficher);
   $("#bijoux-note").hidden = !liste.some(b => b.exemple);
 
-  /* ---------- Fiche détaillée ---------- */
+  /* ---------- Barre « Ma sélection » ---------- */
+  const barre = $("#bijoux-selection");
+  const majChoix = () => {
+    try { localStorage.setItem(CLE, JSON.stringify(choix)); } catch (e) {}
+    $$("[data-choix]").forEach(x => x.setAttribute("aria-pressed", String(choix.includes(x.dataset.choix))));
+    const l = choix.map(r => liste.find(b => b.ref === r));
+    barre.hidden = !l.length;
+    document.body.classList.toggle("bj-avec-barre", !!l.length);
+    if (!l.length) return;
+    $("#bijoux-selection-nb").textContent = `Ma sélection : ${l.length} bijou${l.length > 1 ? "x" : ""}`;
+    $("#bijoux-selection-wa").href = `https://wa.me/${D.site.whatsapp}?text=${encodeURIComponent(`Bonjour, ces bijoux m'intéressent. Sont-ils toujours disponibles, et à quel prix ?\n${l.map(b => `- ${b.nom} (réf. ${b.ref}, boutique ${shop(b).nom})`).join("\n")}`)}`;
+  };
+  document.addEventListener("click", e => {
+    const c = e.target.closest("[data-choix]"); if (!c) return;
+    const r = c.dataset.choix;
+    choix = choix.includes(r) ? choix.filter(x => x !== r) : [...choix, r];
+    majChoix();
+  });
+  $("#bijoux-selection-vider").addEventListener("click", () => { choix = []; majChoix(); filtres.querySelector("button").focus({ preventScroll: true }); });
+
+  $("#bijoux-recherche-wa").href = `https://wa.me/${D.site.whatsapp}?text=${encodeURIComponent("Bonjour, je cherche un bijou en particulier : ")}`;
+
+  /* ---------- Fiche détaillée ----------
+     Chaque bijou a son adresse : …#bijou-EX-01, à envoyer à un client ou à mettre dans une publication. */
   const fiche = $("#bijou-fiche");
+  const adresse = ref => `${location.origin}${location.pathname}#bijou-${encodeURIComponent(ref)}`;
   const ouvrir = ref => {
     const b = liste.find(x => x.ref === ref); if (!b) return;
     const s = shop(b), ph = b.photos || [];
+    const rang = visibles.indexOf(b), voisin = d => rang < 0 || visibles.length < 2 ? null : visibles[(rang + d + visibles.length) % visibles.length];
+    const av = voisin(-1), ap = voisin(1);
     const infos = [["Métal", b.matiere], b.poids && ["Poids", `${b.poids.toLocaleString("fr-FR")} g`], b.taille && ["Dimensions", b.taille], b.pierres && ["Pierres", b.pierres], b.etat && ["État", b.etat], ["Référence", b.ref]].filter(Boolean);
     fiche.innerHTML = `
       <button type="button" class="bj-fermer" aria-label="Fermer">×</button>
       <div class="bj-fiche-in">
         <div>
-          <div class="bj-grand">${visuel(b)}${badge(b)}</div>
+          <div class="bj-grand">${visuel(b)}${badge(b)}${b.exemple ? '<span class="bj-exemple">Exemple</span>' : ""}</div>
           ${ph.length > 1 ? `<div class="bj-vignettes">${ph.map((f, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}" aria-pressed="${!i}"><img src="${photo(f)}" alt=""></button>`).join("")}</div>` : ""}
         </div>
         <div>
@@ -124,18 +161,52 @@ window.CDO.bijoux = [
           ${b.statut === "vendu"
             ? '<a class="btn btn-gold" href="contact.html?sujet=achat#rdv-form">Chercher un bijou semblable</a>'
             : `<div class="btn-row"><a class="btn btn-gold" href="${lienRdv(b)}">Venir l'essayer</a><a class="btn btn-ghost" href="${lienWa(b)}" target="_blank" rel="noopener">Demander le prix</a></div>`}
+          <div class="bj-actions">${coeur(b, true)}<button type="button" class="bj-lien" data-partage="${b.ref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9.5h14V11h-1"/></svg><span role="status">Partager</span></button></div>
+          ${av ? `<div class="bj-voisins"><button type="button" class="bj-lien" data-vers="${av.ref}" data-sens="-1" aria-label="Bijou précédent : ${av.nom}">‹ Précédent</button><span class="small muted">${rang + 1} / ${visibles.length}</span><button type="button" class="bj-lien" data-vers="${ap.ref}" data-sens="1" aria-label="Bijou suivant : ${ap.nom}">Suivant ›</button></div>` : ""}
         </div>
       </div>`;
-    fiche.showModal();
+    if (!fiche.open) fiche.showModal();
     fiche.scrollTop = 0;
+    history.replaceState(null, "", `#bijou-${encodeURIComponent(ref)}`);
+  };
+  const aller = sens => {
+    if (!$(`[data-sens="${sens}"]`, fiche)) return;
+    ouvrir($(`[data-sens="${sens}"]`, fiche).dataset.vers);
+    $(`[data-sens="${sens}"]`, fiche).focus({ preventScroll: true });
+  };
+  fiche.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+  fiche.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") aller(-1);
+    if (e.key === "ArrowRight") aller(1);
+  });
+  const partager = async bouton => {
+    const b = liste.find(x => x.ref === bouton.dataset.partage), url = adresse(b.ref);
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ title: b.nom, text: `${b.nom}, à voir au Comptoir d'Or de ${shop(b).nom}`, url }); } catch (e) {}
+      return;
+    }
+    let ok = true;
+    try { await navigator.clipboard.writeText(url); } catch (e) { ok = false; }
+    if (!ok) return void prompt("Lien du bijou, à copier :", url);
+    $("span", bouton).textContent = "Lien copié";
+    setTimeout(() => { $("span", bouton).textContent = "Partager"; }, 2500);
   };
   zone.addEventListener("click", e => { const c = e.target.closest("[data-ref]"); if (c) ouvrir(c.dataset.ref); });
   fiche.addEventListener("click", e => {
     if (e.target === fiche || e.target.closest(".bj-fermer")) return fiche.close();
+    const vers = e.target.closest("[data-vers]"); if (vers) return aller(vers.dataset.sens);
+    const p = e.target.closest("[data-partage]"); if (p) return partager(p);
     const v = e.target.closest(".bj-vignettes button"); if (!v) return;
     $(".bj-grand img", fiche).src = $("img", v).src;
     $$(".bj-vignettes button", fiche).forEach(x => x.setAttribute("aria-pressed", String(x === v)));
   });
 
   afficher();
+  majChoix();
+  const depuisAdresse = () => {
+    let r = ""; try { r = decodeURIComponent((location.hash.match(/^#bijou-(.+)$/) || [])[1] || ""); } catch (e) {}
+    if (r) ouvrir(r);
+  };
+  window.addEventListener("hashchange", depuisAdresse);
+  depuisAdresse();
 })();
